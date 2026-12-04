@@ -58,7 +58,7 @@ def header(lang, path, alt_path, section):
             f'<div class="lang-hint" hidden><div class="wrap"><span>Xem trang bằng tiếng Việt?</span><a href="{alt}">Phiên bản tiếng Việt →</a><button type="button" aria-label="Đóng">✕</button></div></div>')
     return f'''<a class="skip" href="#main">{"Bỏ qua đến nội dung" if vi else "Skip to content"}</a>
 {hint}
-<div class="topbar"><div class="wrap"><span class="tb-note">{"Đăng ký hoạt động tại Georgia · Hỗ trợ trên toàn nước Mỹ" if vi else "Registered in Georgia · Supporting families across all 50 states"}</span>
+<div class="topbar"><div class="wrap"><span class="tb-note">{"Đăng ký hoạt động tại Georgia · Hỗ trợ trên toàn nước Mỹ" if vi else "Registered in Georgia · Nationwide support"}</span>
 <a href="tel:{C["hotline_tel"]}">{icon("phone")} Hotline {C["hotline"]}</a>
 <a href="{C["wa_link"]}" target="_blank" rel="noopener">{icon("wa")} WhatsApp</a>
 <a href="#zalo-info" data-zalo="{C["wa_tel"]}" data-zalo-msg="{"Đã sao chép số Zalo " if vi else "Zalo number copied: "}{C["wa"]}">{icon("chat")} Zalo {C["wa"]}</a>
