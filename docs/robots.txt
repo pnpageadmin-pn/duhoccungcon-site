@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://duhoccungcon.us/sitemap.xml
+Disallow: /

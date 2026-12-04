@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Static site build for duhoccungcon. Output: docs/ (GitHub Pages). Run: python3 tools/build.py"""
-import json, re, shutil, hashlib, sys, html as H
+import json, re, shutil, hashlib, sys, os, html as H
 from pathlib import Path
 from xml.sax.saxutils import escape as xesc
 sys.path.insert(0, str(Path(__file__).parent))
@@ -9,8 +9,21 @@ from routes import PAGES, NEWS_BASE, OLD_PAGES, PORTED
 import pages_main, pages_services, pages_students, pages_contact
 from pages_base import hero, sec
 
-BASE_URL = 'https://duhoccungcon.us'      # switch to https://duhoccungcon.com at cutover (and update CNAME)
+# Production defaults. Preview: BASE_PATH=/duhoccungcon-site (implies noindex + no CNAME).
+# Restore production: unset BASE_PATH / NOINDEX / WRITE_CNAME and run python3 tools/build.py
 CNAME = 'duhoccungcon.us'
+_truthy = ('1', 'true', 'yes', 'on')
+WRITE_CNAME = os.environ.get('WRITE_CNAME', '0' if BASE_PATH else '1').lower() in _truthy
+NOINDEX_ALL = os.environ.get('NOINDEX', '1' if BASE_PATH else '0').lower() in _truthy
+_origin = (os.environ.get('SITE_ORIGIN') or os.environ.get('BASE_URL') or '').rstrip('/')
+if _origin:
+    if BASE_PATH and _origin.endswith(BASE_PATH):
+        SITE_ORIGIN = _origin[:-len(BASE_PATH)] or _origin
+    else:
+        SITE_ORIGIN = _origin
+else:
+    SITE_ORIGIN = 'https://pnpageadmin-pn.github.io' if BASE_PATH else 'https://duhoccungcon.us'
+BASE_URL = SITE_ORIGIN + BASE_PATH
 OUT = ROOT / 'docs'
 SRC = ROOT / 'src'
 CAT = {'case': ('Câu chuyện hồ sơ', 'Case stories'), 'study': ('Du học', 'Study in the U.S.'), 'immigration': ('Di trú', 'Immigration'),
@@ -24,11 +37,15 @@ def prepare_assets():
     shutil.copytree(SRC / 'static/img', OUT / 'assets/img')
     shutil.copytree(SRC / 'static/fonts', OUT / 'assets/fonts', ignore=shutil.ignore_patterns('*.css'))
     css = (SRC / 'static/fonts/fonts.css').read_text() + '\n' + (SRC / 'static/css/site.css').read_text()
+    if BASE_PATH:
+        css = css.replace('url(/assets/', f'url({BASE_PATH}/assets/')
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S); css = re.sub(r'\n\s*', '\n', css)
     js = (SRC / 'static/js/site.js').read_text()
     (OUT / 'assets/css/site.css').write_text(css); (OUT / 'assets/js/site.js').write_text(js)
     for f in (SRC / 'static/icons').iterdir(): shutil.copy(f, OUT / ('favicon.ico' if f.name == 'favicon.ico' else 'assets/' + f.name))
-    (OUT / 'CNAME').write_text(CNAME + '\n'); (OUT / '.nojekyll').write_text('')
+    if WRITE_CNAME:
+        (OUT / 'CNAME').write_text(CNAME + '\n')
+    (OUT / '.nojekyll').write_text('')
     h = lambda s: hashlib.sha1(s.encode()).hexdigest()[:8]
     return h(css), h(js)
 
@@ -118,8 +135,8 @@ def render(path, lang, page, alt_path=None, section=None, extra_head=''):
     if alt_path:
         v, en = (path, alt_path) if lang == 'vi' else (alt_path, path)
         alts = f'<link rel="alternate" hreflang="vi" href="{BASE_URL}{v}"><link rel="alternate" hreflang="en" href="{BASE_URL}{en}"><link rel="alternate" hreflang="x-default" href="{BASE_URL}{v}">'
-    noindex = page.get('noindex')
-    robots = '<meta name="robots" content="noindex">' if noindex else ''
+    noindex = True if NOINDEX_ALL else page.get('noindex')
+    robots = '<meta name="robots" content="noindex, nofollow">' if noindex else ''
     doc = f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}
@@ -136,7 +153,7 @@ def render(path, lang, page, alt_path=None, section=None, extra_head=''):
 {footer(lang)}</body></html>'''
     out = OUT / path.lstrip('/') / 'index.html' if path.endswith('/') else OUT / path.lstrip('/')
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(doc)
+    out.write_text(prefix_html(doc))
     PAGES_OUT.append((path, lang, alt_path, noindex))
 
 # ------------------------------------------------------------------ rich text from ported content
@@ -269,10 +286,10 @@ def news_index(lang, arts):
 
 # ------------------------------------------------------------------ redirects
 def stub(target, lang):
-    t = e(target)
+    href = e(with_base(target))
     return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{"Đang chuyển hướng…" if lang == "vi" else "Redirecting…"}</title>
-<link rel="canonical" href="{BASE_URL}{t}"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={t}">
-<script>location.replace("{t}"+location.hash)</script></head><body><p><a href="{t}">{"Trang đã chuyển. Bấm vào đây nếu không tự chuyển." if lang == "vi" else "This page has moved. Click here if you are not redirected."}</a></p></body></html>'''
+<link rel="canonical" href="{BASE_URL}{e(target)}"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0; url={href}">
+<script>location.replace("{href}"+location.hash)</script></head><body><p><a href="{href}">{"Trang đã chuyển. Bấm vào đây nếu không tự chuyển." if lang == "vi" else "This page has moved. Click here if you are not redirected."}</a></p></body></html>'''
 
 def write_redirects(arts):
     oldmap = json.load(open(SRC / 'content/oldmap.json'))
@@ -295,6 +312,7 @@ def write_redirects(arts):
 # ------------------------------------------------------------------ main
 def main():
     global CSS_V, JS_V
+    print(f'config: BASE_PATH={BASE_PATH!r} BASE_URL={BASE_URL} WRITE_CNAME={WRITE_CNAME} NOINDEX_ALL={NOINDEX_ALL}')
     CSS_V, JS_V = prepare_assets()
     arts = load_articles()
     alt = lambda pid, lang: PAGES[pid]['en' if lang == 'vi' else 'vi']
@@ -333,8 +351,12 @@ def main():
             x += f'<xhtml:link rel="alternate" hreflang="vi" href="{xesc(BASE_URL + v)}"/><xhtml:link rel="alternate" hreflang="en" href="{xesc(BASE_URL + en)}"/>'
         urls.append(x + '</url>')
     (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n')
-    (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n')
+    if NOINDEX_ALL:
+        (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
+    else:
+        (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n')
     print(f'pages: {len(PAGES_OUT)}  redirects: {len(rows)}  sitemap urls: {len(urls)}')
+    print(f'config: BASE_PATH={BASE_PATH!r} BASE_URL={BASE_URL} WRITE_CNAME={WRITE_CNAME} NOINDEX_ALL={NOINDEX_ALL}')
 
 if __name__ == '__main__':
     main()

@@ -1,5 +1,5 @@
 """Shared data + HTML helpers for the build. All facts here come from the existing duhoccungcon.com content."""
-import json, html as H
+import json, html as H, os, re
 from pathlib import Path
 from routes import PAGES, NEWS_BASE
 
@@ -7,6 +7,53 @@ ROOT = Path(__file__).resolve().parent.parent
 IMAGES = json.load(open(ROOT / 'src/content/images.json'))
 PICKS = json.load(open(ROOT / 'src/content/picks.json'))
 e = lambda s: H.escape(str(s), quote=True)
+
+def _norm_base(raw):
+    p = (raw or '').strip()
+    if p and not p.startswith('/'):
+        p = '/' + p
+    return p.rstrip('/')
+
+# Preview on a project Pages URL: BASE_PATH=/duhoccungcon-site
+# Production (apex domain): BASE_PATH unset or empty
+BASE_PATH = _norm_base(os.environ.get('BASE_PATH', ''))
+
+def with_base(path):
+    """Prefix a site-root path (/en/, /assets/...) with BASE_PATH. Leave external URLs alone."""
+    if path is None or path == '':
+        return (BASE_PATH + '/') if BASE_PATH else '/'
+    if path.startswith(('http://', 'https://', 'mailto:', 'tel:', 'viber:', '#', '//', 'javascript:')):
+        return path
+    if not path.startswith('/'):
+        path = '/' + path
+    if BASE_PATH and (path == BASE_PATH or path.startswith(BASE_PATH + '/')):
+        return path
+    return BASE_PATH + path
+
+def prefix_html(html):
+    """Rewrite root-relative href/src/srcset so a project-site preview works under BASE_PATH."""
+    if not BASE_PATH or not html:
+        return html
+    def hrefsrc(m):
+        attr, q, path = m.group(1), m.group(2), m.group(3)
+        return f'{attr}={q}{with_base(path)}{q}'
+    href_re = re.compile(r'\b(href|src)=(["\'])(/(?!/)[^"\']*)\2')
+    html = href_re.sub(hrefsrc, html)
+    def srcset(m):
+        q, val = m.group(1), m.group(2)
+        parts = []
+        for item in val.split(','):
+            item = item.strip()
+            if not item:
+                continue
+            bits = item.split()
+            u, rest = bits[0], ' '.join(bits[1:])
+            if u.startswith('/') and not u.startswith('//'):
+                u = with_base(u)
+            parts.append((u + ' ' + rest).strip())
+        return f'srcset={q}{", ".join(parts)}{q}'
+    srcset_re = re.compile(r'\bsrcset=(["\'])([^"\']*)\1')
+    return srcset_re.sub(srcset, html)
 
 C = {
     'hotline': '+1 (678) 696-6868', 'hotline_tel': '+16786966868',
