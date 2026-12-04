@@ -7,7 +7,8 @@ from urllib.parse import unquote
 sys.path.insert(0, str(Path(__file__).parent))
 from lib import BASE_PATH
 
-OUT = Path(__file__).resolve().parent.parent / 'docs'
+_root = Path(__file__).resolve().parent.parent
+OUT = Path(os.environ['OUT']).resolve() if os.environ.get('OUT') else _root / 'docs'
 bad, n, anchors_bad = {}, 0, []
 ids = {}
 files = list(OUT.rglob('*.html'))

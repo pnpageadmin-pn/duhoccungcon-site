@@ -1,7 +1,20 @@
 #!/usr/bin/env python3
-"""Static site build for duhoccungcon. Output: docs/ (GitHub Pages). Run: python3 tools/build.py"""
+"""Static site build for duhoccungcon.
+
+Default output: docs/ (GitHub Pages preview). Override with OUT=.
+
+Env:
+  BASE_PATH      Project subpath, e.g. /duhoccungcon-site (default '').
+  SITE_ORIGIN or BASE_URL   Public origin, e.g. https://duhoccungcon.us
+                            or later https://duhoccungcon.com or https://www.duhoccungcon.com
+  NOINDEX        1 = meta robots noindex + robots.txt Disallow (default 1 if BASE_PATH else 0)
+  WRITE_CNAME    1 = write CNAME (default 1 if BASE_PATH is empty)
+  WRITE_HTACCESS 1 = write Apache/LiteSpeed .htaccess (default 1 if BASE_PATH is empty)
+  OUT            Output directory (default <repo>/docs)
+"""
 import json, re, shutil, hashlib, sys, os, html as H
 from pathlib import Path
+from urllib.parse import urlparse
 from xml.sax.saxutils import escape as xesc
 sys.path.insert(0, str(Path(__file__).parent))
 from lib import *
@@ -9,12 +22,11 @@ from routes import PAGES, NEWS_BASE, OLD_PAGES, PORTED
 import pages_main, pages_services, pages_students, pages_contact
 from pages_base import hero, sec
 
-# Production defaults. Preview: BASE_PATH=/duhoccungcon-site (implies noindex + no CNAME).
-# Restore production: unset BASE_PATH / NOINDEX / WRITE_CNAME and run python3 tools/build.py
 CNAME = 'duhoccungcon.us'
 _truthy = ('1', 'true', 'yes', 'on')
 WRITE_CNAME = os.environ.get('WRITE_CNAME', '0' if BASE_PATH else '1').lower() in _truthy
 NOINDEX_ALL = os.environ.get('NOINDEX', '1' if BASE_PATH else '0').lower() in _truthy
+WRITE_HTACCESS = os.environ.get('WRITE_HTACCESS', '0' if BASE_PATH else '1').lower() in _truthy
 _origin = (os.environ.get('SITE_ORIGIN') or os.environ.get('BASE_URL') or '').rstrip('/')
 if _origin:
     if BASE_PATH and _origin.endswith(BASE_PATH):
@@ -24,7 +36,16 @@ if _origin:
 else:
     SITE_ORIGIN = 'https://pnpageadmin-pn.github.io' if BASE_PATH else 'https://duhoccungcon.us'
 BASE_URL = SITE_ORIGIN + BASE_PATH
-OUT = ROOT / 'docs'
+CANONICAL_HOST = urlparse(BASE_URL).hostname or 'duhoccungcon.us'
+
+def _resolve_out():
+    raw = os.environ.get('OUT')
+    out = Path(raw).resolve() if raw else (ROOT / 'docs')
+    if out in (ROOT, Path('/')):
+        raise SystemExit(f'Refusing to use {out} as OUT')
+    return out
+
+OUT = _resolve_out()
 SRC = ROOT / 'src'
 CAT = {'case': ('Câu chuyện hồ sơ', 'Case stories'), 'study': ('Du học', 'Study in the U.S.'), 'immigration': ('Di trú', 'Immigration'),
        'news': ('Tin tức', 'News'), 'life': ('Cuộc sống tại Mỹ', 'Life in the U.S.')}
@@ -45,7 +66,8 @@ def prepare_assets():
     for f in (SRC / 'static/icons').iterdir(): shutil.copy(f, OUT / ('favicon.ico' if f.name == 'favicon.ico' else 'assets/' + f.name))
     if WRITE_CNAME:
         (OUT / 'CNAME').write_text(CNAME + '\n')
-    (OUT / '.nojekyll').write_text('')
+    if BASE_PATH or WRITE_CNAME:
+        (OUT / '.nojekyll').write_text('')
     h = lambda s: hashlib.sha1(s.encode()).hexdigest()[:8]
     return h(css), h(js)
 
@@ -291,6 +313,29 @@ def stub(target, lang):
 <link rel="canonical" href="{BASE_URL}{e(target)}"><meta name="robots" content="noindex, nofollow"><meta http-equiv="refresh" content="0; url={href}">
 <script>location.replace("{href}"+location.hash)</script></head><body><p><a href="{href}">{"Trang đã chuyển. Bấm vào đây nếu không tự chuyển." if lang == "vi" else "This page has moved. Click here if you are not redirected."}</a></p></body></html>'''
 
+def htaccess(rows):
+    """Apache/LiteSpeed .htaccess for Hostinger public_html (root-path static site)."""
+    host = CANONICAL_HOST
+    host_re = re.escape(host)
+    if host.startswith('www.'):
+        apex_re = re.escape(host[4:])
+        canon_rules = (
+            f'RewriteCond %{{HTTP_HOST}} ^{apex_re}$ [NC]\n'
+            f'RewriteRule ^ https://{host}%{{REQUEST_URI}} [L,R=301]\n'
+        )
+    else:
+        canon_rules = (
+            f'RewriteCond %{{HTTP_HOST}} ^www\\.{host_re}$ [NC]\n'
+            f'RewriteRule ^ https://{host}%{{REQUEST_URI}} [L,R=301]\n'
+        )
+    redirs = ''.join(
+        f'RewriteRule ^{re.escape(a.lstrip("/"))}/?$ {b} [R=301,L]\n' for a, b in rows
+    )
+    tpl = (Path(__file__).parent / 'htaccess.tpl').read_text()
+    return (tpl.replace('{{HOST}}', host)
+               .replace('{{CANON_RULES}}', canon_rules)
+               .replace('{{REDIRECTS}}', redirs))
+
 def write_redirects(arts):
     oldmap = json.load(open(SRC / 'content/oldmap.json'))
     for p, v in OLD_PAGES.items():
@@ -303,16 +348,19 @@ def write_redirects(arts):
         d = OUT / old.strip('/') ; d.mkdir(parents=True, exist_ok=True)
         (d / 'index.html').write_text(stub(new, lang))
         rows.append((old, new))
-    rd = ROOT / 'redirects'; rd.mkdir(exist_ok=True)
-    (rd / 'redirects.csv').write_text('old_path,new_path\n' + ''.join(f'{a},{b}\n' for a, b in rows))
-    (rd / '_redirects').write_text(''.join(f'{a} {b} 301\n{a}/ {b} 301\n' for a, b in rows))
-    (rd / 'htaccess.txt').write_text('# Apache 301 map (for hosting that supports .htaccess)\nRewriteEngine On\n' + ''.join(f'RewriteRule ^{re.escape(a.lstrip("/"))}/?$ {b} [R=301,L]\n' for a, b in rows))
+    if OUT.resolve() == (ROOT / 'docs').resolve():
+        rd = ROOT / 'redirects'; rd.mkdir(exist_ok=True)
+        (rd / 'redirects.csv').write_text('old_path,new_path\n' + ''.join(f'{a},{b}\n' for a, b in rows))
+        (rd / '_redirects').write_text(''.join(f'{a} {b} 301\n{a}/ {b} 301\n' for a, b in rows))
+        (rd / 'htaccess.txt').write_text('# Apache 301 map (for hosting that supports .htaccess)\nRewriteEngine On\n' + ''.join(f'RewriteRule ^{re.escape(a.lstrip("/"))}/?$ {b} [R=301,L]\n' for a, b in rows))
+    if WRITE_HTACCESS:
+        (OUT / '.htaccess').write_text(htaccess(rows))
     return rows
 
 # ------------------------------------------------------------------ main
 def main():
     global CSS_V, JS_V
-    print(f'config: BASE_PATH={BASE_PATH!r} BASE_URL={BASE_URL} WRITE_CNAME={WRITE_CNAME} NOINDEX_ALL={NOINDEX_ALL}')
+    print(f'config: BASE_PATH={BASE_PATH!r} BASE_URL={BASE_URL} CANONICAL_HOST={CANONICAL_HOST} WRITE_CNAME={WRITE_CNAME} WRITE_HTACCESS={WRITE_HTACCESS} NOINDEX_ALL={NOINDEX_ALL} OUT={OUT}')
     CSS_V, JS_V = prepare_assets()
     arts = load_articles()
     alt = lambda pid, lang: PAGES[pid]['en' if lang == 'vi' else 'vi']
@@ -356,7 +404,7 @@ def main():
     else:
         (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n')
     print(f'pages: {len(PAGES_OUT)}  redirects: {len(rows)}  sitemap urls: {len(urls)}')
-    print(f'config: BASE_PATH={BASE_PATH!r} BASE_URL={BASE_URL} WRITE_CNAME={WRITE_CNAME} NOINDEX_ALL={NOINDEX_ALL}')
+    print(f'config: BASE_PATH={BASE_PATH!r} BASE_URL={BASE_URL} CANONICAL_HOST={CANONICAL_HOST} WRITE_CNAME={WRITE_CNAME} WRITE_HTACCESS={WRITE_HTACCESS} NOINDEX_ALL={NOINDEX_ALL} OUT={OUT}')
 
 if __name__ == '__main__':
     main()
