@@ -4,18 +4,14 @@ PAGES = {
     'about':         {'vi': '/gioi-thieu/',                       'en': '/en/about/'},
     'services':      {'vi': '/dich-vu/',                          'en': '/en/services/'},
     'family':        {'vi': '/bao-lanh-than-nhan/',               'en': '/en/family-sponsorship/'},
-    'parents':       {'vi': '/bao-lanh-cha-me/'},
-    'siblings':      {'vi': '/bao-lanh-anh-chi-em/'},
-    'marriage':      {'vi': '/bao-lanh-vo-chong/'},
-    'n400':          {'vi': '/thi-quoc-tich-n-400/'},
-    'i94':           {'vi': '/gia-han-i-94/'},
-    'i130':          {'en': '/en/i-130/'},
+    'n400':          {'vi': '/thi-quoc-tich-n-400/',            'en': '/en/n-400/'},
+    'i94':           {'vi': '/gia-han-i-94/',                   'en': '/en/i-94-extension/'},
+    'i130':          {'vi': '/don-i-130/',                      'en': '/en/i-130/'},
     'student':       {'vi': '/ho-tro-du-hoc-sinh/',               'en': '/en/student-services/'},
     'transfer':      {'vi': '/chuyen-truong-f1/',                 'en': '/en/f1-school-transfer/'},
     'reinstatement': {'vi': '/khoi-phuc-f1/',                     'en': '/en/f1-reinstatement/'},
-    'withchild':     {'vi': '/du-hoc-cung-con/'},
-    'records':       {'vi': '/trich-luc-ho-so/',                  'en': '/en/immigration-records/'},
-    'translation':   {'vi': '/dich-thuat-giay-to/'},
+    'withchild':     {'vi': '/du-hoc-cung-con/',                'en': '/en/study-with-your-child/'},
+    'translation':   {'vi': '/dich-thuat-giay-to/',             'en': '/en/document-translation/'},
     'partners':      {'vi': '/truong-doi-tac/',                   'en': '/en/partner-schools/'},
     'tei':           {'vi': '/the-english-island/',               'en': '/en/the-english-island/'},
     'reviews':       {'vi': '/danh-gia/',                         'en': '/en/reviews/'},
@@ -225,13 +221,7 @@ ARTICLES = [
 
 # Ported service/detail pages: (page_id, lang, source_key)
 PORTED = [
-    ('parents', 'vi', 'vi__bao-lanh-cha-me'), ('siblings', 'vi', 'vi__bao-lanh-anh-chi-em'),
-    ('marriage', 'vi', 'vi__dich-vu-bao-lanh-ket-hon'), ('n400', 'vi', 'vi__don-thi-quoc-tich-my-n400'),
-    ('i94', 'vi', 'vi__gia-han-i-94'), ('translation', 'vi', 'vi__dich-vu-dich-thuat-giay-to'),
-    ('withchild', 'vi', 'vi__du-hoc-my-cung-con'),
-    ('records', 'vi', 'vi__trich-luc-ho-so-di-tru-my'), ('records', 'en', 'us-immigration-record-retrieval'),
     ('reinstatement', 'vi', 'vi__khoi-phuc-visa-f1-reinstatement-cho-du-hoc-sinh-my'), ('reinstatement', 'en', 'f1-visa-reinstatement'),
-    ('i130', 'en', 'petition-for-alien-relative'),
 ]
 
 # Old URL -> (page_id or ('article', vi_or_en_slug_key), lang)
@@ -243,8 +233,8 @@ OLD_PAGES = {
     '/us-immigration-and-student-news': ('news', 'en'), '/contact-du-hoc-cung-con': ('contact', 'en'),
     '/gallery': ('about', 'en'), '/petition-for-alien-relative': ('i130', 'en'),
     '/f1-visa-reinstatement': ('reinstatement', 'en'), '/institution-authorized-representation': ('partners', 'en'),
-    '/us-immigration-record-retrieval': ('records', 'en'),
-    '/us-immigration-record-retrieval-transparency-and-protection-against-immigration-fraud': ('records', 'en'),
+    '/us-immigration-record-retrieval': ('family', 'en'),
+    '/us-immigration-record-retrieval-transparency-and-protection-against-immigration-fraud': ('family', 'en'),
     '/en/about-us-immigration-services': ('about', 'en'), '/en/international-education-services': ('student', 'en'),
     '/en/news': None,  # collides with new /en/news/ – the new page lives there already
     '/contact': ('contact', 'en'), '/blog': ('news', 'en'), '/privacy-policy': ('privacy', 'en'), '/terms': ('terms', 'en'),
@@ -255,11 +245,11 @@ OLD_PAGES = {
     '/vi/bao-lanh-than-nhan': ('family', 'vi'), '/vi/ho-tro-du-hoc-sinh-tai-my': ('student', 'vi'),
     '/vi/the-english-island': ('tei', 'vi'), '/vi/chuyen-truong-tai-my': ('transfer', 'vi'),
     '/vi/tin-tuc-du-hoc-va-di-tru-my': ('news', 'vi'), '/vi/lien-he-du-hoc-cung-con': ('contact', 'vi'),
-    '/vi/bao-lanh-cha-me': ('parents', 'vi'), '/vi/bao-lanh-anh-chi-em': ('siblings', 'vi'),
-    '/vi/dich-vu-bao-lanh-ket-hon': ('marriage', 'vi'), '/vi/don-thi-quoc-tich-my-n400': ('n400', 'vi'),
+    '/vi/bao-lanh-cha-me': ('family', 'vi'), '/vi/bao-lanh-anh-chi-em': ('family', 'vi'),
+    '/vi/dich-vu-bao-lanh-ket-hon': ('family', 'vi'), '/vi/don-thi-quoc-tich-my-n400': ('n400', 'vi'),
     '/vi/gia-han-i-94': ('i94', 'vi'), '/vi/dich-vu-dich-thuat-giay-to': ('translation', 'vi'),
-    '/vi/du-hoc-my-cung-con': ('withchild', 'vi'), '/vi/trich-luc-ho-so-di-tru-my': ('records', 'vi'),
-    '/vi/trich-luc-ho-so-di-tru-my-vn': ('records', 'vi'),
+    '/vi/du-hoc-my-cung-con': ('withchild', 'vi'), '/vi/trich-luc-ho-so-di-tru-my': ('family', 'vi'),
+    '/vi/trich-luc-ho-so-di-tru-my-vn': ('family', 'vi'),
     '/vi/khoi-phuc-visa-f1-reinstatement-cho-du-hoc-sinh-my': ('reinstatement', 'vi'), '/vi/djai-dien-uy-quyen': ('partners', 'vi'),
     '/vi/truong-nao-duoc-cap-i-20-cho-du-hoc-sinh': ('partners', 'vi'),
     # old duhoccungcon.us (older Hostinger site)
@@ -273,9 +263,9 @@ OLD_PAGES = {
 OLD_PAGES.update({
     '/dich-vu/bao-lanh-than-nhan/': ('family', 'vi'),
     '/en/services/family-sponsorship/': ('family', 'en'),
-    '/dich-vu/bao-lanh-cha-me/': ('parents', 'vi'),
-    '/dich-vu/bao-lanh-anh-chi-em/': ('siblings', 'vi'),
-    '/dich-vu/bao-lanh-vo-chong/': ('marriage', 'vi'),
+    '/dich-vu/bao-lanh-cha-me/': ('family', 'vi'),
+    '/dich-vu/bao-lanh-anh-chi-em/': ('family', 'vi'),
+    '/dich-vu/bao-lanh-vo-chong/': ('family', 'vi'),
     '/dich-vu/thi-quoc-tich-n400/': ('n400', 'vi'),
     '/dich-vu/gia-han-i-94/': ('i94', 'vi'),
     '/en/services/petition-for-alien-relative/': ('i130', 'en'),
@@ -286,10 +276,34 @@ OLD_PAGES.update({
     '/dich-vu/khoi-phuc-tinh-trang-f1/': ('reinstatement', 'vi'),
     '/en/services/f1-reinstatement/': ('reinstatement', 'en'),
     '/dich-vu/du-hoc-cung-con/': ('withchild', 'vi'),
-    '/dich-vu/trich-luc-ho-so-di-tru/': ('records', 'vi'),
-    '/en/services/immigration-record-retrieval/': ('records', 'en'),
+    '/dich-vu/trich-luc-ho-so-di-tru/': ('family', 'vi'),
+    '/en/services/immigration-record-retrieval/': ('family', 'en'),
     '/dich-vu/dich-thuat-giay-to/': ('translation', 'vi'),
     '/truong-the-english-island/': ('tei', 'vi'),
     '/en/the-english-island/': ('tei', 'en'),
 })
+
+# R3: removed pages — 301 to family sponsorship (do not regenerate as live pages)
+REMOVED_TO_FAMILY = {
+    '/bao-lanh-cha-me/': ('family', 'vi'),
+    '/bao-lanh-anh-chi-em/': ('family', 'vi'),
+    '/bao-lanh-vo-chong/': ('family', 'vi'),
+    '/trich-luc-ho-so/': ('family', 'vi'),
+    '/en/immigration-records/': ('family', 'en'),
+}
+OLD_PAGES.update(REMOVED_TO_FAMILY)
+
+# Folders whose leftover index.html would shadow a .htaccess 301 (Hostinger public_html).
+# Do not write stub directories for these when emitting .htaccess.
+HTACCESS_ONLY_REDIRECTS = {
+    '/bao-lanh-cha-me/', '/bao-lanh-anh-chi-em/', '/bao-lanh-vo-chong/', '/trich-luc-ho-so/',
+    '/en/immigration-records/',
+    '/dich-vu/bao-lanh-cha-me/', '/dich-vu/bao-lanh-anh-chi-em/', '/dich-vu/bao-lanh-vo-chong/',
+    '/dich-vu/trich-luc-ho-so-di-tru/',
+    '/en/services/immigration-record-retrieval/',
+    '/vi/bao-lanh-cha-me/', '/vi/bao-lanh-anh-chi-em/', '/vi/dich-vu-bao-lanh-ket-hon/',
+    '/vi/trich-luc-ho-so-di-tru-my/', '/vi/trich-luc-ho-so-di-tru-my-vn/',
+    '/us-immigration-record-retrieval/',
+    '/us-immigration-record-retrieval-transparency-and-protection-against-immigration-fraud/',
+}
 

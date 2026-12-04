@@ -144,7 +144,7 @@ REVIEWS = [
   'text': {'vi': '“Anh Phong chị Phương làm việc rất chuyên nghiệp, tận tâm và rõ ràng, minh bạch. Trường hợp mình khá khó, đã bị agent lừa làm hồ sơ và khống chế hết thông tin liên lạc, sau đó đe doạ đòi thêm tiền. May mắn nhờ anh Phong và chị Phương giúp đỡ chứ nếu không thì không biết hậu quả lớn như thế nào. Vô cùng cảm ơn anh chị đã giúp đỡ.”',
            'en': '“Mr. Phong and Ms. Phuong work very professionally, dedicatedly, clearly, and transparently. My case was quite difficult—I had been scammed by a previous agent who withheld all my contact credentials and threatened me for more money. Fortunately, Mr. Phong and Ms. Phuong stepped in to help; otherwise, I don\'t know how severe the consequences would have been. I am deeply grateful to both of them for their support.”'},
   'outcome': {'vi': 'Khôi phục quyền kiểm soát hồ sơ & xử lý minh bạch, an toàn', 'en': 'Recovered full case control & resolved paperwork safely and transparently'}},
- {'name': 'Anh Nguyen', 'date': {'vi': '28/02/2025', 'en': 'February 28, 2025'}, 'badge': '100% RECOMMEND',
+ {'name': 'Anh Nguyen', 'date': {'vi': '28/02/2025', 'en': 'February 28, 2025'}, 'badge': 'RECOMMEND',
   'tag': {'vi': 'Hướng dẫn chi tiết từng bước', 'en': 'Step-by-step guidance'},
   'short': {'vi': '“Chị hướng dẫn mình từng bước rõ ràng từ khi bắt đầu. Team chị Phương thật sự chuyên nghiệp và xuất sắc ❤️”', 'en': '“She guided me clearly step by step right from the very beginning. Ms. Phuong’s team is truly professional and outstanding ❤️”'},
   'text': {'vi': '“Mình được biết team chị Phương qua người quen giới thiệu. Chị hướng dẫn mình từng bước rõ ràng từ khi bắt đầu. Team chị Phương thật sự chuyên nghiệp và xuất sắc ❤️”',

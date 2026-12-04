@@ -82,7 +82,7 @@ def tei(lang):
     cards = [
      (T('Hỗ trợ song ngữ tại trường', 'On-campus bilingual support'), [T('Điều phối viên nói tiếng Việt có mặt tại trường để giải đáp thắc mắc hành chính, lịch học, điểm danh và yêu cầu tín chỉ toàn thời gian.', 'Vietnamese-speaking coordinators on site for administrative questions, schedules, attendance, and full-time enrollment requirements.'), T('Cầu nối giữa sinh viên Việt Nam, ban quản lý nhà trường và DSO.', 'A communication bridge between Vietnamese students, school administrators, and DSOs.'), T('Định hướng đầu khóa, xếp lớp theo trình độ và thông tin cộng đồng tại Norcross, Duluth và Atlanta.', 'New student orientation, level placement, and local community information for Norcross, Duluth, and metro Atlanta.')]),
      (T('Hồ sơ & tình trạng F-1', 'F-1 status & applications'), [T('<strong>Chuyển đổi sang F-1 (I-539)</strong> cho đương đơn đủ điều kiện đang ở Mỹ (B-1/B-2 hoặc diện hợp pháp khác).', '<strong>Change of status to F-1 (I-539)</strong> for eligible applicants inside the U.S. (B-1/B-2 or other valid status).'), T('<strong>Chuyển trường SEVIS</strong> từ trường cũ sang The English Island đúng thời hạn.', '<strong>SEVIS transfers</strong> from previous schools to The English Island within deadlines.'), T('<strong>Khôi phục tình trạng F-1</strong>: chuẩn bị hồ sơ và mẫu I-539.', '<strong>F-1 reinstatement</strong>: packet assembly and Form I-539 preparation.')]),
-     (T('Tuyển sinh & nhập học', 'Admissions & enrollment'), [T('Tiếp nhận hồ sơ nhập học, kiểm tra giấy tờ và sắp xếp chứng từ tài chính để xin I-20.', 'Application intake, identity document checks, and financial documentation for I-20 issuance.'), T('Hỗ trợ đăng ký bài kiểm tra xếp lớp và theo dõi với phòng tuyển sinh.', 'Placement test registration and follow-up with the admissions office.'), T('Lịch khai giảng linh hoạt hàng tháng, phù hợp trước khi chuyển tiếp lên cao đẳng, đại học.', 'Flexible monthly intakes before transferring to U.S. colleges or universities.')]),
+     (T('Tuyển sinh & nhập học', 'Admissions & enrollment'), [T('Tiếp nhận hồ sơ nhập học, kiểm tra giấy tờ và sắp xếp chứng từ tài chính để xin I-20.', 'Application intake, identity document checks, and financial documentation for I-20 issuance.'), T('Hỗ trợ đăng ký bài kiểm tra xếp lớp và theo dõi với phòng tuyển sinh.', 'Placement test registration and follow-up with the admissions office.'), T('Kỳ học International Student Program kéo dài 10 tuần (18 giờ/tuần trong 9 tuần, 162 giờ) theo lịch chính thức của trường, phù hợp trước khi chuyển tiếp lên cao đẳng hoặc đại học.', 'International Student Program terms last 10 weeks (18 hours a week for 9 weeks, 162 hours) on the school’s official calendar, before transferring to a U.S. college or university.')]),
     ]
     body += sec('<div class="grid-3">' + ''.join(f'<div class="card"><h3>{e(t)}</h3>{checks(items)}</div>' for t, items in cards) + '</div>', 'alt')
     body += sec(f'''<h2>{T("Cơ sở học tập & trụ sở chính", "Campus & headquarters")}</h2><p class="muted">{T("Thông tin liên hệ của trường The English Island:", "Contact details for The English Island:")}</p>
@@ -119,6 +119,29 @@ def tei(lang):
              'telephone': '+1-714-251-3679', 'email': 'support@theenglishisland.com'},
         ],
     }
+    start_html = f"""<div class="prose" id="lich-khai-giang">
+<h2>{T("Lịch khai giảng", "Start dates")}</h2>
+<p>{T("Các ngày dưới đây được lấy từ lịch học chính thức năm 2026 của The English Island (chương trình 9 tuần / 162 giờ, trong kỳ 10 tuần). Ngày và hạn chót có thể được trường cập nhật; luôn đối chiếu trang lịch của trường.",
+      "The dates below are taken from The English Island’s official 2026 academic calendar (9-week / 162-hour program within a 10-week term). Dates and deadlines can be updated by the school; always check the school’s calendar page.")}
+ <a href="https://www.theenglishisland.com/academic-calendar/" target="_blank" rel="noopener">theenglishisland.com/academic-calendar</a></p>
+<table class="data">
+<thead><tr><th>{T("Kỳ", "Term")}</th><th>{T("Ngày bắt đầu", "Start date")}</th><th>{T("Ngày kết thúc", "End date")}</th><th>{T("Ngày lễ (không học)", "Holidays (no class)")}</th><th>{T("Hạn chót nhận học viên mới", "Last day to add new students")}</th></tr></thead>
+<tbody>
+<tr><td>{T("Kỳ 1", "Term 1")}</td><td>1/6/2026</td><td>3/13/2026</td><td>1/19 {T("Ngày Martin Luther King Jr.", "Martin Luther King Jr. Day")}</td><td>1/28/2026</td></tr>
+<tr><td>{T("Kỳ 2", "Term 2")}</td><td>3/17/2026</td><td>5/22/2026</td><td></td><td>4/8/2026</td></tr>
+<tr><td>{T("Kỳ 3", "Term 3")}</td><td>5/26/2026</td><td>7/31/2026</td><td>7/3 {T("Ngày Độc lập (Thứ Sáu)", "Independence Day (Friday)")}</td><td>6/17/2026</td></tr>
+<tr><td>{T("Kỳ 4", "Term 4")}</td><td>8/4/2026</td><td>10/9/2026</td><td>9/7 Labor Day</td><td>8/26/2026</td></tr>
+</tbody>
+</table>
+<p>{T("Kỳ 5 năm 2026 được công bố trên lịch chính thức của trường (hạn chót nhận học viên mới: 11/4/2026; nghỉ Lễ Tạ ơn 11/25–11/27; trường đóng cửa 12/19/2026–1/4/2027). Ngày bắt đầu và kết thúc đầy đủ của kỳ 5 cần đối chiếu trực tiếp trên bảng của trường.",
+      "Term 5 of 2026 is published on the school’s official calendar (last day to add new students: 11/4/2026; Thanksgiving holiday 11/25–11/27; school closed 12/19/2026–1/4/2027). Read Term 5’s full start and end dates directly on the school’s table.")}</p>
+<p class="muted">{T("Học phí và khung giờ lớp (tham khảo, có thể thay đổi) được trường công bố tại",
+                    "Tuition and class-time options (for reference, and subject to change) are published by the school at")}
+ <a href="https://www.theenglishisland.com/tuition/" target="_blank" rel="noopener">theenglishisland.com/tuition</a>.
+ {T("Chương trình F-1: 1.599 USD/1 kỳ; 2.899 USD/2 kỳ; 3.999 USD/3 kỳ; 4.999 USD/4 kỳ. Khung giờ: sáng Thứ Hai–Thứ Năm 8:30–13:00; tối Thứ Hai–Thứ Năm 18:00–22:30; hoặc 2 ngày/tuần 8:30–17:50.",
+    "F-1 program: $1,599 for 1 term; $2,899 for 2 terms; $3,999 for 3 terms; $4,999 for 4 terms. Schedule options: morning Monday–Thursday 8:30 a.m.–1:00 p.m.; night Monday–Thursday 6:00–10:30 p.m.; or two days per week 8:30 a.m.–5:50 p.m.")}</p>
+</div>"""
+    body += sec(start_html)
     faqs = __import__('faqs', fromlist=['FAQS']).FAQS(lang).get('tei') or []
     body += sec(faq_block(lang, faqs))
     body += cta_band(lang)
@@ -131,7 +154,7 @@ def reviews(lang):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
     body = hero(lang, T('Đánh giá từ khách hàng', 'Client reviews'), T('Sự an tâm của phụ huynh và sự vững vàng của sinh viên quốc tế tại Hoa Kỳ là thước đo giá trị lớn nhất của chúng tôi.', 'The peace of mind of parents and the confidence of international students in the U.S. are our most important measures of success.'), [(T('Đánh giá', 'Reviews'), None)])
     body += sec(f'''<div class="center"><p class="lead">{T("Toàn bộ đánh giá dưới đây được khách hàng thực tế đăng công khai trên trang Facebook chính thức của Du Học Cùng Con sau khi hoàn thành dịch vụ.", "All reviews below were posted publicly by real clients on the official Du Hoc Cung Con Facebook page after completing their services.")}</p>
-<p><a class="fb-score" href="{C["fb"]}" target="_blank" rel="noopener">{icon("fb")} 100% Recommend <span class="stars">★★★★★</span></a></p></div>
+<p><a class="fb-score" href="{C["fb"]}" target="_blank" rel="noopener">{icon("fb")} Facebook <span class="stars">★★★★★</span></a></p></div>
 <div style="margin-top:28px">{reviews_html(lang, 5, full=True)}</div>
 <p class="center" style="margin-top:28px"><a class="btn btn-outline" href="{C["fb"]}" target="_blank" rel="noopener">{icon("fb")} {T("Viết đánh giá trên Facebook ↗", "Leave a review on Facebook ↗")}</a></p>''', 'alt')
     body += cta_band(lang)
@@ -238,3 +261,53 @@ def partners(lang):
         T('Trường đối tác tại Mỹ | Du Học Cùng Con', 'Partner schools in the U.S. | Du Hoc Cung Con'),
         T('Trường đối tác và chương trình ESL, cao đẳng, đại học, sau đại học mà Du Học Cùng Con hỗ trợ kết nối. Học phí chỉ mang tính tham khảo.',
           'Partner schools and ESL, college, undergraduate and graduate programs Du Hoc Cung Con can help you connect with. Tuition figures are for reference only.'))
+
+def withchild(lang):
+    vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
+    h1 = T('Du học cùng con tại Mỹ', 'Study in the U.S. with your child')
+    lead = T('Phụ huynh theo học, con đồng hành và có thể học trường công lập theo quy định áp dụng.',
+             'A parent studies in the U.S. while a child accompanies them and may attend public school where the rules allow.')
+    intro = T(
+        f'{geo_line(lang)} Du học cùng con là hướng hỗ trợ để phụ huynh theo học một chương trình tại Mỹ — thường là cao học, thạc sĩ hoặc tiến sĩ — và các con dưới 21 tuổi đi theo với visa phụ thuộc. Thông tin trên trang này lấy từ nội dung Du Học Cùng Con đã công bố; điều kiện visa và học tập do cơ quan và nhà trường quyết định.',
+        f'{geo_line(lang)} “Study with your child” is support for a parent enrolled in a U.S. program — often a master’s or doctoral program — while children under 21 accompany them in dependent status. This page uses information Du Hoc Cung Con has already published; visa and school eligibility are decided by the government and the school.')
+    body = hero(lang, h1, lead, [
+        (T('Hỗ trợ du học sinh', 'Student services'), url('student', lang)),
+        (T('Du học cùng con', 'Study with your child'), None)])
+    body += sec(f'''<div class="prose">
+<p>{intro}</p>
+<p>{T('Thay vì chờ con đủ tự tin để đi du học một mình (thường từ lớp 9–12), gia đình có thể sắp xếp để con học trường công lập ở Mỹ sớm hơn, với sự đồng hành của ba hoặc mẹ. Ba hoặc mẹ là du học sinh các chương trình cao học, thạc sĩ, tiến sĩ; các con dưới 21 tuổi có visa phụ thuộc và, khi đủ điều kiện, được học trường công đến hết lớp 12. Trẻ em có thể được hỗ trợ dụng cụ học tập, xe buýt đưa đón tùy học khu. Nếu tiếng Anh không phải tiếng mẹ đẻ, một số trường còn hỗ trợ lớp ESL miễn phí.',
+      'Instead of waiting until a child is ready to study abroad alone (often from grades 9–12), a family may arrange for the child to attend U.S. public school earlier, accompanied by a parent. The parent enrolls in a graduate, master’s, or doctoral program; children under 21 travel in dependent status and, when eligible, may attend public school through grade 12. Districts may offer supports such as school supplies or bus service. If English is not the child’s first language, some schools also offer free ESL classes.')}</p>
+<p>{T('Khi con đã trưởng thành và tự tin bước tiếp trên hành trình riêng, phụ huynh có thể hoàn thành chương trình và trở về Việt Nam. Các con vẫn có thể tiếp tục học tại Mỹ với nhiều lựa chọn chương trình phù hợp năng lực và định hướng.',
+      'When the child is ready to continue independently, the parent may complete their program and return to Vietnam. The children may continue studying in the U.S. in programs that fit their ability and goals.')}</p>
+<p class="btn-row"><a class="btn btn-primary" href="{cta_href(lang)}">{e(cta_label(lang))}</a></p>
+<h2>{T('Vì sao phụ huynh cân nhắc du học cùng con', 'Why parents consider studying with their child')}</h2>
+<ul>
+<li>{T('Đồng hành cùng con trong quá trình học tập và phát triển.', 'Accompany the child through school and daily life.')}</li>
+<li>{T('Trải nghiệm môi trường sống, giáo dục và văn hóa tại Mỹ.', 'Experience daily life, education, and culture in the United States.')}</li>
+<li>{T('Tăng cơ hội phát triển nghề nghiệp và hội nhập quốc tế của phụ huynh.', 'Widen the parent’s professional development and international experience.')}</li>
+</ul>
+<h2>{T('Học thạc sĩ, tiến sĩ và hồ sơ visa', 'Master’s or doctoral study and the visa file')}</h2>
+<p>{T('Đối với phụ huynh muốn học lên cao, nội dung hiện có của chúng tôi nêu rằng đăng ký chương trình Thạc sĩ (Master) hoặc Tiến sĩ (PhD/Doctor) thường thể hiện mục tiêu học tập rõ ràng, kế hoạch phát triển nghề nghiệp lâu dài, và hồ sơ có tính thuyết phục hơn so với một số chương trình ngắn hạn. Đây là yếu tố được đề cập khi chuẩn bị hồ sơ xin visa du học — không phải cam kết đậu visa.',
+      'For parents who want to pursue graduate study, our existing information notes that a master’s or doctoral program often shows a clear academic goal, a longer-term career plan, and a more substantive file than some shorter programs. That is a point we raise when preparing a student-visa file — not a promise that a visa will be issued.')}</p>
+<h2>{T('Cơ hội sau khi hoàn thành chương trình', 'After the parent completes the program')}</h2>
+<ul>
+<li>{T('Mở rộng mạng lưới quan hệ quốc tế.', 'A wider international network.')}</li>
+<li>{T('Tiếp cận cơ hội việc làm chất lượng cao khi đủ điều kiện.', 'Access to higher-quality work opportunities when eligible.')}</li>
+<li>{T('Nâng cao năng lực chuyên môn và bằng cấp quốc tế.', 'Stronger professional skills and an international credential.')}</li>
+</ul>
+<h2>{T('Du Học Cùng Con hỗ trợ những gì', 'How Du Hoc Cung Con can help')}</h2>
+<ul>
+<li>{T('Tư vấn chọn trường phù hợp cho cả phụ huynh và học sinh.', 'School-selection guidance for both the parent and the student.')}</li>
+<li>{T('Hỗ trợ hồ sơ nhập học và giấy tờ xin visa tại lãnh sự quán.', 'Admissions paperwork and documents for a consular visa application.')}</li>
+<li>{T('Định hướng lộ trình học tập rõ ràng.', 'A clear outline of the study path.')}</li>
+<li>{T('Đồng hành các thủ tục hành chính trước, trong và sau khi đến Mỹ.', 'Administrative support before, during, and after arrival in the United States.')}</li>
+</ul>
+<p>{T('Xem thêm câu chuyện liên quan:', 'Related articles:')}
+ <a href="{NEWS_BASE[lang] + ('cha-me-hoc-thac-si-con-hoc-truong-cong-lap-den-lop-12' if vi else 'parents-earn-a-masters-degree-while-children-attend-us-public-school') + '/'}">{T('Cha mẹ học thạc sĩ, con học trường công lập đến lớp 12', 'Parents pursue master’s degrees; children attend public school through 12th grade')}</a>;
+ <a href="{NEWS_BASE[lang] + ('du-hoc-my-cung-con-cua-ban' if vi else 'study-in-the-usa-with-your-child') + '/'}">{T('Du học Mỹ cùng con của bạn', 'Study in the USA with your child')}</a>.</p>
+</div>''')
+    # Use family4 / school-bus if those image ids exist; otherwise skip invented images.
+    return finish_service(lang, 'withchild', body,
+        T('Du học cùng con tại Mỹ | Du Học Cùng Con', 'Study in the U.S. with your child | Du Hoc Cung Con'),
+        T('Du Học Cùng Con tại Georgia hỗ trợ phụ huynh theo học tại Mỹ và con đồng hành (visa phụ thuộc, trường công đến lớp 12 khi đủ điều kiện). Đặt lịch hẹn — hỗ trợ F-1 trên toàn nước Mỹ.',
+          'Du Hoc Cung Con in Georgia helps a parent study in the U.S. while a child accompanies them (dependent status; public school through grade 12 when eligible). Book an appointment — F-1 support nationwide.'))

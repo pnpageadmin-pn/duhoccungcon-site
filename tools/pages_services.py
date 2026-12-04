@@ -8,7 +8,7 @@ def services(lang):
     body += sec(f'<span class="eyebrow">{T("Di trú Hoa Kỳ", "U.S. immigration")}</span><h2>{T("Hồ sơ bảo lãnh & di trú", "Family petitions & immigration filings")}</h2><div class="grid-3" class="is-spaced">{svc_cards(lang, group="imm")}</div>', 'alt')
     return finish_service(lang, 'services', body,
         T('Dịch vụ hỗ trợ hồ sơ di trú & Du Học Sinh tại Mỹ | Du Học Cùng Con', 'Immigration filings & student support services | Du Hoc Cung Con'),
-        T('Các dịch vụ của Du Học Cùng Con: bảo lãnh thân nhân, thi quốc tịch N-400, xin I-20, chuyển trường SEVIS, khôi phục F-1, trích lục hồ sơ di trú, dịch thuật.', 'Du Hoc Cung Con services: family sponsorship, Form I-20 admissions, SEVIS transfers, F-1 reinstatement, immigration record retrieval and more.'))
+        T('Các dịch vụ của Du Học Cùng Con: bảo lãnh thân nhân, thi quốc tịch N-400, xin I-20, chuyển trường SEVIS, khôi phục F-1, dịch thuật giấy tờ.', 'Du Hoc Cung Con services: family sponsorship, Form I-20 admissions, SEVIS transfers, F-1 reinstatement, document translation and more.'))
 
 def family(lang):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)

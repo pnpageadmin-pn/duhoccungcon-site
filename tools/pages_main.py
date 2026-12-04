@@ -48,7 +48,7 @@ def home(lang, latest_posts_html, featured_html=""):
 </div></section>
 <section class="section"><div class="wrap">
 <div class="center"><span class="eyebrow">{T("Khách hàng nói gì về chúng tôi", "What our clients say")}</span><h2>{T("Niềm tin của các gia đình và du học sinh Việt tại Hoa Kỳ", "The trust of Vietnamese families and students in the U.S.")}</h2>
-<p><a class="fb-score" href="{C["fb"]}" target="_blank" rel="noopener">{icon("fb")} 100% Recommend <span class="stars">★★★★★</span></a></p></div>
+<p><a class="fb-score" href="{C["fb"]}" target="_blank" rel="noopener">{icon("fb")} Facebook <span class="stars">★★★★★</span></a></p></div>
 <div class="is-spaced">{reviews_html(lang, 3)}</div>
 <p class="center" class="is-spaced"><a class="btn btn-outline" href="{url("reviews", lang)}">{T("Xem thêm đánh giá →", "More reviews →")}</a></p>
 </div></section>

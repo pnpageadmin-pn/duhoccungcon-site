@@ -1,1606 +1,1630 @@
 {
- "3": {
-  "src": "3-tUYvG2PragvKZkag.jpeg",
-  "w": 2752,
-  "h": 1536,
-  "variants": [
-   [
-    640,
-    "3-640.webp"
-   ],
-   [
-    1200,
-    "3-1200.webp"
-   ]
-  ],
-  "alt": "Từ Yêu Cầu Xét Duyệt Khẩn (Expedite Request) Đến Tấm Thẻ Xanh Mỹ được chấp thuận"
- },
- "1": {
-  "src": "1-rQqzKDXUXOJnUoZw.jpg",
-  "w": 2226,
-  "h": 2048,
-  "variants": [
-   [
-    640,
-    "1-640.webp"
-   ],
-   [
-    1200,
-    "1-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "rfe-approved": {
-  "src": "rfe_approved-XqaFz3hdeBIXCE7O.jpg",
-  "w": 2400,
-  "h": 1792,
-  "variants": [
-   [
-    640,
-    "rfe-approved-640.webp"
-   ],
-   [
-    1200,
-    "rfe-approved-1200.webp"
-   ]
-  ],
-  "alt": "Marriage green card RFE approval"
- },
- "rfe-approve-1": {
-  "src": "rfe-approve_1-DBNkmOfcR2hJl0LB.jpeg",
-  "w": 1263,
-  "h": 1031,
-  "variants": [
-   [
-    640,
-    "rfe-approve-1-640.webp"
-   ],
-   [
-    1200,
-    "rfe-approve-1-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "chuyen-truong-1": {
-  "src": "chuyen-truong-1-miX0hNr4IedGboYn.jpeg",
-  "w": 1612,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "chuyen-truong-1-640.webp"
-   ],
-   [
-    1200,
-    "chuyen-truong-1-1200.webp"
-   ]
-  ],
-  "alt": "Chuyển Trường Khi Du Học Mỹ Có Được Không?"
- },
- "news-j1-f1-approved": {
-  "src": "news_j1_f1_approved-xNr2hz2PTcmnslfv.jpg",
-  "w": 1529,
-  "h": 1052,
-  "variants": [
-   [
-    640,
-    "news-j1-f1-approved-640.webp"
-   ],
-   [
-    1200,
-    "news-j1-f1-approved-1200.webp"
-   ]
-  ],
-  "alt": "J-1 to F-1 change of status approval"
- },
- "news-approve-j1-f1-88kb": {
-  "src": "news_approve-j1_f1_88kb-Pju91u5ER0pZaxUP.png",
-  "w": 766,
-  "h": 711,
-  "variants": [
-   [
-    640,
-    "news-approve-j1-f1-88kb-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "img-8575": {
-  "src": "img_8575-yEb8ANym8Icj390q.jpg",
-  "w": 2139,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "img-8575-640.webp"
-   ],
-   [
-    1200,
-    "img-8575-1200.webp"
-   ]
-  ],
-  "alt": "Meeting with a partner school representative"
- },
- "2-img-8081-post-1": {
-  "src": "2_img_8081_post_1-Xz2UlqusgMD9xNYG.png",
-  "w": 1219,
-  "h": 730,
-  "variants": [
-   [
-    640,
-    "2-img-8081-post-1-640.webp"
-   ],
-   [
-    1200,
-    "2-img-8081-post-1-1200.webp"
-   ]
-  ],
-  "alt": "PN cập nhật đối tác quy định mới cho du học sinh Mỹ 2026"
- },
- "banner-img-8086": {
-  "src": "banner_img_8086-F8LXgs3Djfxpj9fi.jpg",
-  "w": 2880,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "banner-img-8086-640.webp"
-   ],
-   [
-    1200,
-    "banner-img-8086-1200.webp"
-   ]
-  ],
-  "alt": "Students and staff during a study session"
- },
- "dhcc-3": {
-  "src": "dhcc_3-tw7DxfWvRhygmVNO.png",
-  "w": 1024,
-  "h": 491,
-  "variants": [
-   [
-    640,
-    "dhcc-3-640.webp"
-   ]
-  ],
-  "alt": "Du học cùng con tại Mỹ: Cha mẹ học Thạc sĩ, con học trường công lập đến lớp 12"
- },
- "dhcc-2": {
-  "src": "dhcc_2-gQR8nDaEsnDpKaWk.png",
-  "w": 1024,
-  "h": 1536,
-  "variants": [
-   [
-    640,
-    "dhcc-2-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "reinstatement-approval": {
-  "src": "reinstatement_approval-k7DRMEFmtTSsVAJk.png",
-  "w": 1536,
-  "h": 1024,
-  "variants": [
-   [
-    640,
-    "reinstatement-approval-640.webp"
-   ],
-   [
-    1200,
-    "reinstatement-approval-1200.webp"
-   ]
-  ],
-  "alt": "USCIS F-1 reinstatement approval notice (personal details hidden)"
- },
- "1-fapixo": {
-  "src": "1-FapIXo6ID6uqqOnO.jpg",
-  "w": 1146,
-  "h": 1299,
-  "variants": [
-   [
-    640,
-    "1-fapixo-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "georgia-2": {
-  "src": "georgia-2-oZ3V6Twn4cxBWFIv.png",
-  "w": 1536,
-  "h": 1024,
-  "variants": [
-   [
-    640,
-    "georgia-2-640.webp"
-   ],
-   [
-    1200,
-    "georgia-2-1200.webp"
-   ]
-  ],
-  "alt": "Du Học Mỹ Tại Bang Georgia: Học Phí Chỉ Từ 6.000 USD/Năm"
- },
- "img-1842": {
-  "src": "img_1842-KH2OAhrlod9w3OzV.png",
-  "w": 1917,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "img-1842-640.webp"
-   ],
-   [
-    1200,
-    "img-1842-1200.webp"
-   ]
-  ],
-  "alt": "Hành Trình \"Mục Sở Thị\" Các Trường Tư Thục Mỹ Cho Du Học Sinh"
- },
- "img-1836": {
-  "src": "img_1836-aIjSyVtIMQLu0EZi.jpg",
-  "w": 2880,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "img-1836-640.webp"
-   ],
-   [
-    1200,
-    "img-1836-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "georgia": {
-  "src": "georgia-5FkntMt6JDXX1B6Z.png",
-  "w": 1327,
-  "h": 768,
-  "variants": [
-   [
-    640,
-    "georgia-640.webp"
-   ],
-   [
-    1200,
-    "georgia-1200.webp"
-   ]
-  ],
-  "alt": "Chương trình Cử nhân tại Georgia với chi phí tối ưu"
- },
- "california-program-calmu-1": {
-  "src": "california-program-calmu_1-5CkIDAI79SetGdCb.png",
-  "w": 1536,
-  "h": 814,
-  "variants": [
-   [
-    640,
-    "california-program-calmu-1-640.webp"
-   ],
-   [
-    1200,
-    "california-program-calmu-1-1200.webp"
-   ]
-  ],
-  "alt": "Cơ hội du học California: Chương trình đại học 4 năm, chi phí tối ưu"
- },
- "california-program-calmu": {
-  "src": "california-program-calmu-9OQe2pfthrl0THJp.png",
-  "w": 1233,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "california-program-calmu-640.webp"
-   ],
-   [
-    1200,
-    "california-program-calmu-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "11": {
-  "src": "11-ohDk95nkN3B4edu6.png",
-  "w": 1024,
-  "h": 419,
-  "variants": [
-   [
-    640,
-    "11-640.webp"
-   ]
-  ],
-  "alt": "MBA tại Mỹ – Đi học là có việc ngay từ ngày đầu!"
- },
- "1-wujsyn": {
-  "src": "1-WUjSynGpvlBGIaJn.jpg",
-  "w": 1024,
-  "h": 1536,
-  "variants": [
-   [
-    640,
-    "1-wujsyn-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "nursing": {
-  "src": "nursing-vXJurK9W8qYH1Uxe.png",
-  "w": 1536,
-  "h": 1024,
-  "variants": [
-   [
-    640,
-    "nursing-640.webp"
-   ],
-   [
-    1200,
-    "nursing-1200.webp"
-   ]
-  ],
-  "alt": "Học ngành Nursing tại Mỹ – Lộ trình nhanh, chi phí hợp lý, cơ hội định cư cao"
- },
- "medical-assist-1": {
-  "src": "medical-assist_1-lKjPEVYTjEPS6GcV.png",
-  "w": 1024,
-  "h": 721,
-  "variants": [
-   [
-    640,
-    "medical-assist-1-640.webp"
-   ]
-  ],
-  "alt": "Chương Trình Medical Assistant Tại Mỹ – Học 1 Năm, OPT 1 Năm, Cơ Hội Làm Việc Ngành Healthcare"
- },
- "medical-assist": {
-  "src": "medical-assist-fJYdEdCZuMFP7l6K.png",
-  "w": 1024,
-  "h": 1536,
-  "variants": [
-   [
-    640,
-    "medical-assist-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "gemini-generated-image-t09rrtt09rrtt09r": {
-  "src": "gemini_generated_image_t09rrtt09rrtt09r-jqnTP2wHPxg1m07H.png",
-  "w": 842,
-  "h": 1264,
-  "variants": [
-   [
-    640,
-    "gemini-generated-image-t09rrtt09rrtt09r-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "whu-1": {
-  "src": "whu_1-uNlXRrtov2jciHcR.png",
-  "w": 1016,
-  "h": 670,
-  "variants": [
-   [
-    640,
-    "whu-1-640.webp"
-   ]
-  ],
-  "alt": "Giới thiệu Washington Heritage University (WHUVA)"
- },
- "uhu-2": {
-  "src": "uhu_2-gXim10TSR2oqqnh9.png",
-  "w": 861,
-  "h": 511,
-  "variants": [
-   [
-    640,
-    "uhu-2-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "1-alyikl": {
-  "src": "1-ALyikl7GIIMPITni.png",
-  "w": 1327,
-  "h": 768,
-  "variants": [
-   [
-    640,
-    "1-alyikl-640.webp"
-   ],
-   [
-    1200,
-    "1-alyikl-1200.webp"
-   ]
-  ],
-  "alt": "Awaken the Study Abroad Dream: USA University Tour with PN Education Services"
- },
- "1-2": {
-  "src": "1-2-Bo6XkZOg4nOEY7rU.png",
-  "w": 1408,
-  "h": 768,
-  "variants": [
-   [
-    640,
-    "1-2-640.webp"
-   ],
-   [
-    1200,
-    "1-2-1200.webp"
-   ]
-  ],
-  "alt": "Hướng dẫn chi tiết các bước và danh mục giấy tờ cần thiết để gia hạn visa F-1"
- },
- "2-2": {
-  "src": "2-2-8n8iQxf0PG0OMMaX.png",
-  "w": 1408,
-  "h": 768,
-  "variants": [
-   [
-    640,
-    "2-2-640.webp"
-   ],
-   [
-    1200,
-    "2-2-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "3-3": {
-  "src": "3-3-YRIDkhzAVyGrna6U.png",
-  "w": 1408,
-  "h": 768,
-  "variants": [
-   [
-    640,
-    "3-3-640.webp"
-   ],
-   [
-    1200,
-    "3-3-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "4": {
-  "src": "4-QyMvzxYs3DmfyALc.png",
-  "w": 1408,
-  "h": 768,
-  "variants": [
-   [
-    640,
-    "4-640.webp"
-   ],
-   [
-    1200,
-    "4-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "1-oggtbh": {
-  "src": "1-OGGTBH5KROjRLnq1.jpg",
-  "w": 1165,
-  "h": 564,
-  "variants": [
-   [
-    640,
-    "1-oggtbh-640.webp"
-   ]
-  ],
-  "alt": "Du Học Mỹ Cùng Con của bạn"
- },
- "1-5px2my": {
-  "src": "1-5PX2MYkaI9lCkdvQ.png",
-  "w": 1054,
-  "h": 759,
-  "variants": [
-   [
-    640,
-    "1-5px2my-640.webp"
-   ]
-  ],
-  "alt": "Visa Bulletin tháng 03/2026"
- },
- "student1": {
-  "src": "student1-4W1PZwOTEATE8v4m.png",
-  "w": 607,
-  "h": 604,
-  "variants": [
-   [
-    607,
-    "student1-607.webp"
-   ]
-  ],
-  "alt": "Chuyển tiếp từ High School lên College hoặc University"
- },
- "transfer-highschool": {
-  "src": "transfer-highschool-o2Ejni44GH3bQTtl.png",
-  "w": 1080,
-  "h": 1350,
-  "variants": [
-   [
-    640,
-    "transfer-highschool-640.webp"
-   ]
-  ],
-  "alt": "Trích Lục Hồ Sơ Di Trú Mỹ: Giải Pháp Minh Bạch"
- },
- "pro": {
-  "src": "pro-K5OKzyQiiAneNzQj.png",
-  "w": 439,
-  "h": 406,
-  "variants": [
-   [
-    439,
-    "pro-439.webp"
-   ]
-  ],
-  "alt": "Minh bạch từ hồ sơ đầu tiên – An tâm đến bước cuối cùng"
- },
- "transparent": {
-  "src": "transparent-1tddne4SlrYJjKSr.png",
-  "w": 1536,
-  "h": 1024,
-  "variants": [
-   [
-    640,
-    "transparent-640.webp"
-   ],
-   [
-    1200,
-    "transparent-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "593334226-10163299584052969-3240066273044888498-n": {
-  "src": "593334226_10163299584052969_3240066273044888498_n-h8WgdmxQYVR1eV9B.jpg",
-  "w": 1189,
-  "h": 2048,
-  "variants": [
-   [
-    640,
-    "593334226-10163299584052969-3240066273044888498-n-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "transparent2": {
-  "src": "transparent2-0iPoiue2wSNFecAR.png",
-  "w": 1024,
-  "h": 822,
-  "variants": [
-   [
-    640,
-    "transparent2-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "student2": {
-  "src": "student2-4OU62RyevoQaKdmZ.png",
-  "w": 943,
-  "h": 631,
-  "variants": [
-   [
-    640,
-    "student2-640.webp"
-   ]
-  ],
-  "alt": "Chuyển Trường Khi Đang Du Học Mỹ: Bạn Cần Biết Gì?"
- },
- "screenshot-2025-11-26-103457": {
-  "src": "screenshot-2025-11-26-103457-qyGZdBJW4sWupkOo.png",
-  "w": 754,
-  "h": 574,
-  "variants": [
-   [
-    640,
-    "screenshot-2025-11-26-103457-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "6": {
-  "src": "6-KmPmBsrEFTJ3S9Kv.jpg",
-  "w": 1080,
-  "h": 1350,
-  "variants": [
-   [
-    640,
-    "6-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "5": {
-  "src": "5-3Oys7Ck5NP18frsT.jpg",
-  "w": 1080,
-  "h": 1350,
-  "variants": [
-   [
-    640,
-    "5-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "esl1": {
-  "src": "esl1-oPrIa6gzhDqXdGer.png",
-  "w": 1153,
-  "h": 766,
-  "variants": [
-   [
-    640,
-    "esl1-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "esl2": {
-  "src": "esl2-eNkZPaiVXut5T3E0.png",
-  "w": 1426,
-  "h": 634,
-  "variants": [
-   [
-    640,
-    "esl2-640.webp"
-   ],
-   [
-    1200,
-    "esl2-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "primary-troy-logo-stacked": {
-  "src": "primary-troy-logo-stacked-XKYi9VX6Uvbrvl4f.png",
-  "w": 1500,
-  "h": 900,
-  "variants": [
-   [
-    640,
-    "primary-troy-logo-stacked-640.webp"
-   ],
-   [
-    1200,
-    "primary-troy-logo-stacked-1200.webp"
-   ]
-  ],
-  "alt": "Troy University logo"
- },
- "troy": {
-  "src": "troy-uOIyVYBIFdlVnGZK.png",
-  "w": 1456,
-  "h": 817,
-  "variants": [
-   [
-    640,
-    "troy-640.webp"
-   ],
-   [
-    1200,
-    "troy-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "3-orcrdk": {
-  "src": "3-orCRdkzXH8bXactZ.png",
-  "w": 1420,
-  "h": 706,
-  "variants": [
-   [
-    640,
-    "3-orcrdk-640.webp"
-   ],
-   [
-    1200,
-    "3-orcrdk-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "13055ea3-5397-436a-b247-91e2f6ce378a": {
-  "src": "13055ea3-5397-436a-b247-91e2f6ce378a-Adwbrz4Njhv8UBAj.png",
-  "w": 1536,
-  "h": 1024,
-  "variants": [
-   [
-    640,
-    "13055ea3-5397-436a-b247-91e2f6ce378a-640.webp"
-   ],
-   [
-    1200,
-    "13055ea3-5397-436a-b247-91e2f6ce378a-1200.webp"
-   ]
-  ],
-  "alt": "Tình hình đóng cửa một phần của chính phủ Hoa Kỳ ảnh hưởng như thế nào đến việc xử lý hồ sơ bảo lãnh thân nhân"
- },
- "571185565-122153704382742356-5405320041407842754-n": {
-  "src": "571185565_122153704382742356_5405320041407842754_n-mePg8bkykzHKKRaZ.jpg",
-  "w": 1897,
-  "h": 930,
-  "variants": [
-   [
-    640,
-    "571185565-122153704382742356-5405320041407842754-n-640.webp"
-   ],
-   [
-    1200,
-    "571185565-122153704382742356-5405320041407842754-n-1200.webp"
-   ]
-  ],
-  "alt": "Georgia State University"
- },
- "572274477-122153706986742356-1587461230983595511-n": {
-  "src": "572274477_122153706986742356_1587461230983595511_n-Yle41qkgprTv338v.jpg",
-  "w": 590,
-  "h": 498,
-  "variants": [
-   [
-    590,
-    "572274477-122153706986742356-1587461230983595511-n-590.webp"
-   ]
-  ],
-  "alt": ""
- },
- "screenshot-2025-10-25-111007": {
-  "src": "screenshot-2025-10-25-111007-Yan04q6bgpF3Z0xl.png",
-  "w": 683,
-  "h": 610,
-  "variants": [
-   [
-    640,
-    "screenshot-2025-10-25-111007-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "imgl0321": {
-  "src": "imgl0321-AzG3eGBDb9FOOqBG.jpg",
-  "w": 3240,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "imgl0321-640.webp"
-   ],
-   [
-    1200,
-    "imgl0321-1200.webp"
-   ]
-  ],
-  "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
- },
- "azura": {
-  "src": "azura-m5KLgGNGnOcWloM7.jpg",
-  "w": 904,
-  "h": 1280,
-  "variants": [
-   [
-    640,
-    "azura-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "imgl0105": {
-  "src": "imgl0105-AoPqG6GgkwCOzgPZ.jpg",
-  "w": 3240,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "imgl0105-640.webp"
-   ],
-   [
-    1200,
-    "imgl0105-1200.webp"
-   ]
-  ],
-  "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
- },
- "imgl0094": {
-  "src": "imgl0094-A1aBJa51DaF4Dzjw.jpg",
-  "w": 3240,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "imgl0094-640.webp"
-   ],
-   [
-    1200,
-    "imgl0094-1200.webp"
-   ]
-  ],
-  "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
- },
- "imgl0207": {
-  "src": "imgl0207-YZ9xb7beLWhE25Eq.jpg",
-  "w": 3240,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "imgl0207-640.webp"
-   ],
-   [
-    1200,
-    "imgl0207-1200.webp"
-   ]
-  ],
-  "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
- },
- "imgl0119": {
-  "src": "imgl0119-mP42Q7BMqPCp0Wwj.jpg",
-  "w": 3240,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "imgl0119-640.webp"
-   ],
-   [
-    1200,
-    "imgl0119-1200.webp"
-   ]
-  ],
-  "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
- },
- "imgl0428": {
-  "src": "imgl0428-dWxBbBvJEDIblKyw.jpg",
-  "w": 3240,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "imgl0428-640.webp"
-   ],
-   [
-    1200,
-    "imgl0428-1200.webp"
-   ]
-  ],
-  "alt": "Group photo at the EB-3 seminar with Azura Global"
- },
- "startup-phong": {
-  "src": "startup_phong-A0xlO5wNVMi7vzlB.jpg",
-  "w": 3543,
-  "h": 2035,
-  "variants": [
-   [
-    640,
-    "startup-phong-640.webp"
-   ],
-   [
-    1200,
-    "startup-phong-1200.webp"
-   ]
-  ],
-  "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
- },
- "imgl0072": {
-  "src": "imgl0072-mjEq9EvgNgCpN6NO.jpg",
-  "w": 1440,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "imgl0072-640.webp"
-   ],
-   [
-    1200,
-    "imgl0072-1200.webp"
-   ]
-  ],
-  "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
- },
- "imgl0104": {
-  "src": "imgl0104-dJo54Bg1Zrc3lbDY.jpg",
-  "w": 3240,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "imgl0104-640.webp"
-   ],
-   [
-    1200,
-    "imgl0104-1200.webp"
-   ]
-  ],
-  "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
- },
- "imgl0099": {
-  "src": "imgl0099-mnlqvlo1yxigKaax.jpg",
-  "w": 3240,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "imgl0099-640.webp"
-   ],
-   [
-    1200,
-    "imgl0099-1200.webp"
-   ]
-  ],
-  "alt": "Du Học Cùng Con at a partner event in the U.S."
- },
- "imgl0264": {
-  "src": "imgl0264-mnlq9lWRqGTVjMP6.jpg",
-  "w": 3240,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "imgl0264-640.webp"
-   ],
-   [
-    1200,
-    "imgl0264-1200.webp"
-   ]
-  ],
-  "alt": "Speaker at the EB-3 seminar hosted with Azura Global"
- },
- "studyinusa1": {
-  "src": "studyinusa1-m2WppLp9yvtQQBLa.jpg",
-  "w": 274,
-  "h": 182,
-  "variants": [
-   [
-    274,
-    "studyinusa1-274.webp"
-   ]
-  ],
-  "alt": "Những thông tin hữu ích bạn cần quan tâm khi mới đến Mỹ"
- },
- "work": {
-  "src": "work-YanyX7aa8LUDO3Np.jpg",
-  "w": 972,
-  "h": 402,
-  "variants": [
-   [
-    640,
-    "work-640.webp"
-   ]
-  ],
-  "alt": "Học Nghề Miễn Phí Ở Mỹ"
- },
- "ssn": {
-  "src": "ssn-d9576J0eXeHPO4pd.png",
-  "w": 1292,
-  "h": 1320,
-  "variants": [
-   [
-    640,
-    "ssn-640.webp"
-   ],
-   [
-    1200,
-    "ssn-1200.webp"
-   ]
-  ],
-  "alt": "Các loại giấy phép làm việc và điều kiện"
- },
- "ta3m-tao-c-ca-c-loao-i-ead-ssn": {
-  "src": "ta3m-tao-c-ca-c-loao-i-ead-ssn-mp8Wp0rlvyswq1Pn.jpg",
-  "w": 1326,
-  "h": 750,
-  "variants": [
-   [
-    640,
-    "ta3m-tao-c-ca-c-loao-i-ead-ssn-640.webp"
-   ],
-   [
-    1200,
-    "ta3m-tao-c-ca-c-loao-i-ead-ssn-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "img-0542": {
-  "src": "img_0542-AzG30NK99eh6Vqp1.jpeg",
-  "w": 940,
-  "h": 788,
-  "variants": [
-   [
-    640,
-    "img-0542-640.webp"
-   ]
-  ],
-  "alt": "Tìm hiểu về Economic Hardship Work Permit (EAD)"
- },
- "499835746-122129239628742356-387224988261050242-n": {
-  "src": "499835746_122129239628742356_387224988261050242_n-mP4OazlQGnHe6We4.jpg",
-  "w": 592,
-  "h": 747,
-  "variants": [
-   [
-    592,
-    "499835746-122129239628742356-387224988261050242-n-592.webp"
-   ]
-  ],
-  "alt": ""
- },
- "uscis-work-permit": {
-  "src": "uscis_work-permit-YKbEE5vD9zTeW68X.png",
-  "w": 1039,
-  "h": 484,
-  "variants": [
-   [
-    640,
-    "uscis-work-permit-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "550068448-122149552166742356-7161188880640611732-n": {
-  "src": "550068448_122149552166742356_7161188880640611732_n-m7VDvWKDjJF3L9gO.jpg",
-  "w": 2048,
-  "h": 1536,
-  "variants": [
-   [
-    640,
-    "550068448-122149552166742356-7161188880640611732-n-640.webp"
-   ],
-   [
-    1200,
-    "550068448-122149552166742356-7161188880640611732-n-1200.webp"
-   ]
-  ],
-  "alt": "Các khóa học tiếng Anh ESL tại Mỹ: Học phí và miễn phí"
- },
- "family1": {
-  "src": "family1-20mq1x41ZsyVHb1x.png",
-  "w": 598,
-  "h": 397,
-  "variants": [
-   [
-    598,
-    "family1-598.webp"
-   ]
-  ],
-  "alt": ""
- },
- "family3": {
-  "src": "family3-pWlPDvh1Dw9d5dwx.png",
-  "w": 580,
-  "h": 457,
-  "variants": [
-   [
-    580,
-    "family3-580.webp"
-   ]
-  ],
-  "alt": ""
- },
- "bapso-lapsnh-va-ps-cha-ng": {
-  "src": "bapso-lapsnh-va-ps-cha-ng-YrDWj8NbyWiLgWRn.jpg",
-  "w": 1329,
-  "h": 751,
-  "variants": [
-   [
-    640,
-    "bapso-lapsnh-va-ps-cha-ng-640.webp"
-   ],
-   [
-    1200,
-    "bapso-lapsnh-va-ps-cha-ng-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "n400-form": {
-  "src": "n400-form-AGB6RMO3NRikL3eN.png",
-  "w": 739,
-  "h": 601,
-  "variants": [
-   [
-    640,
-    "n400-form-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "n-400-interview": {
-  "src": "n-400-interview-AE0oRM53zGTyaGnm.png",
-  "w": 997,
-  "h": 624,
-  "variants": [
-   [
-    640,
-    "n-400-interview-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "i-94-uscis-page": {
-  "src": "i-94-uscis-page-AMqbQkRQG9cQgJee.png",
-  "w": 1588,
-  "h": 783,
-  "variants": [
-   [
-    640,
-    "i-94-uscis-page-640.webp"
-   ],
-   [
-    1200,
-    "i-94-uscis-page-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "sample-visa": {
-  "src": "sample-visa-mp8qWroobrFxvEq8.png",
-  "w": 556,
-  "h": 415,
-  "variants": [
-   [
-    556,
-    "sample-visa-556.webp"
-   ]
-  ],
-  "alt": ""
- },
- "da-ch-thuaot": {
-  "src": "da-ch-thuaot-d9510kXxDncPGp1k.jpg",
-  "w": 1324,
-  "h": 748,
-  "variants": [
-   [
-    640,
-    "da-ch-thuaot-640.webp"
-   ],
-   [
-    1200,
-    "da-ch-thuaot-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "family4": {
-  "src": "family4-3iQR3dXbUkNAcKjz.png",
-  "w": 390,
-  "h": 472,
-  "variants": [
-   [
-    390,
-    "family4-390.webp"
-   ]
-  ],
-  "alt": ""
- },
- "school-bus3": {
-  "src": "school-bus3-mk3zq90J2khBrvxv.jpg",
-  "w": 495,
-  "h": 367,
-  "variants": [
-   [
-    495,
-    "school-bus3-495.webp"
-   ]
-  ],
-  "alt": ""
- },
- "foia4": {
-  "src": "foia4-z4Yr5gUZ1xiyNkI1.jpg",
-  "w": 1080,
-  "h": 1350,
-  "variants": [
-   [
-    640,
-    "foia4-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "7ff92e50-0566-42c6-8fd3-82427763fd9d": {
-  "src": "7ff92e50-0566-42c6-8fd3-82427763fd9d-d95K2MDzNzhyRKGk.png",
-  "w": 1080,
-  "h": 1080,
-  "variants": [
-   [
-    640,
-    "7ff92e50-0566-42c6-8fd3-82427763fd9d-640.webp"
-   ]
-  ],
-  "alt": "Immigration Record Retrieval for Transparency"
- },
- "chatgpt-image-oct-31-2025-02-40-21-pm": {
-  "src": "chatgpt-image-oct-31-2025-02_40_21-pm-IGyZyN7sYSiHqstA.png",
-  "w": 1536,
-  "h": 1024,
-  "variants": [
-   [
-    640,
-    "chatgpt-image-oct-31-2025-02-40-21-pm-640.webp"
-   ],
-   [
-    1200,
-    "chatgpt-image-oct-31-2025-02-40-21-pm-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "screenshot-2025-12-08-123849-certificate": {
-  "src": "screenshot-2025-12-08-123849---certificate-sI3gNIuR6wzlgR6R.png",
-  "w": 1222,
-  "h": 829,
-  "variants": [
-   [
-    640,
-    "screenshot-2025-12-08-123849-certificate-640.webp"
-   ],
-   [
-    1200,
-    "screenshot-2025-12-08-123849-certificate-1200.webp"
-   ]
-  ],
-  "alt": "Wichita State University authorization certificate for PN Immigration & Education Services LLC"
- },
- "us-map": {
-  "src": "us-map-Yg2WpDyenPHrgJ14.jpg",
-  "w": 1920,
-  "h": 1203,
-  "variants": [
-   [
-    640,
-    "us-map-640.webp"
-   ],
-   [
-    1200,
-    "us-map-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "screenshot-2025-12-08-125445-authorized-repressenation": {
-  "src": "screenshot-2025-12-08-125445---authorized-repressenation-agUI3zL9EDibJ8Fa.png",
-  "w": 853,
-  "h": 586,
-  "variants": [
-   [
-    640,
-    "screenshot-2025-12-08-125445-authorized-repressenation-640.webp"
-   ]
-  ],
-  "alt": "Certificate of Authorized Representation for PN Immigration & Education Services LLC"
- },
- "employer-of-the-year-tile22-twc": {
-  "src": "employer-of-the-year-tile22-twc-UuFq0gcYQYIgvwGH.jpg",
-  "w": 650,
-  "h": 324,
-  "variants": [
-   [
-    640,
-    "employer-of-the-year-tile22-twc-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "screenshot-2025-12-08-142933": {
-  "src": "screenshot-2025-12-08-142933-8d1byUBZV3NpKpqi.png",
-  "w": 879,
-  "h": 675,
-  "variants": [
-   [
-    640,
-    "screenshot-2025-12-08-142933-640.webp"
-   ]
-  ],
-  "alt": "Certificate of Completion – Representative Training for Career Schools and Colleges"
- },
- "uceda": {
-  "src": "uceda-YfsoRba4iq7LjHD0.png",
-  "w": 876,
-  "h": 673,
-  "variants": [
-   [
-    640,
-    "uceda-640.webp"
-   ]
-  ],
-  "alt": "UCEDA International authorized representative certificate"
- },
- "irvine-california": {
-  "src": "irvine-california-dOqyW87ZWWc2vaVe.webp",
-  "w": 864,
-  "h": 486,
-  "variants": [
-   [
-    640,
-    "irvine-california-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "dallas": {
-  "src": "dallas-AMqbNlb3k4cM3pkP.jpg",
-  "w": 1166,
-  "h": 778,
-  "variants": [
-   [
-    640,
-    "dallas-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "atlanta": {
-  "src": "atlanta-AzGeb3XEkeHoL5Wz.jpg",
-  "w": 1920,
-  "h": 1022,
-  "variants": [
-   [
-    640,
-    "atlanta-640.webp"
-   ],
-   [
-    1200,
-    "atlanta-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "sandiego4": {
-  "src": "sandiego4-YrDl7q4WgLI8B8zR.jpg",
-  "w": 1920,
-  "h": 1174,
-  "variants": [
-   [
-    640,
-    "sandiego4-640.webp"
-   ],
-   [
-    1200,
-    "sandiego4-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "arlington-tx": {
-  "src": "arlington_tx-mePv9eRKPvHEMb1v.gif",
-  "w": 264,
-  "h": 264,
-  "variants": [
-   [
-    264,
-    "arlington-tx-264.webp"
-   ]
-  ],
-  "alt": ""
- },
- "duluth": {
-  "src": "duluth-dOqyQ9GEagFLG79a.gif",
-  "w": 264,
-  "h": 264,
-  "variants": [
-   [
-    264,
-    "duluth-264.webp"
-   ]
-  ],
-  "alt": ""
- },
- "tampa": {
-  "src": "tampa-AGB6xpXoaoSqoaw2.webp",
-  "w": 845,
-  "h": 986,
-  "variants": [
-   [
-    640,
-    "tampa-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "chicago": {
-  "src": "chicago-A3Qw5QWZ1yca371N.jpg",
-  "w": 3055,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "chicago-640.webp"
-   ],
-   [
-    1200,
-    "chicago-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "seattle": {
-  "src": "seattle-YanyNWP6lncaDxvD.jpg",
-  "w": 2560,
-  "h": 1600,
-  "variants": [
-   [
-    640,
-    "seattle-640.webp"
-   ],
-   [
-    1200,
-    "seattle-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "lasvegas": {
-  "src": "lasvegas-A85wbaR08nH0EKV9.jpg",
-  "w": 3840,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "lasvegas-640.webp"
-   ],
-   [
-    1200,
-    "lasvegas-1200.webp"
-   ]
-  ],
-  "alt": ""
- },
- "indiana": {
-  "src": "indiana-AR0yGZP2ewFxXLGo.jpg",
-  "w": 300,
-  "h": 200,
-  "variants": [
-   [
-    300,
-    "indiana-300.webp"
-   ]
-  ],
-  "alt": ""
- },
- "boston-ma": {
-  "src": "boston-ma-Yg2W0Ge4MNfGLpra.jpg",
-  "w": 686,
-  "h": 386,
-  "variants": [
-   [
-    640,
-    "boston-ma-640.webp"
-   ]
-  ],
-  "alt": ""
- },
- "phuong4": {
-  "src": "phuong4-mnlqv51N68HVO1zE.png",
-  "w": 569,
-  "h": 875,
-  "variants": [
-   [
-    569,
-    "phuong4-569.webp"
-   ]
-  ],
-  "alt": "Sandy Phương Nguyễn – Founder of Du Học Cùng Con"
- },
- "img-8376": {
-  "src": "img_8376-ZfBD9QwoP1LAs1P2.JPG",
-  "w": 2880,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "img-8376-640.webp"
-   ],
-   [
-    1400,
-    "img-8376-1400.webp"
-   ]
-  ],
-  "alt": "Students in class at The English Island, Norcross campus"
- },
- "img-7443": {
-  "src": "img_7443-dD4mPG1WD9N3mWeZ.JPG",
-  "w": 2880,
-  "h": 2160,
-  "variants": [
-   [
-    640,
-    "img-7443-640.webp"
-   ],
-   [
-    1400,
-    "img-7443-1400.webp"
-   ]
-  ],
-  "alt": "Reception area at The English Island, Norcross, GA"
- },
- "wichita": {
-  "src": "wichita-YBgjPx0V36iKn7kl.jpg",
-  "w": 315,
-  "h": 88,
-  "variants": [
-   [
-    315,
-    "wichita-315.webp"
-   ]
-  ],
-  "alt": "Wichita State University logo"
- },
- "calmu": {
-  "src": "calmu-AMqDOz07agsyaQBO.jpg",
-  "w": 115,
-  "h": 111,
-  "variants": [
-   [
-    115,
-    "calmu-115.webp"
-   ]
-  ],
-  "alt": "California Miramar University logo"
- },
- "1-2izgya": {
-  "src": "1-2iZGYAWntNgy4Jp6.png",
-  "w": 83,
-  "h": 101,
-  "variants": [
-   [
-    83,
-    "1-2izgya-83.webp"
-   ]
-  ],
-  "alt": "Pacific American Global University logo"
- },
- "logo": {
-  "src": "logo-YPtL6dTRK7U4JOeW.png",
-  "w": 162,
-  "h": 159,
-  "variants": [
-   [
-    162,
-    "logo-162.webp"
-   ]
-  ],
-  "alt": "Washington Heritage University logo"
- },
- "tei": {
-  "src": "tei-Yan04aNoQGTo3bVZ.jpg",
-  "w": 193,
-  "h": 108,
-  "variants": [
-   [
-    193,
-    "tei-193.webp"
-   ]
-  ],
-  "alt": "The English Island logo"
- },
- "sophialaw-vn": {
-  "src": "sophialaw_vn-Yan0ppyxNDUgZrZo.png",
-  "w": 540,
-  "h": 532,
-  "variants": [
-   [
-    540,
-    "sophialaw-vn-540.webp"
-   ]
-  ],
-  "alt": "Sophia Law Firm Vietnam logo"
- },
- "banner-english-island-en": {
-  "src": "banner-english-island-en-f6JeP0VLC6ztslCl.jpg",
-  "w": 1024,
-  "h": 576,
-  "variants": [
-   [
-    640,
-    "banner-english-island-en-640.webp"
-   ]
-  ],
-  "alt": "Du Học Cùng Con supporting students at The English Island"
- }
+  "3": {
+    "src": "3-tUYvG2PragvKZkag.jpeg",
+    "w": 2752,
+    "h": 1536,
+    "variants": [
+      [
+        640,
+        "3-640.webp"
+      ],
+      [
+        1200,
+        "3-1200.webp"
+      ]
+    ],
+    "alt": "Từ Yêu Cầu Xét Duyệt Khẩn (Expedite Request) Đến Tấm Thẻ Xanh Mỹ được chấp thuận"
+  },
+  "1": {
+    "src": "1-rQqzKDXUXOJnUoZw.jpg",
+    "w": 2226,
+    "h": 2048,
+    "variants": [
+      [
+        640,
+        "1-640.webp"
+      ],
+      [
+        1200,
+        "1-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "rfe-approved": {
+    "src": "rfe_approved-XqaFz3hdeBIXCE7O.jpg",
+    "w": 2400,
+    "h": 1792,
+    "variants": [
+      [
+        640,
+        "rfe-approved-640.webp"
+      ],
+      [
+        1200,
+        "rfe-approved-1200.webp"
+      ]
+    ],
+    "alt": "Marriage green card RFE approval"
+  },
+  "rfe-approve-1": {
+    "src": "rfe-approve_1-DBNkmOfcR2hJl0LB.jpeg",
+    "w": 1263,
+    "h": 1031,
+    "variants": [
+      [
+        640,
+        "rfe-approve-1-640.webp"
+      ],
+      [
+        1200,
+        "rfe-approve-1-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "chuyen-truong-1": {
+    "src": "chuyen-truong-1-miX0hNr4IedGboYn.jpeg",
+    "w": 1612,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "chuyen-truong-1-640.webp"
+      ],
+      [
+        1200,
+        "chuyen-truong-1-1200.webp"
+      ]
+    ],
+    "alt": "Chuyển Trường Khi Du Học Mỹ Có Được Không?"
+  },
+  "news-j1-f1-approved": {
+    "src": "news_j1_f1_approved-xNr2hz2PTcmnslfv.jpg",
+    "w": 1529,
+    "h": 1052,
+    "variants": [
+      [
+        640,
+        "news-j1-f1-approved-640.webp"
+      ],
+      [
+        1200,
+        "news-j1-f1-approved-1200.webp"
+      ]
+    ],
+    "alt": "J-1 to F-1 change of status approval"
+  },
+  "news-approve-j1-f1-88kb": {
+    "src": "news_approve-j1_f1_88kb-Pju91u5ER0pZaxUP.png",
+    "w": 766,
+    "h": 711,
+    "variants": [
+      [
+        640,
+        "news-approve-j1-f1-88kb-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "img-8575": {
+    "src": "img_8575-yEb8ANym8Icj390q.jpg",
+    "w": 2139,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "img-8575-640.webp"
+      ],
+      [
+        1200,
+        "img-8575-1200.webp"
+      ]
+    ],
+    "alt": "Meeting with a partner school representative"
+  },
+  "2-img-8081-post-1": {
+    "src": "2_img_8081_post_1-Xz2UlqusgMD9xNYG.png",
+    "w": 1219,
+    "h": 730,
+    "variants": [
+      [
+        640,
+        "2-img-8081-post-1-640.webp"
+      ],
+      [
+        1200,
+        "2-img-8081-post-1-1200.webp"
+      ]
+    ],
+    "alt": "PN cập nhật đối tác quy định mới cho du học sinh Mỹ 2026"
+  },
+  "banner-img-8086": {
+    "src": "banner_img_8086-F8LXgs3Djfxpj9fi.jpg",
+    "w": 2880,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "banner-img-8086-640.webp"
+      ],
+      [
+        1200,
+        "banner-img-8086-1200.webp"
+      ]
+    ],
+    "alt": "Students and staff during a study session"
+  },
+  "dhcc-3": {
+    "src": "dhcc_3-tw7DxfWvRhygmVNO.png",
+    "w": 1024,
+    "h": 491,
+    "variants": [
+      [
+        640,
+        "dhcc-3-640.webp"
+      ]
+    ],
+    "alt": "Du học cùng con tại Mỹ: Cha mẹ học Thạc sĩ, con học trường công lập đến lớp 12"
+  },
+  "dhcc-2": {
+    "src": "dhcc_2-gQR8nDaEsnDpKaWk.png",
+    "w": 1024,
+    "h": 1536,
+    "variants": [
+      [
+        640,
+        "dhcc-2-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "reinstatement-approval": {
+    "src": "reinstatement_approval-k7DRMEFmtTSsVAJk.png",
+    "w": 1536,
+    "h": 1024,
+    "variants": [
+      [
+        640,
+        "reinstatement-approval-640.webp"
+      ],
+      [
+        1200,
+        "reinstatement-approval-1200.webp"
+      ]
+    ],
+    "alt": "USCIS F-1 reinstatement approval notice (personal details hidden)"
+  },
+  "1-fapixo": {
+    "src": "1-FapIXo6ID6uqqOnO.jpg",
+    "w": 1146,
+    "h": 1299,
+    "variants": [
+      [
+        640,
+        "1-fapixo-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "georgia-2": {
+    "src": "georgia-2-oZ3V6Twn4cxBWFIv.png",
+    "w": 1536,
+    "h": 1024,
+    "variants": [
+      [
+        640,
+        "georgia-2-640.webp"
+      ],
+      [
+        1200,
+        "georgia-2-1200.webp"
+      ]
+    ],
+    "alt": "Du Học Mỹ Tại Bang Georgia: Học Phí Chỉ Từ 6.000 USD/Năm"
+  },
+  "img-1842": {
+    "src": "img_1842-KH2OAhrlod9w3OzV.png",
+    "w": 1917,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "img-1842-640.webp"
+      ],
+      [
+        1200,
+        "img-1842-1200.webp"
+      ]
+    ],
+    "alt": "Hành Trình \"Mục Sở Thị\" Các Trường Tư Thục Mỹ Cho Du Học Sinh"
+  },
+  "img-1836": {
+    "src": "img_1836-aIjSyVtIMQLu0EZi.jpg",
+    "w": 2880,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "img-1836-640.webp"
+      ],
+      [
+        1200,
+        "img-1836-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "georgia": {
+    "src": "georgia-5FkntMt6JDXX1B6Z.png",
+    "w": 1327,
+    "h": 768,
+    "variants": [
+      [
+        640,
+        "georgia-640.webp"
+      ],
+      [
+        1200,
+        "georgia-1200.webp"
+      ]
+    ],
+    "alt": "Chương trình Cử nhân tại Georgia với chi phí tối ưu"
+  },
+  "california-program-calmu-1": {
+    "src": "california-program-calmu_1-5CkIDAI79SetGdCb.png",
+    "w": 1536,
+    "h": 814,
+    "variants": [
+      [
+        640,
+        "california-program-calmu-1-640.webp"
+      ],
+      [
+        1200,
+        "california-program-calmu-1-1200.webp"
+      ]
+    ],
+    "alt": "Cơ hội du học California: Chương trình đại học 4 năm, chi phí tối ưu"
+  },
+  "california-program-calmu": {
+    "src": "california-program-calmu-9OQe2pfthrl0THJp.png",
+    "w": 1233,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "california-program-calmu-640.webp"
+      ],
+      [
+        1200,
+        "california-program-calmu-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "11": {
+    "src": "11-ohDk95nkN3B4edu6.png",
+    "w": 1024,
+    "h": 419,
+    "variants": [
+      [
+        640,
+        "11-640.webp"
+      ]
+    ],
+    "alt": "MBA tại Mỹ – Đi học là có việc ngay từ ngày đầu!"
+  },
+  "1-wujsyn": {
+    "src": "1-WUjSynGpvlBGIaJn.jpg",
+    "w": 1024,
+    "h": 1536,
+    "variants": [
+      [
+        640,
+        "1-wujsyn-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "nursing": {
+    "src": "nursing-vXJurK9W8qYH1Uxe.png",
+    "w": 1536,
+    "h": 1024,
+    "variants": [
+      [
+        640,
+        "nursing-640.webp"
+      ],
+      [
+        1200,
+        "nursing-1200.webp"
+      ]
+    ],
+    "alt": "Học ngành Nursing tại Mỹ – Lộ trình nhanh, chi phí hợp lý, cơ hội định cư cao"
+  },
+  "medical-assist-1": {
+    "src": "medical-assist_1-lKjPEVYTjEPS6GcV.png",
+    "w": 1024,
+    "h": 721,
+    "variants": [
+      [
+        640,
+        "medical-assist-1-640.webp"
+      ]
+    ],
+    "alt": "Chương Trình Medical Assistant Tại Mỹ – Học 1 Năm, OPT 1 Năm, Cơ Hội Làm Việc Ngành Healthcare"
+  },
+  "medical-assist": {
+    "src": "medical-assist-fJYdEdCZuMFP7l6K.png",
+    "w": 1024,
+    "h": 1536,
+    "variants": [
+      [
+        640,
+        "medical-assist-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "gemini-generated-image-t09rrtt09rrtt09r": {
+    "src": "gemini_generated_image_t09rrtt09rrtt09r-jqnTP2wHPxg1m07H.png",
+    "w": 842,
+    "h": 1264,
+    "variants": [
+      [
+        640,
+        "gemini-generated-image-t09rrtt09rrtt09r-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "whu-1": {
+    "src": "whu_1-uNlXRrtov2jciHcR.png",
+    "w": 1016,
+    "h": 670,
+    "variants": [
+      [
+        640,
+        "whu-1-640.webp"
+      ]
+    ],
+    "alt": "Giới thiệu Washington Heritage University (WHUVA)"
+  },
+  "uhu-2": {
+    "src": "uhu_2-gXim10TSR2oqqnh9.png",
+    "w": 861,
+    "h": 511,
+    "variants": [
+      [
+        640,
+        "uhu-2-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "1-alyikl": {
+    "src": "1-ALyikl7GIIMPITni.png",
+    "w": 1327,
+    "h": 768,
+    "variants": [
+      [
+        640,
+        "1-alyikl-640.webp"
+      ],
+      [
+        1200,
+        "1-alyikl-1200.webp"
+      ]
+    ],
+    "alt": "Awaken the Study Abroad Dream: USA University Tour with PN Education Services"
+  },
+  "1-2": {
+    "src": "1-2-Bo6XkZOg4nOEY7rU.png",
+    "w": 1408,
+    "h": 768,
+    "variants": [
+      [
+        640,
+        "1-2-640.webp"
+      ],
+      [
+        1200,
+        "1-2-1200.webp"
+      ]
+    ],
+    "alt": "Hướng dẫn chi tiết các bước và danh mục giấy tờ cần thiết để gia hạn visa F-1"
+  },
+  "2-2": {
+    "src": "2-2-8n8iQxf0PG0OMMaX.png",
+    "w": 1408,
+    "h": 768,
+    "variants": [
+      [
+        640,
+        "2-2-640.webp"
+      ],
+      [
+        1200,
+        "2-2-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "3-3": {
+    "src": "3-3-YRIDkhzAVyGrna6U.png",
+    "w": 1408,
+    "h": 768,
+    "variants": [
+      [
+        640,
+        "3-3-640.webp"
+      ],
+      [
+        1200,
+        "3-3-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "4": {
+    "src": "4-QyMvzxYs3DmfyALc.png",
+    "w": 1408,
+    "h": 768,
+    "variants": [
+      [
+        640,
+        "4-640.webp"
+      ],
+      [
+        1200,
+        "4-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "1-oggtbh": {
+    "src": "1-OGGTBH5KROjRLnq1.jpg",
+    "w": 1165,
+    "h": 564,
+    "variants": [
+      [
+        640,
+        "1-oggtbh-640.webp"
+      ]
+    ],
+    "alt": "Du Học Mỹ Cùng Con của bạn"
+  },
+  "1-5px2my": {
+    "src": "1-5PX2MYkaI9lCkdvQ.png",
+    "w": 1054,
+    "h": 759,
+    "variants": [
+      [
+        640,
+        "1-5px2my-640.webp"
+      ]
+    ],
+    "alt": "Visa Bulletin tháng 03/2026"
+  },
+  "student1": {
+    "src": "student1-4W1PZwOTEATE8v4m.png",
+    "w": 607,
+    "h": 604,
+    "variants": [
+      [
+        607,
+        "student1-607.webp"
+      ]
+    ],
+    "alt": "Chuyển tiếp từ High School lên College hoặc University"
+  },
+  "transfer-highschool": {
+    "src": "transfer-highschool-o2Ejni44GH3bQTtl.png",
+    "w": 1080,
+    "h": 1350,
+    "variants": [
+      [
+        640,
+        "transfer-highschool-640.webp"
+      ]
+    ],
+    "alt": "Trích Lục Hồ Sơ Di Trú Mỹ: Giải Pháp Minh Bạch"
+  },
+  "pro": {
+    "src": "pro-K5OKzyQiiAneNzQj.png",
+    "w": 439,
+    "h": 406,
+    "variants": [
+      [
+        439,
+        "pro-439.webp"
+      ]
+    ],
+    "alt": "Minh bạch từ hồ sơ đầu tiên – An tâm đến bước cuối cùng"
+  },
+  "transparent": {
+    "src": "transparent-1tddne4SlrYJjKSr.png",
+    "w": 1536,
+    "h": 1024,
+    "variants": [
+      [
+        640,
+        "transparent-640.webp"
+      ],
+      [
+        1200,
+        "transparent-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "593334226-10163299584052969-3240066273044888498-n": {
+    "src": "593334226_10163299584052969_3240066273044888498_n-h8WgdmxQYVR1eV9B.jpg",
+    "w": 1189,
+    "h": 2048,
+    "variants": [
+      [
+        640,
+        "593334226-10163299584052969-3240066273044888498-n-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "transparent2": {
+    "src": "transparent2-0iPoiue2wSNFecAR.png",
+    "w": 1024,
+    "h": 822,
+    "variants": [
+      [
+        640,
+        "transparent2-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "student2": {
+    "src": "student2-4OU62RyevoQaKdmZ.png",
+    "w": 943,
+    "h": 631,
+    "variants": [
+      [
+        640,
+        "student2-640.webp"
+      ]
+    ],
+    "alt": "Chuyển Trường Khi Đang Du Học Mỹ: Bạn Cần Biết Gì?"
+  },
+  "screenshot-2025-11-26-103457": {
+    "src": "screenshot-2025-11-26-103457-qyGZdBJW4sWupkOo.png",
+    "w": 754,
+    "h": 574,
+    "variants": [
+      [
+        640,
+        "screenshot-2025-11-26-103457-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "6": {
+    "src": "6-KmPmBsrEFTJ3S9Kv.jpg",
+    "w": 1080,
+    "h": 1350,
+    "variants": [
+      [
+        640,
+        "6-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "5": {
+    "src": "5-3Oys7Ck5NP18frsT.jpg",
+    "w": 1080,
+    "h": 1350,
+    "variants": [
+      [
+        640,
+        "5-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "esl1": {
+    "src": "esl1-oPrIa6gzhDqXdGer.png",
+    "w": 1153,
+    "h": 766,
+    "variants": [
+      [
+        640,
+        "esl1-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "esl2": {
+    "src": "esl2-eNkZPaiVXut5T3E0.png",
+    "w": 1426,
+    "h": 634,
+    "variants": [
+      [
+        640,
+        "esl2-640.webp"
+      ],
+      [
+        1200,
+        "esl2-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "primary-troy-logo-stacked": {
+    "src": "primary-troy-logo-stacked-XKYi9VX6Uvbrvl4f.png",
+    "w": 1500,
+    "h": 900,
+    "variants": [
+      [
+        640,
+        "primary-troy-logo-stacked-640.webp"
+      ],
+      [
+        1200,
+        "primary-troy-logo-stacked-1200.webp"
+      ]
+    ],
+    "alt": "Troy University logo"
+  },
+  "troy": {
+    "src": "troy-uOIyVYBIFdlVnGZK.png",
+    "w": 1456,
+    "h": 817,
+    "variants": [
+      [
+        640,
+        "troy-640.webp"
+      ],
+      [
+        1200,
+        "troy-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "3-orcrdk": {
+    "src": "3-orCRdkzXH8bXactZ.png",
+    "w": 1420,
+    "h": 706,
+    "variants": [
+      [
+        640,
+        "3-orcrdk-640.webp"
+      ],
+      [
+        1200,
+        "3-orcrdk-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "13055ea3-5397-436a-b247-91e2f6ce378a": {
+    "src": "13055ea3-5397-436a-b247-91e2f6ce378a-Adwbrz4Njhv8UBAj.png",
+    "w": 1536,
+    "h": 1024,
+    "variants": [
+      [
+        640,
+        "13055ea3-5397-436a-b247-91e2f6ce378a-640.webp"
+      ],
+      [
+        1200,
+        "13055ea3-5397-436a-b247-91e2f6ce378a-1200.webp"
+      ]
+    ],
+    "alt": "Tình hình đóng cửa một phần của chính phủ Hoa Kỳ ảnh hưởng như thế nào đến việc xử lý hồ sơ bảo lãnh thân nhân"
+  },
+  "571185565-122153704382742356-5405320041407842754-n": {
+    "src": "571185565_122153704382742356_5405320041407842754_n-mePg8bkykzHKKRaZ.jpg",
+    "w": 1897,
+    "h": 930,
+    "variants": [
+      [
+        640,
+        "571185565-122153704382742356-5405320041407842754-n-640.webp"
+      ],
+      [
+        1200,
+        "571185565-122153704382742356-5405320041407842754-n-1200.webp"
+      ]
+    ],
+    "alt": "Georgia State University"
+  },
+  "572274477-122153706986742356-1587461230983595511-n": {
+    "src": "572274477_122153706986742356_1587461230983595511_n-Yle41qkgprTv338v.jpg",
+    "w": 590,
+    "h": 498,
+    "variants": [
+      [
+        590,
+        "572274477-122153706986742356-1587461230983595511-n-590.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "screenshot-2025-10-25-111007": {
+    "src": "screenshot-2025-10-25-111007-Yan04q6bgpF3Z0xl.png",
+    "w": 683,
+    "h": 610,
+    "variants": [
+      [
+        640,
+        "screenshot-2025-10-25-111007-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "imgl0321": {
+    "src": "imgl0321-AzG3eGBDb9FOOqBG.jpg",
+    "w": 3240,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "imgl0321-640.webp"
+      ],
+      [
+        1200,
+        "imgl0321-1200.webp"
+      ]
+    ],
+    "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
+  },
+  "azura": {
+    "src": "azura-m5KLgGNGnOcWloM7.jpg",
+    "w": 904,
+    "h": 1280,
+    "variants": [
+      [
+        640,
+        "azura-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "imgl0105": {
+    "src": "imgl0105-AoPqG6GgkwCOzgPZ.jpg",
+    "w": 3240,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "imgl0105-640.webp"
+      ],
+      [
+        1200,
+        "imgl0105-1200.webp"
+      ]
+    ],
+    "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
+  },
+  "imgl0094": {
+    "src": "imgl0094-A1aBJa51DaF4Dzjw.jpg",
+    "w": 3240,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "imgl0094-640.webp"
+      ],
+      [
+        1200,
+        "imgl0094-1200.webp"
+      ]
+    ],
+    "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
+  },
+  "imgl0207": {
+    "src": "imgl0207-YZ9xb7beLWhE25Eq.jpg",
+    "w": 3240,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "imgl0207-640.webp"
+      ],
+      [
+        1200,
+        "imgl0207-1200.webp"
+      ]
+    ],
+    "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
+  },
+  "imgl0119": {
+    "src": "imgl0119-mP42Q7BMqPCp0Wwj.jpg",
+    "w": 3240,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "imgl0119-640.webp"
+      ],
+      [
+        1200,
+        "imgl0119-1200.webp"
+      ]
+    ],
+    "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
+  },
+  "imgl0428": {
+    "src": "imgl0428-dWxBbBvJEDIblKyw.jpg",
+    "w": 3240,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "imgl0428-640.webp"
+      ],
+      [
+        1200,
+        "imgl0428-1200.webp"
+      ]
+    ],
+    "alt": "Group photo at the EB-3 seminar with Azura Global"
+  },
+  "startup-phong": {
+    "src": "startup_phong-A0xlO5wNVMi7vzlB.jpg",
+    "w": 3543,
+    "h": 2035,
+    "variants": [
+      [
+        640,
+        "startup-phong-640.webp"
+      ],
+      [
+        1200,
+        "startup-phong-1200.webp"
+      ]
+    ],
+    "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
+  },
+  "imgl0072": {
+    "src": "imgl0072-mjEq9EvgNgCpN6NO.jpg",
+    "w": 1440,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "imgl0072-640.webp"
+      ],
+      [
+        1200,
+        "imgl0072-1200.webp"
+      ]
+    ],
+    "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
+  },
+  "imgl0104": {
+    "src": "imgl0104-dJo54Bg1Zrc3lbDY.jpg",
+    "w": 3240,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "imgl0104-640.webp"
+      ],
+      [
+        1200,
+        "imgl0104-1200.webp"
+      ]
+    ],
+    "alt": "Khách mời thuyết trình tại hội thảo EB3 định cư Mỹ"
+  },
+  "imgl0099": {
+    "src": "imgl0099-mnlqvlo1yxigKaax.jpg",
+    "w": 3240,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "imgl0099-640.webp"
+      ],
+      [
+        1200,
+        "imgl0099-1200.webp"
+      ]
+    ],
+    "alt": "Du Học Cùng Con at a partner event in the U.S."
+  },
+  "imgl0264": {
+    "src": "imgl0264-mnlq9lWRqGTVjMP6.jpg",
+    "w": 3240,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "imgl0264-640.webp"
+      ],
+      [
+        1200,
+        "imgl0264-1200.webp"
+      ]
+    ],
+    "alt": "Speaker at the EB-3 seminar hosted with Azura Global"
+  },
+  "studyinusa1": {
+    "src": "studyinusa1-m2WppLp9yvtQQBLa.jpg",
+    "w": 274,
+    "h": 182,
+    "variants": [
+      [
+        274,
+        "studyinusa1-274.webp"
+      ]
+    ],
+    "alt": "Những thông tin hữu ích bạn cần quan tâm khi mới đến Mỹ"
+  },
+  "work": {
+    "src": "work-YanyX7aa8LUDO3Np.jpg",
+    "w": 972,
+    "h": 402,
+    "variants": [
+      [
+        640,
+        "work-640.webp"
+      ]
+    ],
+    "alt": "Học Nghề Miễn Phí Ở Mỹ"
+  },
+  "ssn": {
+    "src": "ssn-d9576J0eXeHPO4pd.png",
+    "w": 1292,
+    "h": 1320,
+    "variants": [
+      [
+        640,
+        "ssn-640.webp"
+      ],
+      [
+        1200,
+        "ssn-1200.webp"
+      ]
+    ],
+    "alt": "Các loại giấy phép làm việc và điều kiện"
+  },
+  "ta3m-tao-c-ca-c-loao-i-ead-ssn": {
+    "src": "ta3m-tao-c-ca-c-loao-i-ead-ssn-mp8Wp0rlvyswq1Pn.jpg",
+    "w": 1326,
+    "h": 750,
+    "variants": [
+      [
+        640,
+        "ta3m-tao-c-ca-c-loao-i-ead-ssn-640.webp"
+      ],
+      [
+        1200,
+        "ta3m-tao-c-ca-c-loao-i-ead-ssn-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "img-0542": {
+    "src": "img_0542-AzG30NK99eh6Vqp1.jpeg",
+    "w": 940,
+    "h": 788,
+    "variants": [
+      [
+        640,
+        "img-0542-640.webp"
+      ]
+    ],
+    "alt": "Tìm hiểu về Economic Hardship Work Permit (EAD)"
+  },
+  "499835746-122129239628742356-387224988261050242-n": {
+    "src": "499835746_122129239628742356_387224988261050242_n-mP4OazlQGnHe6We4.jpg",
+    "w": 592,
+    "h": 747,
+    "variants": [
+      [
+        592,
+        "499835746-122129239628742356-387224988261050242-n-592.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "uscis-work-permit": {
+    "src": "uscis_work-permit-YKbEE5vD9zTeW68X.png",
+    "w": 1039,
+    "h": 484,
+    "variants": [
+      [
+        640,
+        "uscis-work-permit-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "550068448-122149552166742356-7161188880640611732-n": {
+    "src": "550068448_122149552166742356_7161188880640611732_n-m7VDvWKDjJF3L9gO.jpg",
+    "w": 2048,
+    "h": 1536,
+    "variants": [
+      [
+        640,
+        "550068448-122149552166742356-7161188880640611732-n-640.webp"
+      ],
+      [
+        1200,
+        "550068448-122149552166742356-7161188880640611732-n-1200.webp"
+      ]
+    ],
+    "alt": "Các khóa học tiếng Anh ESL tại Mỹ: Học phí và miễn phí"
+  },
+  "family1": {
+    "src": "family1-20mq1x41ZsyVHb1x.png",
+    "w": 598,
+    "h": 397,
+    "variants": [
+      [
+        598,
+        "family1-598.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "family3": {
+    "src": "family3-pWlPDvh1Dw9d5dwx.png",
+    "w": 580,
+    "h": 457,
+    "variants": [
+      [
+        580,
+        "family3-580.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "bapso-lapsnh-va-ps-cha-ng": {
+    "src": "bapso-lapsnh-va-ps-cha-ng-YrDWj8NbyWiLgWRn.jpg",
+    "w": 1329,
+    "h": 751,
+    "variants": [
+      [
+        640,
+        "bapso-lapsnh-va-ps-cha-ng-640.webp"
+      ],
+      [
+        1200,
+        "bapso-lapsnh-va-ps-cha-ng-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "n400-form": {
+    "src": "n400-form-AGB6RMO3NRikL3eN.png",
+    "w": 739,
+    "h": 601,
+    "variants": [
+      [
+        640,
+        "n400-form-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "n-400-interview": {
+    "src": "n-400-interview-AE0oRM53zGTyaGnm.png",
+    "w": 997,
+    "h": 624,
+    "variants": [
+      [
+        640,
+        "n-400-interview-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "i-94-uscis-page": {
+    "src": "i-94-uscis-page-AMqbQkRQG9cQgJee.png",
+    "w": 1588,
+    "h": 783,
+    "variants": [
+      [
+        640,
+        "i-94-uscis-page-640.webp"
+      ],
+      [
+        1200,
+        "i-94-uscis-page-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "sample-visa": {
+    "src": "sample-visa-mp8qWroobrFxvEq8.png",
+    "w": 556,
+    "h": 415,
+    "variants": [
+      [
+        556,
+        "sample-visa-556.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "da-ch-thuaot": {
+    "src": "da-ch-thuaot-d9510kXxDncPGp1k.jpg",
+    "w": 1324,
+    "h": 748,
+    "variants": [
+      [
+        640,
+        "da-ch-thuaot-640.webp"
+      ],
+      [
+        1200,
+        "da-ch-thuaot-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "family4": {
+    "src": "family4-3iQR3dXbUkNAcKjz.png",
+    "w": 390,
+    "h": 472,
+    "variants": [
+      [
+        390,
+        "family4-390.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "school-bus3": {
+    "src": "school-bus3-mk3zq90J2khBrvxv.jpg",
+    "w": 495,
+    "h": 367,
+    "variants": [
+      [
+        495,
+        "school-bus3-495.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "foia4": {
+    "src": "foia4-z4Yr5gUZ1xiyNkI1.jpg",
+    "w": 1080,
+    "h": 1350,
+    "variants": [
+      [
+        640,
+        "foia4-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "7ff92e50-0566-42c6-8fd3-82427763fd9d": {
+    "src": "7ff92e50-0566-42c6-8fd3-82427763fd9d-d95K2MDzNzhyRKGk.png",
+    "w": 1080,
+    "h": 1080,
+    "variants": [
+      [
+        640,
+        "7ff92e50-0566-42c6-8fd3-82427763fd9d-640.webp"
+      ]
+    ],
+    "alt": "Immigration Record Retrieval for Transparency"
+  },
+  "chatgpt-image-oct-31-2025-02-40-21-pm": {
+    "src": "chatgpt-image-oct-31-2025-02_40_21-pm-IGyZyN7sYSiHqstA.png",
+    "w": 1536,
+    "h": 1024,
+    "variants": [
+      [
+        640,
+        "chatgpt-image-oct-31-2025-02-40-21-pm-640.webp"
+      ],
+      [
+        1200,
+        "chatgpt-image-oct-31-2025-02-40-21-pm-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "screenshot-2025-12-08-123849-certificate": {
+    "src": "screenshot-2025-12-08-123849---certificate-sI3gNIuR6wzlgR6R.png",
+    "w": 1222,
+    "h": 829,
+    "variants": [
+      [
+        640,
+        "screenshot-2025-12-08-123849-certificate-640.webp"
+      ],
+      [
+        1200,
+        "screenshot-2025-12-08-123849-certificate-1200.webp"
+      ]
+    ],
+    "alt": "Wichita State University authorization certificate for PN Immigration & Education Services LLC"
+  },
+  "us-map": {
+    "src": "us-map-Yg2WpDyenPHrgJ14.jpg",
+    "w": 1920,
+    "h": 1203,
+    "variants": [
+      [
+        640,
+        "us-map-640.webp"
+      ],
+      [
+        1200,
+        "us-map-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "screenshot-2025-12-08-125445-authorized-repressenation": {
+    "src": "screenshot-2025-12-08-125445---authorized-repressenation-agUI3zL9EDibJ8Fa.png",
+    "w": 853,
+    "h": 586,
+    "variants": [
+      [
+        640,
+        "screenshot-2025-12-08-125445-authorized-repressenation-640.webp"
+      ]
+    ],
+    "alt": "Certificate of Authorized Representation for PN Immigration & Education Services LLC"
+  },
+  "employer-of-the-year-tile22-twc": {
+    "src": "employer-of-the-year-tile22-twc-UuFq0gcYQYIgvwGH.jpg",
+    "w": 650,
+    "h": 324,
+    "variants": [
+      [
+        640,
+        "employer-of-the-year-tile22-twc-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "screenshot-2025-12-08-142933": {
+    "src": "screenshot-2025-12-08-142933-8d1byUBZV3NpKpqi.png",
+    "w": 879,
+    "h": 675,
+    "variants": [
+      [
+        640,
+        "screenshot-2025-12-08-142933-640.webp"
+      ]
+    ],
+    "alt": "Certificate of Completion – Representative Training for Career Schools and Colleges"
+  },
+  "uceda": {
+    "src": "uceda-YfsoRba4iq7LjHD0.png",
+    "w": 876,
+    "h": 673,
+    "variants": [
+      [
+        640,
+        "uceda-640.webp"
+      ]
+    ],
+    "alt": "UCEDA International authorized representative certificate"
+  },
+  "irvine-california": {
+    "src": "irvine-california-dOqyW87ZWWc2vaVe.webp",
+    "w": 864,
+    "h": 486,
+    "variants": [
+      [
+        640,
+        "irvine-california-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "dallas": {
+    "src": "dallas-AMqbNlb3k4cM3pkP.jpg",
+    "w": 1166,
+    "h": 778,
+    "variants": [
+      [
+        640,
+        "dallas-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "atlanta": {
+    "src": "atlanta-AzGeb3XEkeHoL5Wz.jpg",
+    "w": 1920,
+    "h": 1022,
+    "variants": [
+      [
+        640,
+        "atlanta-640.webp"
+      ],
+      [
+        1200,
+        "atlanta-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "sandiego4": {
+    "src": "sandiego4-YrDl7q4WgLI8B8zR.jpg",
+    "w": 1920,
+    "h": 1174,
+    "variants": [
+      [
+        640,
+        "sandiego4-640.webp"
+      ],
+      [
+        1200,
+        "sandiego4-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "arlington-tx": {
+    "src": "arlington_tx-mePv9eRKPvHEMb1v.gif",
+    "w": 264,
+    "h": 264,
+    "variants": [
+      [
+        264,
+        "arlington-tx-264.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "duluth": {
+    "src": "duluth-dOqyQ9GEagFLG79a.gif",
+    "w": 264,
+    "h": 264,
+    "variants": [
+      [
+        264,
+        "duluth-264.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "tampa": {
+    "src": "tampa-AGB6xpXoaoSqoaw2.webp",
+    "w": 845,
+    "h": 986,
+    "variants": [
+      [
+        640,
+        "tampa-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "chicago": {
+    "src": "chicago-A3Qw5QWZ1yca371N.jpg",
+    "w": 3055,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "chicago-640.webp"
+      ],
+      [
+        1200,
+        "chicago-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "seattle": {
+    "src": "seattle-YanyNWP6lncaDxvD.jpg",
+    "w": 2560,
+    "h": 1600,
+    "variants": [
+      [
+        640,
+        "seattle-640.webp"
+      ],
+      [
+        1200,
+        "seattle-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "lasvegas": {
+    "src": "lasvegas-A85wbaR08nH0EKV9.jpg",
+    "w": 3840,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "lasvegas-640.webp"
+      ],
+      [
+        1200,
+        "lasvegas-1200.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "indiana": {
+    "src": "indiana-AR0yGZP2ewFxXLGo.jpg",
+    "w": 300,
+    "h": 200,
+    "variants": [
+      [
+        300,
+        "indiana-300.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "boston-ma": {
+    "src": "boston-ma-Yg2W0Ge4MNfGLpra.jpg",
+    "w": 686,
+    "h": 386,
+    "variants": [
+      [
+        640,
+        "boston-ma-640.webp"
+      ]
+    ],
+    "alt": ""
+  },
+  "phuong4": {
+    "src": "phuong4-mnlqv51N68HVO1zE.png",
+    "w": 569,
+    "h": 875,
+    "variants": [
+      [
+        569,
+        "phuong4-569.webp"
+      ]
+    ],
+    "alt": "Sandy Phương Nguyễn – Founder of Du Học Cùng Con"
+  },
+  "img-8376": {
+    "src": "img_8376-ZfBD9QwoP1LAs1P2.JPG",
+    "w": 2880,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "img-8376-640.webp"
+      ],
+      [
+        1400,
+        "img-8376-1400.webp"
+      ]
+    ],
+    "alt": "Students in class at The English Island, Norcross campus"
+  },
+  "img-7443": {
+    "src": "img_7443-dD4mPG1WD9N3mWeZ.JPG",
+    "w": 2880,
+    "h": 2160,
+    "variants": [
+      [
+        640,
+        "img-7443-640.webp"
+      ],
+      [
+        1400,
+        "img-7443-1400.webp"
+      ]
+    ],
+    "alt": "Reception area at The English Island, Norcross, GA"
+  },
+  "wichita": {
+    "src": "wichita-YBgjPx0V36iKn7kl.jpg",
+    "w": 315,
+    "h": 88,
+    "variants": [
+      [
+        315,
+        "wichita-315.webp"
+      ]
+    ],
+    "alt": "Wichita State University logo"
+  },
+  "calmu": {
+    "src": "calmu-AMqDOz07agsyaQBO.jpg",
+    "w": 115,
+    "h": 111,
+    "variants": [
+      [
+        115,
+        "calmu-115.webp"
+      ]
+    ],
+    "alt": "California Miramar University logo"
+  },
+  "1-2izgya": {
+    "src": "1-2iZGYAWntNgy4Jp6.png",
+    "w": 83,
+    "h": 101,
+    "variants": [
+      [
+        83,
+        "1-2izgya-83.webp"
+      ]
+    ],
+    "alt": "Pacific American Global University logo"
+  },
+  "logo": {
+    "src": "logo-YPtL6dTRK7U4JOeW.png",
+    "w": 162,
+    "h": 159,
+    "variants": [
+      [
+        162,
+        "logo-162.webp"
+      ]
+    ],
+    "alt": "Washington Heritage University logo"
+  },
+  "tei": {
+    "src": "tei-Yan04aNoQGTo3bVZ.jpg",
+    "w": 193,
+    "h": 108,
+    "variants": [
+      [
+        193,
+        "tei-193.webp"
+      ]
+    ],
+    "alt": "The English Island logo"
+  },
+  "sophialaw-vn": {
+    "src": "sophialaw_vn-Yan0ppyxNDUgZrZo.png",
+    "w": 540,
+    "h": 532,
+    "variants": [
+      [
+        540,
+        "sophialaw-vn-540.webp"
+      ]
+    ],
+    "alt": "Sophia Law Firm Vietnam logo"
+  },
+  "banner-english-island-en": {
+    "src": "banner-english-island-en-f6JeP0VLC6ztslCl.jpg",
+    "w": 1024,
+    "h": 576,
+    "variants": [
+      [
+        640,
+        "banner-english-island-en-640.webp"
+      ]
+    ],
+    "alt": "Du Học Cùng Con supporting students at The English Island"
+  },
+  "founder-sandy": {
+    "src": "founder-sandy-edited.jpg",
+    "w": 1152,
+    "h": 864,
+    "variants": [
+      [
+        1152,
+        "founder-sandy-1152.webp"
+      ]
+    ],
+    "alt": "Phuong Nguyen (Sandy) – Founder of Du Học Cùng Con | PN Immigration & Education Services, Georgia"
+  },
+  "office-front": {
+    "src": "office-edited.jpg",
+    "w": 1024,
+    "h": 1024,
+    "variants": [
+      [
+        1024,
+        "office-front-1024.webp"
+      ]
+    ],
+    "alt": "Văn phòng Du Học Cùng Con tại Georgia, Hoa Kỳ"
+  }
 }

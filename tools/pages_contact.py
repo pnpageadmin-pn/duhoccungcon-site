@@ -7,7 +7,7 @@ def contact(lang, base_url):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
     svc_opts = [T('Yêu cầu chung', 'General inquiry'), T('Bảo lãnh thân nhân / kết hôn', 'Family / marriage petition'), T('Thi quốc tịch (N-400)', 'Naturalization (N-400)'),
                 T('Xin I-20 / chuyển đổi sang F-1', 'Form I-20 / change of status to F-1'), T('Chuyển trường SEVIS', 'School transfer (SEVIS)'), T('Khôi phục tình trạng F-1', 'F-1 reinstatement'),
-                T('Giấy phép làm việc & SSN', 'Work permit & SSN'), T('Trích lục hồ sơ di trú (FOIA)', 'Immigration record retrieval (FOIA)'), T('Gia hạn I-94', 'I-94 extension'), T('Dịch thuật giấy tờ', 'Document translation'), T('Khác', 'Other')]
+                T('Giấy phép làm việc & SSN', 'Work permit & SSN'), T('Gia hạn I-94', 'I-94 extension'), T('Dịch thuật giấy tờ', 'Document translation'), T('Khác', 'Other')]
     thanks_url = base_url + url('thanks', lang)
     radios = ''.join(f'<label><input type="radio" name="contact_method" value="{v}"{" checked" if i == 0 else ""}> {v}</label>' for i, v in enumerate([T("Điện thoại", "Phone"), "Zalo", "WhatsApp", "Email"]))
     opts = ''.join(f'<option>{e(o)}</option>' for o in svc_opts)
@@ -56,10 +56,11 @@ def contact(lang, base_url):
     body = hero(lang, T('Liên hệ & đặt lịch hẹn', 'Contact us & book an appointment'),
                 geo_line(lang),
                 [(T('Liên hệ', 'Contact'), None)])
-    body += sec(f'<div class="contact-grid" id="dat-lich-hen"><span id="tu-van"></span><div>{form}</div><aside>{info}</aside></div>')
+    office_fig = f'<figure class="contact-office">{pick("office-front", sizes="(min-width: 960px) 420px, 100vw", eager=True)}<figcaption>{T("Văn phòng Du Học Cùng Con tại Georgia.", "Du Hoc Cung Con office in Georgia.")}</figcaption></figure>'
+    body += sec(f'<div class="contact-layout"><div id="tu-van">{form}</div><aside class="contact-aside">{office_fig}{info}</aside></div>', id='dat-lich-hen')
     body += sec(f'''<h2>{T("Mở hồ sơ theo dịch vụ", "Open a case by service")}</h2>
 <p class="muted">{T("Chọn đúng biểu mẫu Google Form cho dịch vụ của bạn. Các câu hỏi chuyên sâu sẽ hiển thị để bạn điền thông tin chính xác; bạn sẽ nhận email tóm tắt nội dung đã gửi.", "Pick the Google Form for your service. Detailed questions will appear so you can provide accurate information, and you’ll receive an email summary of your answers.")}</p>
-<div class="forms-grid" class="is-spaced">{cards}</div>''', 'alt', id='bieu-mau')
+<div class="forms-grid is-spaced">{cards}</div>''', 'alt', id='bieu-mau')
     body += sec(f'''<h2>{T("Chính sách liên lạc qua SMS & quyền riêng tư", "SMS communication & privacy")}</h2>
 <p>{T("PN Immigration & Education Services LLC có thể liên lạc với khách hàng qua tin nhắn SMS liên quan đến yêu cầu đặt lịch hẹn, lịch hẹn, dịch vụ đã yêu cầu, yêu cầu cung cấp tài liệu và cập nhật liên quan đến dịch vụ khi khách hàng điền form và cung cấp sự đồng ý phù hợp.", "PN Immigration & Education Services LLC may communicate with clients via SMS regarding appointment inquiries, appointment scheduling, requested services, document requests, and service-related updates once appropriate consent has been provided.")}</p>
 <p>{T("PN Immigration & Education Services không bán, cho thuê hoặc chia sẻ thông tin cá nhân của khách hàng, bao gồm số điện thoại, cho bất kỳ bên thứ ba nào vì mục đích tiếp thị.", "PN Immigration & Education Services does not sell, rent, or share clients’ personal information, including phone numbers, with any third parties for marketing purposes.")} <a href="{url("privacy", lang)}">{T("Xem Chính sách bảo mật", "Read our Privacy Policy")}</a></p>''', narrow=True)

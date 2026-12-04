@@ -17,14 +17,15 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Apex vs www canonical
 {{CANON_RULES}}
+# Removed-page 301s (before DirectoryIndex trailing-slash rule)
+{{REDIRECTS}}
 # Directory URLs: add a trailing slash when /path/index.html exists
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_URI} !/$
 RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
 RewriteRule ^(.+)$ /$1/ [R=301,L]
 
-# Old Hostinger URLs (real 301s; HTML meta-refresh stubs remain as fallback)
-{{REDIRECTS}}</IfModule>
+# Old Hostinger URLs also listed at the top of this rewrite block.</IfModule>
 
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml font/woff2

@@ -18,8 +18,8 @@ from urllib.parse import urlparse
 from xml.sax.saxutils import escape as xesc
 sys.path.insert(0, str(Path(__file__).parent))
 from lib import *
-from routes import PAGES, NEWS_BASE, OLD_PAGES, PORTED, NEWS_CATS, NEWS_CAT_ORDER, ARTICLE_CATS, ARTICLE_SERVICE, FEATURED_CASES, FEATURED_SUMMARIES
-import pages_main, pages_services, pages_students, pages_contact
+from routes import PAGES, NEWS_BASE, OLD_PAGES, PORTED, NEWS_CATS, NEWS_CAT_ORDER, ARTICLE_CATS, ARTICLE_SERVICE, FEATURED_CASES, FEATURED_SUMMARIES, HTACCESS_ONLY_REDIRECTS
+import pages_main, pages_services, pages_students, pages_contact, pages_family
 from pages_base import hero, sec
 
 CNAME = 'duhoccungcon.us'
@@ -72,7 +72,7 @@ def prepare_assets():
     return h(css), h(js)
 
 # ------------------------------------------------------------------ layout
-FAMILY_IDS = {'family', 'parents', 'siblings', 'marriage', 'n400', 'i94', 'records', 'translation', 'i130'}
+FAMILY_IDS = {'family', 'n400', 'i94', 'translation', 'i130'}
 STUDENT_IDS = {'student', 'transfer', 'reinstatement', 'withchild', 'partners'}
 
 NAV = {
@@ -81,12 +81,12 @@ NAV = {
 }
 SUB = {
  'vi': {
-    'family': [('family', 'Tổng quan bảo lãnh thân nhân'), ('parents', 'Bảo lãnh cha mẹ'), ('siblings', 'Bảo lãnh anh chị em'), ('marriage', 'Bảo lãnh vợ/chồng'), ('n400', 'Thi quốc tịch (N-400)'), ('i94', 'Gia hạn I-94'), ('records', 'Trích lục hồ sơ di trú'), ('translation', 'Dịch thuật giấy tờ')],
+    'family': [('family', 'Tổng quan bảo lãnh thân nhân'), ('i130', 'Đơn I-130 (Bảo lãnh người thân)'), ('n400', 'Thi quốc tịch (N-400)'), ('i94', 'Gia hạn I-94'), ('translation', 'Dịch thuật giấy tờ')],
     'student': [('student', 'Tổng quan hỗ trợ du học sinh'), ('transfer', 'Chuyển trường F-1'), ('reinstatement', 'Khôi phục tình trạng F-1'), ('withchild', 'Du học cùng con'), ('partners', 'Trường đối tác')],
  },
  'en': {
-    'family': [('family', 'Family sponsorship overview'), ('i130', 'Petition for Alien Relative (I-130)'), ('records', 'Immigration record retrieval')],
-    'student': [('student', 'Student services overview'), ('transfer', 'F-1 school transfer'), ('reinstatement', 'F-1 reinstatement'), ('partners', 'Partner schools')],
+    'family': [('family', 'Family sponsorship overview'), ('i130', 'Petition for Alien Relative (I-130)'), ('n400', 'Naturalization (N-400)'), ('i94', 'I-94 extension'), ('translation', 'Document translation')],
+    'student': [('student', 'Student services overview'), ('transfer', 'F-1 school transfer'), ('reinstatement', 'F-1 reinstatement'), ('withchild', 'Study with your child'), ('partners', 'Partner schools')],
  },
 }
 
@@ -109,7 +109,9 @@ def header(lang, path, alt_path, section):
             items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
     other = 'en' if vi else 'vi'
     alt = alt_path or url('home', other)
-    lang_sw = (f'<span class="on">VI</span><a href="{alt}" hreflang="en" lang="en">EN</a>' if vi else f'<a href="{alt}" hreflang="vi" lang="vi">VI</a><span class="on">EN</span>')
+    flag_vn = '<svg class="flag" viewBox="0 0 30 20" width="18" height="12" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#DA251D"/><polygon points="15,3.2 17.05,9.55 23.8,9.55 18.35,13.45 20.4,19.8 15,15.9 9.6,19.8 11.65,13.45 6.2,9.55 12.95,9.55" fill="#FF0"/></svg>'
+    flag_us = '<svg class="flag" viewBox="0 0 30 20" width="18" height="12" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#BF0A30"/><rect y="1.54" width="30" height="1.54" fill="#fff"/><rect y="4.62" width="30" height="1.54" fill="#fff"/><rect y="7.69" width="30" height="1.54" fill="#fff"/><rect y="10.77" width="30" height="1.54" fill="#fff"/><rect y="13.85" width="30" height="1.54" fill="#fff"/><rect y="16.92" width="30" height="1.54" fill="#fff"/><rect width="12" height="10.77" fill="#002868"/></svg>'
+    lang_sw = (f'<span class="on" aria-current="true">{flag_vn}<span class="lang-label">VI</span></span><a href="{alt}" hreflang="en" lang="en">{flag_us}<span class="lang-label">EN</span></a>' if vi else f'<a href="{alt}" hreflang="vi" lang="vi">{flag_vn}<span class="lang-label">VI</span></a><span class="on" aria-current="true">{flag_us}<span class="lang-label">EN</span></span>')
     hint = (f'<div class="lang-hint" hidden><div class="wrap"><span>View this site in English?</span><a href="{alt}">English version →</a><button type="button" aria-label="Close">✕</button></div></div>' if vi else
             f'<div class="lang-hint" hidden><div class="wrap"><span>Xem trang bằng tiếng Việt?</span><a href="{alt}">Phiên bản tiếng Việt →</a><button type="button" aria-label="Đóng">✕</button></div></div>')
     return f'''<a class="skip" href="#main">{"Bỏ qua đến nội dung" if vi else "Skip to content"}</a>
@@ -572,9 +574,14 @@ def write_redirects(arts):
     for old, new in sorted(oldmap.items()):
         if old in ('', '/') or old + '/' in real or old in real: continue
         lang = 'vi' if not new.startswith('/en/') else 'en'
+        rows.append((old, new))
+        # Hostinger: do not emit index.html stubs for removed pages — leftover
+        # DirectoryIndex files would shadow a .htaccess 301. Preview still gets stubs.
+        key = old if old.endswith('/') else old + '/'
+        if WRITE_HTACCESS and key in HTACCESS_ONLY_REDIRECTS:
+            continue
         d = OUT / old.strip('/') ; d.mkdir(parents=True, exist_ok=True)
         (d / 'index.html').write_text(stub(new, lang))
-        rows.append((old, new))
     if OUT.resolve() == (ROOT / 'docs').resolve():
         rd = ROOT / 'redirects'; rd.mkdir(exist_ok=True)
         (rd / 'redirects.csv').write_text('old_path,new_path\n' + ''.join(f'{a},{b}\n' for a, b in rows))
@@ -603,8 +610,10 @@ def main():
         featured = featured_cases_html(lang, arts)
         hp = pages_main.home(lang, latest, featured)
         render(PAGES['home'][lang], lang, hp, alt('home', lang), 'home', extra_head=org_jsonld())
-        simple = {'about': pages_main.about, 'services': pages_services.services, 'family': pages_services.family, 'student': pages_students.student,
-                  'transfer': pages_students.transfer, 'tei': pages_students.tei, 'reviews': pages_students.reviews, 'thanks': pages_contact.thanks,
+        simple = {'about': pages_main.about, 'services': pages_services.services, 'family': pages_family.family,
+                  'i130': pages_family.i130, 'n400': pages_family.n400, 'i94': pages_family.i94, 'translation': pages_family.translation,
+                  'student': pages_students.student, 'transfer': pages_students.transfer, 'withchild': pages_students.withchild,
+                  'tei': pages_students.tei, 'reviews': pages_students.reviews, 'thanks': pages_contact.thanks,
                   'privacy': pages_contact.privacy, 'terms': pages_contact.terms, 'partners': pages_students.partners}
         for pid, fn in simple.items():
             page = fn(lang)
