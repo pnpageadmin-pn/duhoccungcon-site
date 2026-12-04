@@ -94,6 +94,12 @@ def fix_text(h):
     for a, b in TYPO: h = h.replace(a, b)
     for pat in STRIP_LINES: h = re.sub(pat, '', h)
     h = h.replace('info@duhoccungcon.us', 'info@duhoccungcon.com')
+    h = h.replace('Liên hệ tư vấn miễn phí', 'Liên hệ tư vấn')
+    h = re.sub(r'để được tư vấn miễn phí!?', 'để được tư vấn', h)
+    h = h.replace(' Liên hệ ngay để được tư vấn miễn phí!', ' Liên hệ ngay để được hỗ trợ.')
+    h = h.replace('hướng dẫn miễn phí và tư vấn hỗ trợ tận tình', 'hướng dẫn và tư vấn hỗ trợ tận tình')
+    h = h.replace('hướng dẫn miễn phí về quy trình', 'hướng dẫn về quy trình')
+
     # outdated fee line in reinstatement explainer -> neutral wording (flagged for owner)
     h = re.sub(r'Phí USCIS \(hiện tại khoảng \$370 \+ \$85 biometrics fee\)', 'Lệ phí nộp đơn theo biểu phí hiện hành của USCIS (kiểm tra tại uscis.gov/fees)', h)
     h = re.sub(r'USCIS (?:filing )?fees? \(currently (?:about|approximately) \$370 \+ \$85 biometrics fee\)', 'USCIS filing fee per the current USCIS fee schedule (see uscis.gov/fees)', h)

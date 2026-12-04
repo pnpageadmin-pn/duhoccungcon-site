@@ -117,7 +117,7 @@ def cta_band(lang, title=None, text=None):
     text = text or ('Liên hệ với đội ngũ của chúng tôi ngay hôm nay để được hướng dẫn hồ sơ một cách trung thực và toàn diện.' if vi
                     else 'Reach out to our coordination team today for honest, step-by-step administrative support with your admission or form preparation process.')
     return f'''<section class="section"><div class="wrap"><div class="cta-band">
-<div><h2>{e(title)}</h2><p>{e(text)}</p><div class="btn-row"><a class="btn btn-primary" href="{url("contact", lang)}#tu-van">{"Đăng ký tư vấn miễn phí" if vi else "Book a free consultation"}</a>
+<div><h2>{e(title)}</h2><p>{e(text)}</p><div class="btn-row"><a class="btn btn-primary" href="{url("contact", lang)}#tu-van">{"Đặt lịch tư vấn" if vi else "Book a consultation"}</a>
 <a class="btn btn-ghost" href="{url("contact", lang)}#bieu-mau">{"Mở hồ sơ theo dịch vụ" if vi else "Open a case by service"}</a></div></div>
 <div class="contacts">
 <a href="tel:{C["hotline_tel"]}">{icon("phone")}<span>{C["hotline"]}<small>Hotline</small></span></a>

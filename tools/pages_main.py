@@ -10,7 +10,7 @@ def home(lang, latest_posts_html):
 <p class="values">{T("Trung thực · Tận tâm · Chuyên nghiệp", "Integrity · Dedication · Professionalism")}</p>
 <p class="lead">{T("Du Học Cùng Con (PN Immigration & Education Services LLC) hỗ trợ du học sinh và gia đình Việt ngay tại Hoa Kỳ: chuẩn bị hồ sơ bảo lãnh thân nhân, xin I-20, chuyển trường SEVIS, khôi phục tình trạng F-1 và các thủ tục USCIS.",
  "Du Hoc Cung Con (PN Immigration & Education Services LLC) supports Vietnamese students and families right here in the U.S.: family petition preparation, Form I-20 admissions, SEVIS transfers, F-1 reinstatement and other USCIS filings.")}</p>
-<div class="btn-row"><a class="btn btn-primary" href="{url("contact", lang)}#tu-van">{T("Đăng ký tư vấn miễn phí", "Book a free consultation")}</a>
+<div class="btn-row"><a class="btn btn-primary" href="{url("contact", lang)}#tu-van">{T("Đặt lịch tư vấn", "Book a consultation")}</a>
 <a class="btn btn-outline" href="tel:{C["hotline_tel"]}">{icon("phone")} {C["hotline"]}</a></div>
 {trust_strip(lang)}</div>
 <figure class="hero-photo">{pick("founder", sizes="(min-width: 900px) 420px, 90vw", eager=True)}

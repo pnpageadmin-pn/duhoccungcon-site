@@ -12,7 +12,7 @@ def contact(lang, base_url):
     radios = ''.join(f'<label><input type="radio" name="contact_method" value="{v}"{" checked" if i == 0 else ""}> {v}</label>' for i, v in enumerate([T("Điện thoại", "Phone"), "Zalo", "WhatsApp", "Email"]))
     opts = ''.join(f'<option>{e(o)}</option>' for o in svc_opts)
     form = f'''<form id="intake" class="form" action="{FORMSUBMIT}" method="POST" accept-charset="UTF-8">
-<h2 style="font-size:1.5rem">{T("Đăng ký tư vấn miễn phí", "Request a free consultation")}</h2>
+<h2 style="font-size:1.5rem">{T("Đặt lịch tư vấn", "Book a consultation")}</h2>
 <p class="muted small">{T("Để lại thông tin, đội ngũ Du Học Cùng Con sẽ liên hệ để trao đổi và hướng dẫn lộ trình chi tiết cho bạn.", "Leave your details and our team will contact you to discuss your situation and next steps.")}</p>
 <input type="hidden" name="_subject" value="{T("Yêu cầu tư vấn mới – duhoccungcon", "New consultation request – duhoccungcon")}">
 <input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="true">
@@ -59,7 +59,7 @@ def contact(lang, base_url):
 <p>{T("PN Immigration & Education Services không bán, cho thuê hoặc chia sẻ thông tin cá nhân của khách hàng, bao gồm số điện thoại, cho bất kỳ bên thứ ba nào vì mục đích tiếp thị.", "PN Immigration & Education Services does not sell, rent, or share clients’ personal information, including phone numbers, with any third parties for marketing purposes.")} <a href="{url("privacy", lang)}">{T("Xem Chính sách bảo mật", "Read our Privacy Policy")}</a></p>
 <p class="notice">{DISCLAIMER[lang]}</p>''', narrow=True)
     body += sec(f'<div class="center"><h2>{T("Khách hàng nói gì về chúng tôi", "What our clients say")}</h2></div><div style="margin-top:20px">{reviews_html(lang, 3)}</div>', 'alt')
-    return {'title': T('Liên hệ Du Học Cùng Con | Đăng ký tư vấn miễn phí', 'Contact Du Hoc Cung Con | Free Consultation'),
+    return {'title': T('Liên hệ Du Học Cùng Con | Đặt lịch tư vấn', 'Contact Du Hoc Cung Con | Book a Consultation'),
             'desc': T('Liên hệ Du Học Cùng Con (PN Immigration & Education Services LLC): hotline +1 (678) 696-6868, WhatsApp/Zalo +1 (657) 263-6754, info@duhoccungcon.com. Hỗ trợ trên toàn nước Mỹ.', 'Contact Du Hoc Cung Con (PN Immigration & Education Services LLC): hotline +1 (678) 696-6868, WhatsApp +1 (657) 263-6754, info@duhoccungcon.com. Nationwide support.'),
             'body': body}
 

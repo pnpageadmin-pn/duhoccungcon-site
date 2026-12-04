@@ -67,7 +67,7 @@ def header(lang, path, alt_path, section):
 <a class="brand" href="{url("home", lang)}" aria-label="Du Học Cùng Con – PN Immigration & Education Services"><img src="/assets/img/logo.webp" width="417" height="139" alt="PN Immigration & Education Services – Du Học Cùng Con"></a>
 <nav class="nav" id="nav" aria-label="{"Điều hướng chính" if vi else "Main navigation"}"><ul>{"".join(items)}</ul></nav>
 <div class="lang" role="group" aria-label="Language">{lang_sw}</div>
-<a class="btn btn-primary hdr-cta" href="{url("contact", lang)}#tu-van">{"Tư vấn miễn phí" if vi else "Free consultation"}</a>
+<a class="btn btn-primary hdr-cta" href="{url("contact", lang)}#tu-van">{"Đặt lịch tư vấn" if vi else "Book a consultation"}</a>
 <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
 </div></header>'''
 
@@ -163,6 +163,10 @@ def rich(body):
     body = re.sub(r'\bP2P\b', 'Du Học Cùng Con', body)  # old brand leftover
     body = body.replace('cần thời thêm thời gian', 'cần thêm thời gian')
     body = body.replace('uscis.gov/fees)', '<a href="https://www.uscis.gov/forms/filing-fees" target="_blank" rel="noopener">uscis.gov</a>)')
+    # Strip general "free consultation" claims; keep transfer-review wording (handled per page/article).
+    body = body.replace('Liên hệ tư vấn miễn phí', 'Liên hệ tư vấn')
+    body = body.replace('liên hệ tư vấn miễn phí', 'liên hệ tư vấn')
+    body = re.sub(r'để được tư vấn miễn phí!?', 'để được tư vấn', body)
     return body
 def video_links(vids, lang):
     out = []
@@ -195,7 +199,15 @@ def ported_page(pid, lang):
     vi = lang == 'vi'
     crumbs = [('Dịch vụ' if vi else 'Services', url('services', lang)), (title, None)] if pid != 'partners' else [(title, None)]
     body = hero(lang, title, '', crumbs)
-    body += sec(f'<div class="prose">{rich(d["body"])}</div>{video_links(d["videos"], lang)}<p class="notice">{DISCLAIMER[lang]}</p>', narrow=True)
+    html_body = rich(d['body'])
+    if pid == 'partners':
+        note = ('<p class="notice blue"><strong>Lưu ý:</strong> Mức học phí nêu trên chỉ mang tính tham khảo, có thể thay đổi tùy theo từng trường và chương trình học. Vui lòng liên hệ chúng tôi để biết học phí chính xác.</p>'
+                if lang == 'vi' else
+                '<p class="notice blue"><strong>Please note:</strong> Tuition figures are approximate and for reference only; they vary by school and program. Contact us for exact figures.</p>')
+        html_body, n = re.subn(r'(<h4>(?:Irvine|Atlanta|Dallas|Sandiego|San Diego))', note + r'\1', html_body, count=1)
+        if n == 0:
+            html_body = html_body + note
+    body += sec(f'<div class="prose">{html_body}</div>{video_links(d["videos"], lang)}<p class="notice">{DISCLAIMER[lang]}</p>', narrow=True)
     body += cta_band(lang)
     return {'title': f'{title} | {"Du Học Cùng Con" if vi else "Du Hoc Cung Con"}', 'desc': desc, 'body': body}
 
