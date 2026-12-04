@@ -3,29 +3,145 @@ PAGES = {
     'home':          {'vi': '/',                                  'en': '/en/'},
     'about':         {'vi': '/gioi-thieu/',                       'en': '/en/about/'},
     'services':      {'vi': '/dich-vu/',                          'en': '/en/services/'},
-    'family':        {'vi': '/dich-vu/bao-lanh-than-nhan/',       'en': '/en/services/family-sponsorship/'},
-    'parents':       {'vi': '/dich-vu/bao-lanh-cha-me/'},
-    'siblings':      {'vi': '/dich-vu/bao-lanh-anh-chi-em/'},
-    'marriage':      {'vi': '/dich-vu/bao-lanh-vo-chong/'},
-    'n400':          {'vi': '/dich-vu/thi-quoc-tich-n400/'},
-    'i94':           {'vi': '/dich-vu/gia-han-i-94/'},
-    'i130':          {'en': '/en/services/petition-for-alien-relative/'},
-    'student':       {'vi': '/dich-vu/ho-tro-du-hoc-sinh/',       'en': '/en/services/student-support/'},
-    'transfer':      {'vi': '/dich-vu/chuyen-truong-sevis/',      'en': '/en/services/school-transfer/'},
-    'reinstatement': {'vi': '/dich-vu/khoi-phuc-tinh-trang-f1/',  'en': '/en/services/f1-reinstatement/'},
-    'withchild':     {'vi': '/dich-vu/du-hoc-cung-con/'},
-    'records':       {'vi': '/dich-vu/trich-luc-ho-so-di-tru/',   'en': '/en/services/immigration-record-retrieval/'},
-    'translation':   {'vi': '/dich-vu/dich-thuat-giay-to/'},
+    'family':        {'vi': '/bao-lanh-than-nhan/',               'en': '/en/family-sponsorship/'},
+    'parents':       {'vi': '/bao-lanh-cha-me/'},
+    'siblings':      {'vi': '/bao-lanh-anh-chi-em/'},
+    'marriage':      {'vi': '/bao-lanh-vo-chong/'},
+    'n400':          {'vi': '/thi-quoc-tich-n-400/'},
+    'i94':           {'vi': '/gia-han-i-94/'},
+    'i130':          {'en': '/en/i-130/'},
+    'student':       {'vi': '/ho-tro-du-hoc-sinh/',               'en': '/en/student-services/'},
+    'transfer':      {'vi': '/chuyen-truong-f1/',                 'en': '/en/f1-school-transfer/'},
+    'reinstatement': {'vi': '/khoi-phuc-f1/',                     'en': '/en/f1-reinstatement/'},
+    'withchild':     {'vi': '/du-hoc-cung-con/'},
+    'records':       {'vi': '/trich-luc-ho-so/',                  'en': '/en/immigration-records/'},
+    'translation':   {'vi': '/dich-thuat-giay-to/'},
     'partners':      {'vi': '/truong-doi-tac/',                   'en': '/en/partner-schools/'},
-    'tei':           {'vi': '/truong-the-english-island/',        'en': '/en/the-english-island/'},
+    'tei':           {'vi': '/the-english-island/',               'en': '/en/the-english-island/'},
     'reviews':       {'vi': '/danh-gia/',                         'en': '/en/reviews/'},
     'news':          {'vi': '/tin-tuc/',                          'en': '/en/news/'},
+    'news_success':  {'vi': '/tin-tuc/cau-chuyen-thanh-cong/',    'en': '/en/news/success-case-study/'},
+    'news_student':  {'vi': '/tin-tuc/ho-tro-du-hoc-sinh/',       'en': '/en/news/student-services/'},
+    'news_schools':  {'vi': '/tin-tuc/truong-hoc-o-my/',          'en': '/en/news/us-institutions/'},
+    'news_family':   {'vi': '/tin-tuc/bao-lanh-than-nhan/',       'en': '/en/news/family-sponsorship/'},
     'contact':       {'vi': '/lien-he/',                          'en': '/en/contact/'},
     'thanks':        {'vi': '/cam-on/',                           'en': '/en/thank-you/'},
     'privacy':       {'vi': '/chinh-sach-bao-mat/',               'en': '/en/privacy-policy/'},
     'terms':         {'vi': '/dieu-khoan-su-dung/',               'en': '/en/terms/'},
 }
 NEWS_BASE = {'vi': '/tin-tuc/', 'en': '/en/news/'}
+
+# News categories (item 13). Keys are article["cat"] values.
+NEWS_CATS = {
+    'success': {'id': 'news_success', 'vi': 'Câu chuyện thành công', 'en': 'Success Case Study', 'vi_nav': 'CÂU CHUYỆN THÀNH CÔNG', 'en_nav': 'SUCCESS CASE STUDY'},
+    'student': {'id': 'news_student', 'vi': 'Hỗ trợ du học sinh', 'en': 'Student Services', 'vi_nav': 'HỖ TRỢ DU HỌC SINH', 'en_nav': 'STUDENT SERVICES'},
+    'schools': {'id': 'news_schools', 'vi': 'Trường học ở Mỹ', 'en': 'U.S. Institutions', 'vi_nav': 'TRƯỜNG HỌC Ở MỸ', 'en_nav': 'U.S. INSTITUTIONS'},
+    'family':  {'id': 'news_family',  'vi': 'Bảo lãnh thân nhân', 'en': 'Family Sponsorship', 'vi_nav': 'BẢO LÃNH THÂN NHÂN', 'en_nav': 'FAMILY SPONSORSHIP'},
+}
+# Display order for filter tabs / footer
+NEWS_CAT_ORDER = ('success', 'student', 'schools', 'family')
+
+# Recategorize every article (by VI slug, or EN slug if VI is missing)
+ARTICLE_CATS = {
+    # Success Case Study
+    'tu-yeu-cau-xet-duyet-khan-den-the-xanh-duoc-chap-thuan': 'success',
+    'ho-tro-rfe-the-xanh-dien-ket-hon-chenh-lech-tuoi-qua-han-f1': 'success',
+    'chuyen-doi-j1-sang-f1-tai-my': 'success',
+    'approval-reinstatement-f-1-sau-gan-10-thang-out-of-status': 'success',
+    # Family Sponsorship
+    'visa-bulletin-thang-03-2026': 'family',
+    'chinh-phu-dong-cua-anh-huong-ho-so-bao-lanh-than-nhan': 'family',
+    'khach-moi-thuyet-trinh-hoi-thao-eb3-dinh-cu-my': 'family',
+    # U.S. Institutions
+    'truong-pacific-american-global-university-den-tham-va-lam-viec': 'schools',
+    'pn-cap-nhat-doi-tac-quy-dinh-moi-cho-du-hoc-sinh-my-2026': 'schools',
+    'du-hoc-my-tai-bang-georgia-hoc-phi-tu-6000-usd-nam': 'schools',
+    'hanh-trinh-muc-so-thi-cac-truong-tu-thuc-my': 'schools',
+    'chuong-trinh-cu-nhan-tai-georgia-chi-phi-toi-uu': 'schools',
+    'co-hoi-du-hoc-california-dai-hoc-4-nam-chi-phi-toi-uu': 'schools',
+    'mba-tai-my-day-1-cpt': 'schools',
+    'hoc-nganh-nursing-tai-my': 'schools',
+    'chuong-trinh-medical-assistant-tai-my': 'schools',
+    'gioi-thieu-washington-heritage-university-whuva': 'schools',
+    'chuong-trinh-university-tour-du-hoc-my': 'schools',
+    'khoa-hoc-kinh-doanh-va-phat-trien-chuyen-mon': 'schools',
+    'hoc-tieng-anh-esl-mien-phi-lanier-technical-college': 'schools',
+    'pn-doi-tac-tuyen-sinh-dai-hoc-troy': 'schools',
+    'georgia-state-university': 'schools',
+    'hoc-nghe-mien-phi-o-my': 'schools',
+    'khoa-hoc-tieng-anh-esl-tai-my-hoc-phi-va-mien-phi': 'schools',
+    # Student Services
+    'chuyen-truong-khi-du-hoc-my-co-duoc-khong': 'student',
+    'cha-me-hoc-thac-si-con-hoc-truong-cong-lap-den-lop-12': 'student',
+    'huong-dan-giay-to-gia-han-visa-f-1': 'student',
+    'lam-viec-cham-chi-cho-giac-mo-cua-nguoi-khac': 'student',
+    'du-hoc-my-cung-con-cua-ban': 'student',
+    'du-hoc-de-tro-ve': 'student',
+    'visa-f-1-co-duoc-di-lam-khong': 'student',
+    'chuyen-truong-than-toc-cho-du-hoc-sinh': 'student',
+    'visa-du-hoc-my-co-bi-siet-khong': 'student',
+    'xu-huong-xet-duyet-visa-du-hoc-2026': 'student',
+    'chuyen-tu-high-school-len-college-university': 'student',
+    'minh-bach-tu-ho-so-dau-tien': 'student',
+    'chuyen-truong-khi-dang-du-hoc-my-can-biet-gi': 'student',
+    'chuyen-truong-du-hoc-my-quy-trinh': 'student',
+    'thong-tin-huu-ich-khi-moi-den-my': 'student',
+    'cac-loai-giay-phep-lam-viec-cho-du-hoc-sinh-f-1': 'student',
+    'economic-hardship-work-permit-ead': 'student',
+    'gui-va-nhan-thu-qua-buu-dien-usps': 'student',
+    'bang-lai-xe-va-bao-hiem-xe-o-my': 'student',
+    'tai-khoan-ngan-hang-va-diem-tin-dung-o-my': 'student',
+    'bao-hiem-cho-khach-du-lich-du-hoc-sinh-dinh-cu': 'student',
+}
+
+# Article -> matching service page (for in-article CTA)
+ARTICLE_SERVICE = {
+    'tu-yeu-cau-xet-duyet-khan-den-the-xanh-duoc-chap-thuan': 'family',
+    'ho-tro-rfe-the-xanh-dien-ket-hon-chenh-lech-tuoi-qua-han-f1': 'family',
+    'chuyen-doi-j1-sang-f1-tai-my': 'student',
+    'approval-reinstatement-f-1-sau-gan-10-thang-out-of-status': 'reinstatement',
+    'visa-bulletin-thang-03-2026': 'family',
+    'chinh-phu-dong-cua-anh-huong-ho-so-bao-lanh-than-nhan': 'family',
+    'khach-moi-thuyet-trinh-hoi-thao-eb3-dinh-cu-my': 'family',
+    'chuyen-truong-khi-du-hoc-my-co-duoc-khong': 'transfer',
+    'chuyen-truong-than-toc-cho-du-hoc-sinh': 'transfer',
+    'chuyen-truong-khi-dang-du-hoc-my-can-biet-gi': 'transfer',
+    'chuyen-truong-du-hoc-my-quy-trinh': 'transfer',
+    'cha-me-hoc-thac-si-con-hoc-truong-cong-lap-den-lop-12': 'withchild',
+    'du-hoc-my-cung-con-cua-ban': 'withchild',
+    'du-hoc-de-tro-ve': 'withchild',
+    'huong-dan-giay-to-gia-han-visa-f-1': 'student',
+    'visa-f-1-co-duoc-di-lam-khong': 'student',
+    'economic-hardship-work-permit-ead': 'student',
+    'cac-loai-giay-phep-lam-viec-cho-du-hoc-sinh-f-1': 'student',
+}
+
+FEATURED_CASES = [
+    'ho-tro-rfe-the-xanh-dien-ket-hon-chenh-lech-tuoi-qua-han-f1',
+    'tu-yeu-cau-xet-duyet-khan-den-the-xanh-duoc-chap-thuan',
+    'chuyen-doi-j1-sang-f1-tai-my',
+    'approval-reinstatement-f-1-sau-gan-10-thang-out-of-status',
+]
+
+# 1-line summaries drawn only from existing article titles / descriptions
+FEATURED_SUMMARIES = {
+    'ho-tro-rfe-the-xanh-dien-ket-hon-chenh-lech-tuoi-qua-han-f1': {
+        'vi': 'Hồ sơ thẻ xanh diện kết hôn được chấp thuận sau RFE, dù chênh lệch 11 tuổi và từng quá hạn F-1.',
+        'en': 'Marriage green card RFE approved despite an 11-year age gap and F-1 out-of-status history.',
+    },
+    'tu-yeu-cau-xet-duyet-khan-den-the-xanh-duoc-chap-thuan': {
+        'vi': 'Từ yêu cầu xét duyệt khẩn (expedite request) đến tấm thẻ xanh diện gia đình được chấp thuận.',
+        'en': 'From a USCIS expedite request to approval of a family-based green card.',
+    },
+    'chuyen-doi-j1-sang-f1-tai-my': {
+        'vi': 'Hồ sơ chuyển đổi tình trạng từ J-1 sang du học sinh F-1 được chấp thuận tại Mỹ.',
+        'en': 'J-1 to F-1 change of status approved in the United States.',
+    },
+    'approval-reinstatement-f-1-sau-gan-10-thang-out-of-status': {
+        'vi': 'USCIS chấp thuận hồ sơ reinstatement F-1 sau gần 10 tháng out of status.',
+        'en': 'USCIS approved an F-1 reinstatement case after nearly 10 months out of status.',
+    },
+}
 
 # Articles: (vi_source_key, en_source_key, vi_slug, en_slug, category)
 ARTICLES = [
@@ -115,7 +231,6 @@ PORTED = [
     ('withchild', 'vi', 'vi__du-hoc-my-cung-con'),
     ('records', 'vi', 'vi__trich-luc-ho-so-di-tru-my'), ('records', 'en', 'us-immigration-record-retrieval'),
     ('reinstatement', 'vi', 'vi__khoi-phuc-visa-f1-reinstatement-cho-du-hoc-sinh-my'), ('reinstatement', 'en', 'f1-visa-reinstatement'),
-    ('partners', 'vi', 'vi__djai-dien-uy-quyen'), ('partners', 'en', 'institution-authorized-representation'),
     ('i130', 'en', 'petition-for-alien-relative'),
 ]
 
@@ -153,3 +268,28 @@ OLD_PAGES = {
     '/vi/immigration-services': ('family', 'vi'), '/vi/khach-hang-review': ('reviews', 'vi'), '/vi/news': ('news', 'vi'),
     '/vi/-transfer-school': ('transfer', 'vi'),
 }
+
+# Previous (pre-review) slugs — 301 to the new short URLs
+OLD_PAGES.update({
+    '/dich-vu/bao-lanh-than-nhan/': ('family', 'vi'),
+    '/en/services/family-sponsorship/': ('family', 'en'),
+    '/dich-vu/bao-lanh-cha-me/': ('parents', 'vi'),
+    '/dich-vu/bao-lanh-anh-chi-em/': ('siblings', 'vi'),
+    '/dich-vu/bao-lanh-vo-chong/': ('marriage', 'vi'),
+    '/dich-vu/thi-quoc-tich-n400/': ('n400', 'vi'),
+    '/dich-vu/gia-han-i-94/': ('i94', 'vi'),
+    '/en/services/petition-for-alien-relative/': ('i130', 'en'),
+    '/dich-vu/ho-tro-du-hoc-sinh/': ('student', 'vi'),
+    '/en/services/student-support/': ('student', 'en'),
+    '/dich-vu/chuyen-truong-sevis/': ('transfer', 'vi'),
+    '/en/services/school-transfer/': ('transfer', 'en'),
+    '/dich-vu/khoi-phuc-tinh-trang-f1/': ('reinstatement', 'vi'),
+    '/en/services/f1-reinstatement/': ('reinstatement', 'en'),
+    '/dich-vu/du-hoc-cung-con/': ('withchild', 'vi'),
+    '/dich-vu/trich-luc-ho-so-di-tru/': ('records', 'vi'),
+    '/en/services/immigration-record-retrieval/': ('records', 'en'),
+    '/dich-vu/dich-thuat-giay-to/': ('translation', 'vi'),
+    '/truong-the-english-island/': ('tei', 'vi'),
+    '/en/the-english-island/': ('tei', 'en'),
+})
+

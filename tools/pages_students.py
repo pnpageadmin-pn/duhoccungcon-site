@@ -4,7 +4,7 @@ from pages_base import *
 
 def student(lang):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
-    H4 = [T('Đối tượng áp dụng', 'Eligible applicants'), T('Giấy tờ cơ bản cần chuẩn bị', 'Standard required documents'), T('Hỗ trợ từ PN', 'Support from PN')]
+    H4 = [T('Đối tượng áp dụng', 'Eligible applicants'), T('Giấy tờ cơ bản cần chuẩn bị', 'Standard required documents'), T('Hỗ trợ của Du Học Cùng Con', 'Support from Du Hoc Cung Con')]
     blocks = [
      ('i-20', T('Ghi danh & xin thư nhập học', 'School placement & admission'), 'Form I-20 / SEVP', [
        [T('Học sinh, sinh viên đang ở Mỹ muốn đăng ký chương trình ESL, cao đẳng cộng đồng, đại học hoặc sau đại học được chứng nhận SEVP.', 'Students in the U.S. seeking admission to SEVP-certified ESL programs, community colleges, universities, or graduate programs.'), T('Sinh viên tìm trường đối tác uy tín tại Georgia và trên toàn nước Mỹ với lịch khai giảng linh hoạt, học phí hợp lý.', 'Students looking for reputable partner institutions in Georgia and nationwide with flexible intakes and affordable tuition.')],
@@ -28,30 +28,28 @@ def student(lang):
        [T('Hướng dẫn chuẩn bị hồ sơ và hoàn thiện đơn I-765 (trực tuyến hoặc bản giấy).', 'Document preparation and completion of Form I-765 (online or paper).'), T('Theo dõi mốc thời gian nộp đơn (khung 30/60 ngày của USCIS) để tránh trễ hạn.', 'Tracking USCIS filing windows (30-day / 60-day) to prevent late filing.')]]),
     ]
     toc = ''.join(f'<li><a href="#{a}">{e(t)}</a></li>' for a, t, f, _ in blocks)
-    body = hero(lang, T('Dịch vụ hỗ trợ du học sinh quốc tế tại Mỹ', 'International student support services in the U.S.'),
-                T('Hành trình du học không chỉ dừng lại ở tấm vé máy bay. Với đội ngũ tại Atlanta và Norcross, Georgia, chúng tôi đồng hành cùng sinh viên quốc tế và phụ huynh Việt từ thủ tục học vụ, chuyển trường SEVIS đến ổn định cuộc sống tại Hoa Kỳ.',
-                  'Studying in the U.S. involves far more than getting on a plane. With teams in Atlanta and Norcross, Georgia, we stand beside international students and Vietnamese families from Form I-20 admissions and SEVIS transfers to everyday life in America.'),
-                [(T('Dịch vụ', 'Services'), url('services', lang)), (T('Hỗ trợ du học sinh', 'Student support'), None)])
+    body = hero(lang, T('Dịch vụ hỗ trợ du học sinh quốc tế tại Mỹ', 'Support services for international students in the U.S.'),
+                geo_line(lang),
+                [(T('Hỗ trợ du học sinh', 'Student services'), None)])
     WORK_H = [T('Các diện làm việc', 'Employment categories'), H4[1], H4[2]]
-    body += sec(f'''<p class="notice blue"><strong>{T("Phạm vi hỗ trợ:", "Service scope:")}</strong> {T("Các dịch vụ du học sinh của chúng tôi áp dụng cho sinh viên Việt Nam và đương đơn đang sinh sống hợp pháp tại Hoa Kỳ. Chúng tôi không tiếp nhận hồ sơ xin visa du học ban đầu nộp từ Việt Nam hoặc ngoài nước Mỹ.", "Our student services apply to Vietnamese students and applicants currently residing lawfully in the United States. We do not accept initial student visa applications submitted from Vietnam or outside the U.S.")}</p>
-<ul class="toc">{toc}</ul>''' + ''.join(svc_block(a, t, f, list(zip(WORK_H if a == 'work' else H4, cols))) for a, t, f, cols in blocks) +
-        f'<p class="notice">{T("Lưu ý quan trọng: PN Immigration & Education Services LLC không phải là văn phòng luật sư và không cung cấp tư vấn pháp lý hay đại diện pháp luật. Chúng tôi chỉ hỗ trợ tuyển sinh giáo dục, điều phối thủ tục SEVIS, dịch thuật và hoàn thiện biểu mẫu cho đương đơn đang ở Hoa Kỳ dựa trên thông tin do khách hàng cung cấp.", "Important notice: PN Immigration & Education Services LLC is not a law firm and does not provide legal advice or legal representation. We provide educational admissions support, SEVIS coordination, translation, and form preparation for applicants in the U.S. based solely on information provided by our clients.")}</p>')
+    body += sec(f'''<p class="notice blue"><strong>{T("Phạm vi hỗ trợ:", "Service scope:")}</strong> {T("Các dịch vụ hỗ trợ Du Học Sinh tại Mỹ của chúng tôi áp dụng cho sinh viên Việt Nam và đương đơn đang sinh sống hợp pháp tại Hoa Kỳ. Chúng tôi không tiếp nhận hồ sơ xin visa du học ban đầu nộp từ Việt Nam hoặc ngoài nước Mỹ.", "Our student services apply to Vietnamese students and applicants currently residing lawfully in the United States. We do not accept initial student visa applications submitted from Vietnam or outside the U.S.")}</p>
+<ul class="toc">{toc}</ul>''' + ''.join(svc_block(a, t, f, list(zip(WORK_H if a == 'work' else H4, cols))) for a, t, f, cols in blocks))
+
     body += sec(f'''<div class="split"><div><h2>{T("Mạng lưới đối tác giáo dục tại Hoa Kỳ", "Our education partner network")}</h2>
 <p>{T("Du Học Cùng Con là đơn vị phụ trách tuyển sinh và dịch vụ sinh viên chính thức của nhiều trường ngôn ngữ, cao đẳng, đại học — từ chương trình Anh ngữ chuyên sâu đến bậc đại học và sau đại học. Đặc biệt với chương trình Day 1 CPT, du học sinh được phép đi thực tập ngay khi bắt đầu khóa học.", "Du Hoc Cung Con is the official admissions and student services partner of many language schools, colleges and universities — from intensive English to undergraduate and graduate programs, including Day 1 CPT programs.")}</p>
 {checks([T("<strong>Có mặt trực tiếp tại Mỹ:</strong> hỗ trợ trực tiếp tại Georgia, không qua trung gian.", "<strong>Direct presence in the U.S.:</strong> hands-on help from Georgia when students need it most."), T("<strong>Lộ trình thực tế:</strong> tư vấn dựa trên mục tiêu học tập và điều kiện thực tế của từng gia đình.", "<strong>Practical pathways:</strong> realistic options tailored to each student’s goals and family budget."), T("<strong>Định hướng tại chỗ:</strong> hỗ trợ tân sinh viên hòa nhập, kết nối cộng đồng tại các cơ sở The English Island ở Atlanta và Norcross.", "<strong>On-site orientation:</strong> settling-in help and community connections at The English Island campuses in Atlanta and Norcross.")])}
 <div class="btn-row"><a class="btn btn-outline" href="{url("partners", lang)}">{T("Trường đối tác →", "Partner schools →")}</a><a class="btn btn-outline" href="{url("transfer", lang)}">{T("Chuyển trường SEVIS →", "SEVIS transfer →")}</a></div></div>
 <div class="photo">{pick("tei-lobby", sizes="(min-width: 900px) 560px, 100vw")}</div></div>''', 'alt')
-    body += cta_band(lang)
-    return {'title': T('Dịch vụ hỗ trợ du học sinh tại Mỹ | Du Học Cùng Con', 'International Student Support in the US | Du Hoc Cung Con'),
-            'desc': T('Hỗ trợ du học sinh tại Mỹ: xin Form I-20, chuyển đổi sang F-1, chuyển trường SEVIS, khôi phục F-1, giấy phép làm việc CPT/OPT và định hướng tại Georgia.', 'On-site international student support in the U.S.: Form I-20 admissions, change of status to F-1, SEVIS transfers, F-1 reinstatement, and CPT/OPT guidance.'),
-            'body': body}
+    return finish_service(lang, 'student', body,
+            T('Dịch vụ hỗ trợ du học sinh tại Mỹ | Du Học Cùng Con', 'Support services for international students in the U.S. | Du Hoc Cung Con'),
+            T('Hỗ trợ du học sinh tại Mỹ: xin Form I-20, chuyển đổi sang F-1, chuyển trường SEVIS, khôi phục F-1, giấy phép làm việc CPT/OPT và định hướng tại Georgia.', 'Support services for international students in the U.S.: Form I-20 admissions, change of status to F-1, SEVIS transfers, F-1 reinstatement, and CPT/OPT guidance.'))
 
 def transfer(lang):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
     cities = ['Seattle, WA', 'San Francisco, CA', 'Orange County, CA', 'San Diego, CA', 'Wichita, KS', 'Dallas, TX', 'Houston, TX', 'Illinois', 'Michigan', 'Atlanta, GA', 'Norcross, GA', 'Florida', 'Miami, FL', 'Virginia', 'New Jersey', 'New York', 'Massachusetts', 'Boston, MA']
-    body = hero(lang, T('Dịch vụ hỗ trợ chuyển trường tại Mỹ (SEVIS Transfer) cho sinh viên F-1', 'SEVIS transfer assistance for F-1 students in the U.S.'),
-                T('Hỗ trợ chuyển trường tại Mỹ trực tuyến 100%, giúp sinh viên F-1 hoàn tất thủ tục xin I-20 mới và chuyển hồ sơ SEVIS liền mạch, đúng thời hạn quy định.', 'Fully online SEVIS transfer support to help F-1 students obtain a new Form I-20 and move their SEVIS record seamlessly and on time.'),
-                [(T('Dịch vụ', 'Services'), url('services', lang)), (T('Chuyển trường SEVIS', 'School transfer'), None)])
+    body = hero(lang, T('Dịch vụ hỗ trợ chuyển trường F-1 (SEVIS Transfer) cho sinh viên tại Mỹ', 'F-1 school transfer (SEVIS) assistance in the U.S.'),
+                geo_line(lang),
+                [(T('Hỗ trợ du học sinh', 'Student services'), url('student', lang)), (T('Chuyển trường F-1', 'F-1 school transfer'), None)])
     chips = ''.join(f'<li><span class="chip">{c}</span></li>' for c in cities)
     body += sec(f'''<div class="split"><div><h2>{T("Trường ESL, cao đẳng & đại học học phí phù hợp tại nhiều bang", "Affordable ESL schools, colleges and universities across many states")}</h2>
 <p>{T("Với quy trình tuyển sinh bài bản, đội ngũ hỗ trợ sinh viên của PN kết nối học sinh, sinh viên quốc tế với các trường Anh ngữ ESL, cao đẳng và đại học được kiểm định có mức học phí phù hợp tại nhiều bang ở Mỹ — giúp việc ghi danh I-20 và chuyển trường F-1 thuận lợi hơn.", "With a streamlined admissions process, PN’s student support team connects international students with affordable ESL schools, community colleges, and accredited universities across multiple U.S. states — simplifying Form I-20 enrollment and F-1 transfers nationwide.")}</p>
@@ -65,15 +63,17 @@ def transfer(lang):
         (T('Chọn trường & rà soát mốc thời gian SEVIS', 'School selection & SEVIS timeline review'), T('Kiểm tra I-20 hiện tại, xác định hạn chót chuyển hồ sơ (grace period hoặc kết thúc học kỳ) để không gián đoạn tình trạng lưu trú.', 'We check your current I-20 and confirm the transfer deadline (grace period or end of term) so your status is not interrupted.')),
         (T('Xin thư chấp nhận nhập học', 'Apply for an acceptance letter'), T('Chuẩn bị học bạ, chứng minh tài chính và nộp đơn vào trường mới — bao gồm các đối tác như The English Island, Pacific American Global University và California Miramar University.', 'We prepare transcripts and financial documents and apply to the new school — including partners such as The English Island, Pacific American Global University and California Miramar University.')),
         (T('Hoàn tất biểu mẫu chuyển SEVIS', 'Complete the SEVIS transfer-in form'), T('Hướng dẫn gửi yêu cầu chuyển SEVIS từ trường cũ sang trường mới để nhận I-20 mới chính thức.', 'We guide you through requesting the SEVIS release from your current school so the new school can issue your new I-20.'))]) + '</div>')
+    faqs = __import__('faqs', fromlist=['FAQS']).FAQS(lang).get('transfer') or []
+    body += sec(faq_block(lang, faqs))
     body += cta_band(lang, T('Bạn cần chuyển trường gấp hoặc muốn tìm trường phù hợp tại Mỹ?', 'Need timely help transferring schools in the U.S.?'), T('Liên hệ ngay với đội ngũ Du Học Cùng Con để được rà soát hồ sơ trực tuyến miễn phí.', 'Connect with Du Hoc Cung Con for a complimentary online transfer timeline review.'))
-    return {'title': T('Dịch vụ hỗ trợ chuyển trường tại Mỹ (SEVIS) | Du Học Cùng Con', 'SEVIS Transfer Assistance in the US | Du Hoc Cung Con'),
-            'desc': T('Hỗ trợ thủ tục chuyển trường tại Mỹ (SEVIS Transfer) trực tuyến, đúng quy định cho sinh viên F-1: chọn trường, xin I-20 mới, chuyển hồ sơ SEVIS.', 'Streamlined SEVIS transfer support for F-1 international students changing schools in the U.S.: school selection, new Form I-20 and SEVIS release.'),
-            'body': body}
+    return {'title': T('Dịch vụ hỗ trợ chuyển trường F-1 tại Mỹ (SEVIS) | Du Học Cùng Con', 'F-1 school transfer (SEVIS) assistance | Du Hoc Cung Con'),
+            'desc': T('Hỗ trợ thủ tục chuyển trường F-1 tại Mỹ (SEVIS Transfer) trực tuyến, đúng quy định: chọn trường, xin I-20 mới, chuyển hồ sơ SEVIS.', 'Streamlined SEVIS transfer support for F-1 international students changing schools in the U.S.: school selection, new Form I-20 and SEVIS release.'),
+            'body': body, 'ld': faq_ld(faqs)}
 
 def tei(lang):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
     body = hero(lang, T('Hỗ trợ sinh viên tại The English Island – Atlanta & Norcross', 'Student support at The English Island – Atlanta & Norcross'),
-                T('Đơn vị ủy quyền hỗ trợ sinh viên Việt Nam của The English Island (Atlanta & Norcross, Georgia) — hỗ trợ song ngữ về nhập học, Form I-20, hồ sơ F-1 và SEVIS.', 'Authorized Vietnamese student support partner of The English Island (Atlanta & Norcross, Georgia) — bilingual help with Form I-20 enrollment, F-1 forms, and SEVIS administration.'),
+                geo_line(lang),
                 [('The English Island', None)])
     body += sec(f'''<div class="split"><div>
 <p>{T("The English Island là học viện đào tạo Anh ngữ chuyên sâu (ESL) tại Georgia, với trụ sở chính ở Atlanta và cơ sở mới tại Norcross (sắp hoạt động) — cung cấp các chương trình tiếng Anh học thuật, giao tiếp và luyện thi cho sinh viên quốc tế diện visa F-1. Du Học Cùng Con là đơn vị ủy quyền hỗ trợ sinh viên Việt Nam của The English Island (Atlanta & Norcross, Georgia), đồng hành cùng sinh viên hoàn tất thủ tục nhập học, xin Form I-20 và chuyển trường SEVIS nhanh chóng, minh bạch.", "The English Island is an established English as a Second Language (ESL) institution in Georgia, with its main campus in Atlanta and a new campus in Norcross (opening soon), offering intensive English and academic preparation programs for F-1 international students. Du Hoc Cung Con is the authorized Vietnamese student support partner of The English Island (Atlanta & Norcross, Georgia), providing streamlined admissions assistance, Form I-20 guidance, and SEVIS transfer support.")}</p>
@@ -103,7 +103,7 @@ def tei(lang):
 <p class="campus-contact"><span>{T("Điện thoại", "Phone")}: <a href="tel:+17142513679">+1 (714) 251-3679</a></span><span>WhatsApp: <a href="https://wa.me/17142513679" target="_blank" rel="noopener">+1 (714) 251-3679</a></span></p>
 <p class="campus-email">Email: <a href="mailto:support@theenglishisland.com">support@theenglishisland.com</a></p>
 </div></div></div>
-<p class="notice">{T("Lưu ý: PN Immigration & Education Services LLC là đối tác tuyển sinh được ủy quyền của The English Island. Chúng tôi không phải là văn phòng luật sư và không cung cấp tư vấn pháp lý hay đại diện pháp luật trước bất kỳ cơ quan chính phủ nào.", "Notice: PN Immigration & Education Services LLC is an authorized recruitment partner of The English Island. We are not a law firm and do not provide legal advice or legal representation before any government agency.")}</p>''')
+''')
     tei_ld = {
         '@context': 'https://schema.org',
         '@graph': [
@@ -119,11 +119,13 @@ def tei(lang):
              'telephone': '+1-714-251-3679', 'email': 'support@theenglishisland.com'},
         ],
     }
+    faqs = __import__('faqs', fromlist=['FAQS']).FAQS(lang).get('tei') or []
+    body += sec(faq_block(lang, faqs))
     body += cta_band(lang)
     return {'title': T('The English Island Georgia | Tuyển sinh & hỗ trợ sinh viên – Du Học Cùng Con', 'The English Island Atlanta & Norcross GA | Admissions & Student Support'),
-            'desc': T('Du Học Cùng Con (PN Immigration & Education Services) là đơn vị ủy quyền hỗ trợ sinh viên Việt Nam của The English Island (Atlanta & Norcross, Georgia).', 'PN Immigration & Education Services LLC (Du Hoc Cung Con) is the authorized Vietnamese student support partner of The English Island (Atlanta & Norcross, Georgia).'),
+            'desc': T('Du Học Cùng Con là đơn vị ủy quyền hỗ trợ sinh viên Việt Nam của The English Island (Atlanta & Norcross, Georgia).', 'Du Hoc Cung Con is the authorized Vietnamese student support partner of The English Island (Atlanta & Norcross, Georgia).'),
             'body': body, 'og': PICKS['tei-banner'],
-            'ld': '<script type="application/ld+json">' + json.dumps(tei_ld, ensure_ascii=False) + '</script>'}
+            'ld': '<script type="application/ld+json">' + json.dumps(tei_ld, ensure_ascii=False) + '</script>' + faq_ld(faqs)}
 
 def reviews(lang):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
@@ -136,3 +138,103 @@ def reviews(lang):
     return {'title': T('Đánh giá Du Học Cùng Con | Cảm nhận thực tế từ khách hàng', 'Du Hoc Cung Con Reviews | Real Client Testimonials'),
             'desc': T('Đánh giá thực tế về Du Học Cùng Con (PN Immigration & Education Services) từ phụ huynh và du học sinh đã được hỗ trợ học vụ, chuyển trường và hồ sơ di trú tại Mỹ.', 'Real reviews of Du Hoc Cung Con (PN Immigration & Education Services) from students and families helped with SEVIS transfers and U.S. immigration filings.'),
             'body': body}
+
+
+def partners(lang):
+    vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
+    note = T(
+        'Danh sách trường và mức học phí dưới đây chỉ mang tính tham khảo. Du Học Cùng Con làm việc với nhiều trường tại nhiều tiểu bang, với học phí từ thấp đến cao. Liên hệ để được tư vấn chọn trường phù hợp với lộ trình và ngân sách của bạn.',
+        'Schools and tuition figures below are for reference only. Du Hoc Cung Con works with many schools in many states, with tuition ranging from lower-cost to higher-cost options. Contact us for guidance on schools that fit your goals and budget.'
+    )
+    programs = [
+        (T('Chương trình tiếng Anh ESL', 'English as a Second Language (ESL)'),
+         T('Các khóa tiếng Anh học thuật và tăng cường, gồm lịch học linh hoạt tại nhiều cơ sở.', 'Academic and intensive English programs, including flexible schedules at multiple campuses.')),
+        (T('Cao đẳng & Đại học', 'College & undergraduate'),
+         T('Chương trình cao đẳng và cử nhân tại các trường đối tác và cơ sở đào tạo khác trên toàn nước Mỹ.', 'Associate and bachelor’s programs at partner schools and other institutions across the U.S.')),
+        (T('Sau Đại học', 'Graduate programs'),
+         T('Chương trình thạc sĩ và các bậc sau đại học tại các trường chúng tôi hỗ trợ tuyển sinh.', 'Master’s and other graduate pathways at institutions we support for admissions.')),
+    ]
+    # School cards — facts only from existing partner-page content and the live TEI page.
+    schools = [
+        dict(featured=True, name='The English Island', place=T('Atlanta & Norcross, Georgia', 'Atlanta & Norcross, Georgia'),
+             typ=T('ESL', 'ESL'),
+             line=T('Học viện Anh ngữ tại Georgia; Du Học Cùng Con là đơn vị ủy quyền hỗ trợ sinh viên Việt Nam (Atlanta & Norcross). Cơ sở Norcross là cơ sở mới – sắp hoạt động.',
+                    'An English-language institute in Georgia; Du Hoc Cung Con is the authorized Vietnamese student support partner (Atlanta & Norcross). The Norcross campus is new and opening soon.'),
+             logo='logo-tei', href=url('tei', lang), img='tei-lobby'),
+        dict(name='Wichita State University', place=T('Hoa Kỳ', 'United States'), typ=T('Đại học', 'University'),
+             line=T('Đối tác tuyển sinh đại học; chúng tôi lưu chứng nhận ủy quyền của nhà trường.',
+                    'A university recruitment partner; we hold the school’s authorization certificate.'),
+             logo='logo-wichita', href=None, img=None, cert='cert-wichita'),
+        dict(name='Troy University', place=T('Alabama, Hoa Kỳ', 'Alabama, USA'), typ=T('Đại học', 'University'),
+             line=T('Đối tác tuyển sinh đại học tại Alabama (“Alabama’s International University” theo giới thiệu của trường).',
+                    'A university recruitment partner in Alabama (“Alabama’s International University,” in the school’s own description).'),
+             logo='logo-troy', href=None, img=None),
+        dict(name='UCEDA International', place=T('Nhiều tiểu bang (ngôn ngữ)', 'Multiple U.S. states (language school)'), typ=T('ESL / nghề nghiệp', 'ESL / career'),
+             line=T('Trường ngôn ngữ với nhiều cơ sở; học phí từng cơ sở được nêu trong bảng tham khảo bên dưới.',
+                    'A language school with multiple campuses; campus tuition is listed in the reference table below.'),
+             logo=None, href=None, img='uceda', cert='cert-uceda'),
+    ]
+    cards = []
+    for sc in schools:
+        media = ''
+        if sc.get('logo'):
+            media = pick(sc['logo'], sizes='180px')
+        elif sc.get('img') and sc['img'] in __import__('lib').IMAGES:
+            media = img(sc['img'], sizes='(min-width: 800px) 360px, 100vw')
+        elif sc.get('cert'):
+            media = pick(sc['cert'], sizes='180px')
+        cls = 'school-card featured reveal' if sc.get('featured') else 'school-card reveal'
+        inner = f'<div class="media">{media}</div><div class="body"><h3>{e(sc["name"])}</h3><p class="meta">{e(sc["place"])} · {e(sc["typ"])}</p><p>{e(sc["line"])}</p>'
+        if sc.get('href'):
+            inner += f'<span class="more">{T("Xem trang trường →", "View school page →")}</span>'
+            cards.append(f'<a class="{cls}" href="{sc["href"]}">{inner}</div></a>')
+        else:
+            cards.append(f'<div class="{cls}">{inner}</div></div>')
+    tuition_note = T('Học phí mang tính tham khảo, có thể thay đổi tùy trường và chương trình.', 'Tuition is approximate and may change by school and program.')
+    # Comparison table: TEI (no invented tuition), universities (no tuition on old page), UCEDA campuses with published figures
+    headers = [T('Trường / cơ sở', 'School / campus'), T('Tiểu bang', 'State'), T('Chương trình', 'Programs'), T('Học phí (tham khảo)', 'Tuition (reference)')]
+    na = T('— (chưa công bố trên trang này)', '— (not published on this page)')
+    rows = [
+        ['The English Island — Atlanta', 'Georgia', 'ESL', na],
+        ['The English Island — Norcross ' + T('(cơ sở mới – sắp hoạt động)', '(new campus – opening soon)'), 'Georgia', 'ESL', na],
+        ['Wichita State University', T('Hoa Kỳ', 'United States'), T('Đại học', 'University'), na],
+        ['Troy University', 'Alabama', T('Đại học', 'University'), na],
+        ['UCEDA — Irvine', 'California', 'ESL', T('Khoảng $4,200/năm (khoảng $385/tháng)', 'About $4,200/year (about $385/month)')],
+        ['UCEDA — Atlanta', 'Georgia', 'ESL', T('Khoảng $1,299/khoá 7 tuần', 'About $1,299 per 7-week term')],
+        ['UCEDA — Dallas', 'Texas', 'ESL', T('Khoảng $750/khoá (3–4 tuần)', 'About $750 per 3–4 week session')],
+        ['UCEDA — San Diego', 'California', 'ESL', T('Từ khoảng $360/tháng', 'From about $360/month')],
+        ['UCEDA — Arlington', 'Texas', 'ESL', T('Khoảng $750/khoá (3–4 tuần)', 'About $750 per 3–4 week session')],
+        ['UCEDA — Duluth', 'Georgia', 'ESL', T('Khoảng $1,440/khoá 8 tuần', 'About $1,440 per 8-week term')],
+        ['UCEDA — Tampa', 'Florida', 'ESL', T('Khoảng $450/tháng', 'About $450/month')],
+        ['UCEDA — Portland', 'Oregon', 'ESL', T('Khoảng $3,200/năm', 'About $3,200/year')],
+        ['UCEDA — Chicago', 'Illinois', 'ESL', T('Từ khoảng $400/tháng', 'From about $400/month')],
+        ['UCEDA — Las Vegas', 'Nevada', 'ESL', T('Khoảng $380/tháng', 'About $380/month')],
+        ['UCEDA — Boston', 'Massachusetts', T('ESL; chứng chỉ Business, HealthCare, IT', 'ESL; Business, HealthCare, IT certificates'),
+         T('ESL từ khoảng $3,870/năm hoặc $1,290/3 tháng; chứng chỉ/bằng từ khoảng $6,000/năm', 'ESL from about $3,870/year or $1,290/3 months; certificate/degree from about $6,000/year')],
+        ['UCEDA — Indiana', 'Indiana', 'ESL', T('Từ khoảng $400/tháng', 'From about $400/month')],
+    ]
+    process = steps([
+        (T('Chọn trường', 'Choose a school'), T('Trao đổi mục tiêu, trình độ tiếng Anh, tiểu bang và ngân sách để chọn chương trình phù hợp.', 'Discuss your goals, English level, preferred state and budget to shortlist a suitable program.')),
+        (T('Hồ sơ I-20', 'I-20 application'), T('Chuẩn bị giấy tờ nhập học và chứng minh tài chính để trường xét cấp Form I-20.', 'Prepare admissions documents and financial evidence so the school can issue Form I-20.')),
+        (T('Chuyển SEVIS / visa', 'SEVIS transfer / visa'), T('Nếu bạn đã ở Mỹ, chúng tôi hỗ trợ chuyển hồ sơ SEVIS; các bước visa (nếu có) được hướng dẫn theo tình trạng hiện tại.', 'If you are already in the U.S., we help with the SEVIS transfer; any visa steps are guided according to your current status.')),
+        (T('Đồng hành', 'Ongoing support'), T('Tiếp tục hỗ trợ thủ tục học vụ và các giấy tờ liên quan trong quá trình học tại Mỹ.', 'Continued help with academic procedures and related paperwork while you study in the U.S.')),
+    ])
+    body = hero(lang, T('Trường đối tác & chương trình đào tạo tại Mỹ', 'Partner schools & academic programs in the U.S.'),
+                geo_line(lang),
+                [(T('Hỗ trợ du học sinh', 'Student services'), url('student', lang)), (T('Trường đối tác', 'Partner schools'), None)])
+    body += sec(f'''<div class="intro-split"><div>{eyebrow(T("Chương trình", "Programs"))}<h2>{T("Ba nhóm chương trình chúng tôi hỗ trợ", "Three program types we support")}</h2></div>
+<p class="lead">{e(note)}</p></div>
+<div class="program-cards is-spaced">''' + ''.join(
+        f'<div class="card reveal"><h3>{e(t)}</h3><p class="muted">{e(d)}</p></div>' for t, d in programs
+    ) + '</div>')
+    body += sec(f'''{eyebrow(T("Trường tiêu biểu", "Featured schools"))}<h2>{T("Một số trường chúng tôi hỗ trợ kết nối", "Schools we help you connect with")}</h2>
+<p class="muted">{e(note)}</p>
+<div class="school-grid is-spaced">{''.join(cards)}</div>''', 'alt has-map')
+    body += sec(f'''<h2>{T("Bảng so sánh tham khảo", "Reference comparison")}</h2>
+{data_table(headers, rows, tuition_note)}''')
+    body += sec(f'''<div class="center"><h2>{T("Quy trình 4 bước", "A 4-step process")}</h2></div>
+<div class="is-spaced">{process}</div>''', 'alt')
+    return finish_service(lang, 'partners', body,
+        T('Trường đối tác tại Mỹ | Du Học Cùng Con', 'Partner schools in the U.S. | Du Hoc Cung Con'),
+        T('Trường đối tác và chương trình ESL, cao đẳng, đại học, sau đại học mà Du Học Cùng Con hỗ trợ kết nối. Học phí chỉ mang tính tham khảo.',
+          'Partner schools and ESL, college, undergraduate and graduate programs Du Hoc Cung Con can help you connect with. Tuition figures are for reference only.'))

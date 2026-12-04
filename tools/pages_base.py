@@ -4,9 +4,9 @@ from lib import *
 def hero(lang, title, lead='', crumbs=None):
     cr = ''
     if crumbs:
-        home = 'Trang chủ' if lang == 'vi' else 'Home'
+        home = 'TRANG CHỦ' if lang == 'vi' else 'HOME'
         parts = [f'<a href="{url("home", lang)}">{home}</a>'] + [f'<a href="{u}">{e(t)}</a>' if u else e(t) for t, u in crumbs]
-        cr = '<nav class="crumbs" aria-label="breadcrumb">' + ' / '.join(parts) + '</nav>'
+        cr = '<nav class="crumbs" aria-label="breadcrumb">' + ' > '.join(parts) + '</nav>'
     return f'<section class="page-hero"><div class="wrap">{cr}<h1>{e(title)}</h1>' + (f'<p class="lead">{lead}</p>' if lead else '') + '</div></section>'
 
 def sec(inner, cls='', narrow=False, id=None):
@@ -52,3 +52,19 @@ def trust_strip(lang):
 <div><b>60+</b>{"cơ sở đào tạo ủy quyền tuyển sinh" if vi else "U.S. institutions authorize us to recruit"}</div>
 <div><b>Georgia, USA</b>{"Đăng ký hoạt động hợp pháp tại Mỹ" if vi else "Legally registered U.S. company"}</div>
 <div><b>{"50 tiểu bang" if vi else "50 states"}</b>{"Hỗ trợ trực tuyến trên toàn nước Mỹ" if vi else "Remote support nationwide"}</div></div>'''
+
+
+def finish_service(lang, pid, body, title, desc, **kw):
+    """Append FAQ + CTA and return a page dict with FAQPage JSON-LD."""
+    items = None
+    try:
+        from faqs import FAQS
+        items = FAQS(lang).get(pid) or []
+    except Exception:
+        items = []
+    if items:
+        body += sec(faq_block(lang, items))
+    body += cta_band(lang)
+    out = {'title': title, 'desc': desc, 'body': body, 'ld': faq_ld(items)}
+    out.update(kw)
+    return out

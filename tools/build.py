@@ -18,7 +18,7 @@ from urllib.parse import urlparse
 from xml.sax.saxutils import escape as xesc
 sys.path.insert(0, str(Path(__file__).parent))
 from lib import *
-from routes import PAGES, NEWS_BASE, OLD_PAGES, PORTED
+from routes import PAGES, NEWS_BASE, OLD_PAGES, PORTED, NEWS_CATS, NEWS_CAT_ORDER, ARTICLE_CATS, ARTICLE_SERVICE, FEATURED_CASES, FEATURED_SUMMARIES
 import pages_main, pages_services, pages_students, pages_contact
 from pages_base import hero, sec
 
@@ -72,21 +72,38 @@ def prepare_assets():
     return h(css), h(js)
 
 # ------------------------------------------------------------------ layout
+FAMILY_IDS = {'family', 'parents', 'siblings', 'marriage', 'n400', 'i94', 'records', 'translation', 'i130'}
+STUDENT_IDS = {'student', 'transfer', 'reinstatement', 'withchild', 'partners'}
+
 NAV = {
- 'vi': [('about', 'Giới thiệu'), ('services', 'Dịch vụ'), ('tei', 'The English Island'), ('reviews', 'Đánh giá'), ('news', 'Tin tức'), ('contact', 'Liên hệ')],
- 'en': [('about', 'About'), ('services', 'Services'), ('tei', 'The English Island'), ('reviews', 'Reviews'), ('news', 'News'), ('contact', 'Contact')],
+ 'vi': [('about', 'Giới thiệu'), ('family', 'Bảo lãnh thân nhân'), ('student', 'Hỗ Trợ Du Học Sinh'), ('tei', 'The English Island'), ('reviews', 'Đánh giá'), ('news', 'Tin tức'), ('contact', 'Liên hệ')],
+ 'en': [('about', 'About'), ('family', 'Family Sponsorship'), ('student', 'Student Services'), ('tei', 'The English Island'), ('reviews', 'Reviews'), ('news', 'News'), ('contact', 'Contact')],
 }
-SUB = {'vi': [('family', 'Bảo lãnh thân nhân'), ('student', 'Hỗ trợ du học sinh'), ('transfer', 'Chuyển trường & SEVIS'), ('reinstatement', 'Khôi phục tình trạng F-1'), ('records', 'Trích lục hồ sơ di trú'), ('n400', 'Thi quốc tịch (N-400)'), ('services', 'Tất cả dịch vụ →')],
-       'en': [('family', 'Family sponsorship'), ('student', 'Student support'), ('transfer', 'School transfer & SEVIS'), ('reinstatement', 'F-1 reinstatement'), ('records', 'Immigration record retrieval'), ('services', 'All services →')]}
+SUB = {
+ 'vi': {
+    'family': [('family', 'Tổng quan bảo lãnh thân nhân'), ('parents', 'Bảo lãnh cha mẹ'), ('siblings', 'Bảo lãnh anh chị em'), ('marriage', 'Bảo lãnh vợ/chồng'), ('n400', 'Thi quốc tịch (N-400)'), ('i94', 'Gia hạn I-94'), ('records', 'Trích lục hồ sơ di trú'), ('translation', 'Dịch thuật giấy tờ')],
+    'student': [('student', 'Tổng quan hỗ trợ du học sinh'), ('transfer', 'Chuyển trường F-1'), ('reinstatement', 'Khôi phục tình trạng F-1'), ('withchild', 'Du học cùng con'), ('partners', 'Trường đối tác')],
+ },
+ 'en': {
+    'family': [('family', 'Family sponsorship overview'), ('i130', 'Petition for Alien Relative (I-130)'), ('records', 'Immigration record retrieval')],
+    'student': [('student', 'Student services overview'), ('transfer', 'F-1 school transfer'), ('reinstatement', 'F-1 reinstatement'), ('partners', 'Partner schools')],
+ },
+}
 
 def header(lang, path, alt_path, section):
     vi = lang == 'vi'
     items = []
     for pid, label in NAV[lang]:
         href = NEWS_BASE[lang] if pid == 'news' else url(pid, lang)
-        cur = ' aria-current="page"' if section == pid else ''
-        if pid == 'services':
-            sub = ''.join(f'<li><a href="{url(s, lang)}">{e(l)}</a></li>' for s, l in SUB[lang])
+        if pid == 'family':
+            current = section in FAMILY_IDS
+        elif pid == 'student':
+            current = section in STUDENT_IDS
+        else:
+            current = section == pid
+        cur = ' aria-current="page"' if current else ''
+        if pid in SUB[lang]:
+            sub = ''.join(f'<li><a href="{url(s, lang)}">{e(l)}</a></li>' for s, l in SUB[lang][pid] if lang in PAGES.get(s, {}))
             items.append(f'<li class="has-sub"><a href="{href}"{cur}>{label} ▾</a><ul class="sub">{sub}</ul></li>')
         else:
             items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
@@ -98,54 +115,108 @@ def header(lang, path, alt_path, section):
     return f'''<a class="skip" href="#main">{"Bỏ qua đến nội dung" if vi else "Skip to content"}</a>
 {hint}
 <div class="topbar"><div class="wrap"><span class="tb-note">{"Đăng ký hoạt động tại Georgia · Hỗ trợ trên toàn nước Mỹ" if vi else "Registered in Georgia · Nationwide support"}</span>
-<a href="tel:{C["hotline_tel"]}">{icon("phone")} Hotline {C["hotline"]}</a>
-<a href="{C["wa_link"]}" target="_blank" rel="noopener">{icon("wa")} WhatsApp</a>
-<a href="#zalo-info" data-zalo="{C["wa_tel"]}" data-zalo-msg="{"Đã sao chép số Zalo " if vi else "Zalo number copied: "}{C["wa"]}">{icon("chat")} Zalo {C["wa"]}</a>
+<a href="tel:{C["office_tel"]}">{icon("phone")} Office {C["office"]}</a>
+<a href="{C["wa_link_office"]}" target="_blank" rel="noopener">{icon("wa")} WhatsApp</a>
+<a href="{C["zalo_link"]}" target="_blank" rel="noopener" data-copy="{C["msg1"]}" data-copy-msg="{"Đã sao chép số Zalo " if vi else "Zalo number copied: "}{C["msg1"]}">{icon("zalo")} Zalo</a>
 <a href="mailto:{C["email"]}">{icon("mail")} {C["email"]}</a></div></div>
 <header class="site-header"><div class="wrap">
-<a class="brand" href="{url("home", lang)}" aria-label="Du Học Cùng Con – PN Immigration & Education Services"><img src="/assets/img/logo.webp" width="417" height="139" alt="PN Immigration & Education Services – Du Học Cùng Con"></a>
+<a class="brand" href="{url("home", lang)}" aria-label="{brand_alt()}"><img src="/assets/img/logo.webp" width="417" height="139" alt="{brand_alt()}"></a>
 <nav class="nav" id="nav" aria-label="{"Điều hướng chính" if vi else "Main navigation"}"><ul>{"".join(items)}</ul></nav>
 <div class="lang" role="group" aria-label="Language">{lang_sw}</div>
-<a class="btn btn-primary hdr-cta" href="{url("contact", lang)}#tu-van">{"Đặt lịch tư vấn" if vi else "Book a consultation"}</a>
+<a class="btn btn-primary hdr-cta" href="{cta_href(lang)}">{cta_label(lang)}</a>
 <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
 </div></header>'''
 
+def _foot_col(title, links):
+    return f'<div><h3>{e(title)}</h3><ul>' + ''.join(f'<li><a href="{u}">{e(t)}</a></li>' for u, t in links) + '</ul></div>'
+
 def footer(lang):
-    vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
-    links = [(url('about', lang), T('Giới thiệu', 'About us')), (url('services', lang), T('Dịch vụ', 'Services')), (url('family', lang), T('Bảo lãnh thân nhân', 'Family sponsorship')),
-             (url('student', lang), T('Hỗ trợ du học sinh', 'Student support')), (url('partners', lang), T('Trường đối tác', 'Partner schools')), (NEWS_BASE[lang], T('Tin tức', 'News')), (url('contact', lang), T('Liên hệ', 'Contact'))]
-    gov = [('https://studyinthestates.dhs.gov/', 'Study in the States'), ('https://www.dhs.gov/', 'U.S. Department of Homeland Security'), ('https://www.uscis.gov/', 'U.S. Citizenship & Immigration Services')]
-    return f'''<footer class="site-footer"><div class="wrap">
-<div class="foot-grid">
-<div class="foot-brand"><span class="foot-logo"><img src="/assets/img/logo.webp" width="417" height="139" alt="PN Immigration & Education Services" loading="lazy"></span>
-<p class="motto">{T("“Đồng hành hôm nay – Kiến tạo tương lai”", "“Together We Build The Future”")}</p><p>{T("Trung thực – Tận tâm – Chuyên nghiệp", "Honest – Reliable – Efficient")}</p>
-<p>{T("Đăng ký hoạt động tại tiểu bang Georgia, Hoa Kỳ. Đồng hành và hỗ trợ toàn diện cho du học sinh cùng gia đình trên khắp 50 tiểu bang.", "Legally registered in Georgia, USA. Comprehensive guidance for international students and families across 50 states.")}</p>
-<p><a href="{C["fb"]}" target="_blank" rel="noopener">{icon("fb")} facebook.com/duhoccungcon.us</a></p></div>
-<div><h3>{T("Liên hệ", "Contact")}</h3><ul>
-<li><b>{T("Địa chỉ đăng ký (Hoa Kỳ)", "U.S. principal office")}</b><br>{C["addr1"]}, {C["addr2"]}</li>
-<li>Hotline: <a href="tel:{C["hotline_tel"]}">{C["hotline"]}</a></li>
-<li id="zalo-info">WhatsApp / Zalo / Viber: <a href="{C["wa_link"]}" target="_blank" rel="noopener">{C["wa"]}</a></li>
-<li>{T("Việt Nam", "Vietnam")}: <a href="tel:{C["vn_tel"]}">{C["vn"]}</a></li>
-<li>Email: <a href="mailto:{C["email"]}">{C["email"]}</a></li>
-<li><b>{T("Văn phòng liên hệ tại Việt Nam", "VN partner office")}</b><br>{C["vn_office"]}</li></ul></div>
-<div><h3>{T("Đường dẫn", "Links")}</h3><ul>{"".join(f'<li><a href="{u}">{e(t)}</a></li>' for u, t in links)}</ul></div>
-<div><h3>{T("Trang chính phủ Hoa Kỳ", "Official U.S. portals")}</h3><ul>{"".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t} ↗</a></li>' for u, t in gov)}</ul></div>
+    vi = lang == 'vi'
+    info = [
+        (url('about', lang), T(lang, 'Giới thiệu', 'About us')),
+        (url('reviews', lang), T(lang, 'Đánh giá', 'Reviews')),
+        (url('partners', lang), T(lang, 'Trường đối tác', 'Partner schools')),
+        (url('contact', lang), T(lang, 'Liên hệ', 'Contact')),
+        (url('tei', lang), 'The English Island'),
+    ]
+    fam = []
+    for pid, label in SUB[lang]['family']:
+        if lang in PAGES.get(pid, {}):
+            fam.append((url(pid, lang), label))
+    stu = []
+    for pid, label in SUB[lang]['student']:
+        if lang in PAGES.get(pid, {}):
+            stu.append((url(pid, lang), label))
+    news = [(PAGES[NEWS_CATS[c]['id']][lang], NEWS_CATS[c][lang]) for c in NEWS_CAT_ORDER]
+    news.insert(0, (NEWS_BASE[lang], T(lang, 'Tất cả tin tức', 'All news')))
+    thanks = T(lang, 'Cảm ơn bạn đã đăng ký bản tin Du Học Cùng Con.', 'Thank you for subscribing to the Du Hoc Cung Con newsletter.')
+    nl_title = T(lang, 'Nhận bản tin Du Học Cùng Con', 'Get the Du Hoc Cung Con newsletter')
+    nl_btn = T(lang, 'Đăng ký', 'Subscribe')
+    newsletter = f'''<div class="newsletter">
+<h3>{e(nl_title)}</h3>
+<form class="newsletter-form" action="https://formsubmit.co/info@duhoccungcon.com" method="POST" data-thanks="{e(thanks)}">
+<input type="hidden" name="_subject" value="Newsletter signup">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_template" value="table">
+<div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<label class="visually-hidden" for="nl-email-{lang}">Email</label>
+<input id="nl-email-{lang}" type="email" name="email" required placeholder="Email" autocomplete="email">
+<button class="btn btn-primary" type="submit" data-sending="{e(T(lang, 'Đang gửi…', 'Sending…'))}" data-label="{e(nl_btn)}">{e(nl_btn)}</button>
+</form></div>'''
+    mid = 'SMS / Zalo / Viber / WhatsApp'
+    band = f'''<div class="foot-band">
+<a class="foot-badge" href="{url("home", lang)}" aria-label="{brand_alt()}"><img src="/assets/img/logo.webp" width="417" height="139" alt="{brand_alt()}" loading="lazy"></a>
+<div class="foot-band-info">
+<div>{icon("building")}<span>{C["addr1"]}<br>{C["addr2"]}</span></div>
+<div>{icon("phone")}<span>Office {office_link()}<br>
+<span class="msg-line">{icon("sms")} {icon("zalo")} {icon("viber")} {icon("wa")} {mid}:
+<a href="tel:{C["msg1_tel"]}">{C["msg1"]}</a> · <a href="tel:{C["msg2_tel"]}">{C["msg2"]}</a></span></span></div>
 </div>
+<div class="foot-social">
+<a href="{C["fb"]}" target="_blank" rel="noopener" aria-label="Facebook">{icon("fb")}</a>
+<a href="{C["messenger"]}" target="_blank" rel="noopener" aria-label="Messenger">{icon("messenger")}</a>
+</div></div>'''
+    legal = f'''<div class="legal-block">
 <p class="disclaimer">{DISCLAIMER[lang]}</p>
-<div class="foot-bottom"><span>© 2021–2026 PN Immigration & Education Services LLC. {T("Bảo lưu mọi quyền.", "All rights reserved.")}</span>
-<span><a href="{url("privacy", lang)}">{T("Chính sách bảo mật", "Privacy Policy")}</a> · <a href="{url("terms", lang)}">{T("Điều khoản sử dụng", "Terms of Use")}</a></span></div>
-</div></footer>
-<nav class="actionbar" aria-label="{T("Liên hệ nhanh", "Quick contact")}">
-<a href="tel:{C["hotline_tel"]}">{icon("phone")}{T("Gọi", "Call")}</a>
-<a href="{C["wa_link"]}" target="_blank" rel="noopener">{icon("wa")}WhatsApp</a>
-<a href="{url("contact", lang)}#zalo" data-zalo="{C["wa_tel"]}" data-zalo-msg="{T("Đã sao chép số Zalo ", "Zalo number copied: ")}{C["wa"]}">{icon("chat")}Zalo</a>
-<a class="primary" href="{url("contact", lang)}#tu-van">{icon("form")}{T("Tư vấn", "Consult")}</a></nav>'''
+<p><strong>{e(C["company"])}</strong> — {T(lang, "đăng ký hoạt động tại Georgia (hỗ trợ trên toàn nước Mỹ)", "Registered in Georgia, serving clients nationwide")}. Email: <a href="mailto:{C["email"]}">{C["email"]}</a>. Office: {office_link()}.</p>
+</div>'''
+    return f'''<footer class="site-footer">
+<div class="wrap">{band}
+<div class="foot-main">
+<p class="foot-tagline">{T(lang, "Đồng hành hôm nay – Kiến tạo tương lai", "Together today – Building tomorrow")}</p>
+<div class="foot-cols">
+{_foot_col(T(lang, "Thông tin", "Information"), info)}
+{_foot_col(T(lang, "Bảo lãnh thân nhân", "Family sponsorship"), fam)}
+{_foot_col(T(lang, "Hỗ trợ du học sinh", "Student services"), stu)}
+{_foot_col(T(lang, "Tin tức", "News"), news)}
+{newsletter}
+</div>
+{legal}
+</div></div>
+<div class="foot-bottom"><div class="wrap">
+<span>© 2021–2026 {e(C["company"])}. {T(lang, "Bảo lưu mọi quyền.", "All rights reserved.")}</span>
+<span><a href="{url("privacy", lang)}">{T(lang, "Chính sách bảo mật", "Privacy Policy")}</a> · <a href="{url("terms", lang)}">{T(lang, "Điều khoản sử dụng", "Terms of Use")}</a></span>
+</div></div>
+</footer>
+{dock_html(lang)}'''
 
 def org_jsonld():
-    d = {'@context': 'https://schema.org', '@type': 'ProfessionalService', 'name': 'PN Immigration & Education Services LLC', 'alternateName': 'Du Học Cùng Con',
-         'url': BASE_URL + '/', 'logo': BASE_URL + '/assets/icon-512.png', 'image': BASE_URL + '/assets/img/logo.webp', 'telephone': C['hotline_tel'], 'email': C['email'],
-         'address': {'@type': 'PostalAddress', 'streetAddress': C['addr1'], 'addressLocality': 'Atlanta', 'addressRegion': 'GA', 'postalCode': '30350', 'addressCountry': 'US'},
-         'areaServed': 'US', 'sameAs': [C['fb']]}
+    d = {
+        '@context': 'https://schema.org',
+        '@type': ['ProfessionalService', 'LocalBusiness'],
+        'name': C['brand'],
+        'legalName': C['company'],
+        'alternateName': ['Du Học Cùng Con', 'Du Hoc Cung Con', 'PN Immigration & Education Services'],
+        'url': BASE_URL + '/',
+        'logo': BASE_URL + '/assets/icon-512.png',
+        'image': BASE_URL + '/assets/img/logo.webp',
+        'telephone': C['office_tel'],
+        'email': C['email'],
+        'address': {'@type': 'PostalAddress', 'streetAddress': C['addr1'], 'addressLocality': 'Atlanta', 'addressRegion': 'GA', 'postalCode': '30350', 'addressCountry': 'US'},
+        'areaServed': 'US',
+        'sameAs': [C['fb']],
+        'description': 'Immigration document preparation (non-attorney) and F-1 international student support. Registered in Georgia, serving clients nationwide.',
+    }
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
 
 PAGES_OUT = []   # (path, lang, alt_path, noindex)
@@ -159,18 +230,19 @@ def render(path, lang, page, alt_path=None, section=None, extra_head=''):
         alts = f'<link rel="alternate" hreflang="vi" href="{BASE_URL}{v}"><link rel="alternate" hreflang="en" href="{BASE_URL}{en}"><link rel="alternate" hreflang="x-default" href="{BASE_URL}{v}">'
     noindex = True if NOINDEX_ALL else page.get('noindex')
     robots = '<meta name="robots" content="noindex, nofollow">' if noindex else ''
+    extra = extra_head + (page.get('ld') or '')
     doc = f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}
 <link rel="canonical" href="{BASE_URL}{path}">{alts}
 <meta property="og:type" content="{page.get("og_type", "website")}"><meta property="og:site_name" content="Du Học Cùng Con"><meta property="og:locale" content="{"vi_VN" if lang == "vi" else "en_US"}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE_URL}{path}"><meta property="og:image" content="{og_url}">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0B2A4A">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0B2A6B">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bvp-400-{"vietnamese" if lang == "vi" else "latin"}.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v={CSS_V}">{extra_head}
+<link rel="stylesheet" href="/assets/css/site.css?v={CSS_V}">{extra}
 <script src="/assets/js/site.js?v={JS_V}" defer></script></head>
-<body>{header(lang, path, alt_path, section)}
+<body id="top">{header(lang, path, alt_path, section)}
 <main id="main">{page["body"]}</main>
 {footer(lang)}</body></html>'''
     out = OUT / path.lstrip('/') / 'index.html' if path.endswith('/') else OUT / path.lstrip('/')
@@ -178,10 +250,59 @@ def render(path, lang, page, alt_path=None, section=None, extra_head=''):
     out.write_text(prefix_html(doc))
     PAGES_OUT.append((path, lang, alt_path, noindex))
 
-# ------------------------------------------------------------------ rich text from ported content
+# ------------------------------------------------------------------ rich text / articles / news
+def _rewrite_copy(body):
+    """Sitewide wording and contact fixes applied to ported/article HTML."""
+    # Longer phrases first
+    reps = [
+        ('dịch vụ du học sinh', 'dịch vụ hỗ trợ Du Học Sinh tại Mỹ'),
+        ('Dịch vụ du học sinh', 'Dịch vụ hỗ trợ Du Học Sinh tại Mỹ'),
+        ('dịch vụ du học', 'dịch vụ hỗ trợ Du Học Sinh tại Mỹ'),
+        ('Dịch vụ du học', 'Dịch vụ hỗ trợ Du Học Sinh tại Mỹ'),
+        ('study abroad services', 'support services for international students in the U.S.'),
+        ('Study abroad services', 'Support services for international students in the U.S.'),
+        ('Đặt lịch tư vấn', 'Đặt lịch hẹn'),
+        ('đặt lịch tư vấn', 'đặt lịch hẹn'),
+        ('Book a consultation', 'Book an appointment'),
+        ('book a consultation', 'book an appointment'),
+        ('Liên hệ tư vấn miễn phí', 'Liên hệ đặt lịch hẹn'),
+        ('liên hệ tư vấn miễn phí', 'liên hệ đặt lịch hẹn'),
+        ('Hotline', 'Office'),
+        ('hotline', 'Office'),
+    ]
+    for a, b in reps:
+        body = body.replace(a, b)
+    # Office number replacements (do not touch TEI campus numbers 678-324 / 404-973)
+    phone_pats = [
+        (r'\+1\s*\(678\)\s*696[-\s]*6868', '+1 (470) 915-1674'),
+        (r'\(678\)\s*696[-\s]*6868', '(470) 915-1674'),
+        (r'678[-\s]*696[-\s]*6868', '470-915-1674'),
+        (r'tel:\+?1?6786966868', 'tel:+14709151674'),
+        (r'16786966868', '14709151674'),
+    ]
+    for pat, repl in phone_pats:
+        body = re.sub(pat, repl, body)
+    # Vietnam phone — remove in chrome; in articles replace with office (item 9)
+    vn_pats = [
+        r'\+84\s*938[-\s]*553[-\s]*499',
+        r'\(84\)\s*938[-\s]*553[-\s]*499',
+        r'84\s*938[-\s]*553[-\s]*499',
+        r'0\s*938[-\s]*553[-\s]*499',
+        r'0938[-\s]*553[-\s]*499',
+        r'84938553499',
+    ]
+    for pat in vn_pats:
+        body = re.sub(pat, '+1 (470) 915-1674', body)
+    body = body.replace('cần thời thêm thời gian', 'cần thêm thời gian')
+    body = re.sub(r'\bP2P\b', 'Du Học Cùng Con', body)
+    # Brand: bare company name in running copy -> Du Học Cùng Con (keep LLC in legal phrases)
+    body = re.sub(r'PN Immigration &amp; Education Services(?! LLC)', 'Du Học Cùng Con', body)
+    body = re.sub(r'PN Immigration & Education Services(?! LLC)', 'Du Học Cùng Con', body)
+    body = re.sub(r'để được tư vấn miễn phí!?', 'để được hướng dẫn', body)
+    return body
+
 def fig(iid, caption=None):
     if iid not in IMAGES: return ''
-    m = IMAGES[iid]; alt = m.get('alt') or ''
     return f'<figure>{img(iid, sizes="(min-width: 820px) 780px, 100vw")}</figure>'
 def gallery(ids):
     return '<div class="gallery">' + ''.join(img(i, sizes="(min-width: 700px) 260px, 50vw") for i in ids if i in IMAGES) + '</div>'
@@ -191,7 +312,7 @@ def _promote(m):
     if '<' in txt or len(txt) < 6: return m.group(0)
     up = sum(c.isupper() for c in txt) / max(1, sum(c.isalpha() for c in txt))
     limit = 130 if up > .7 else 90
-    if re.search(r'@|\+1|\+84|LLC|Hotline|WhatsApp|Zalo|Email|^\d{3,}|GA \d{5}', txt): return m.group(0)
+    if re.search(r'@|\+1|\+84|LLC|Office|Hotline|WhatsApp|Zalo|Email|^\d{3,}|GA \d{5}', txt): return m.group(0)
     if len(txt) > limit or txt[-1] in '.,;:!?…"”)' or txt[0] in '✅👉•-–*' : return m.group(0)
     return f'<h3>{txt}</h3>'
 def rich(body):
@@ -199,13 +320,8 @@ def rich(body):
     body = re.sub(r'\[\[IMG:([^\]]+)\]\]', lambda m: fig(m.group(1)), body)
     body = re.sub(r'\[\[GALLERY:([^\]]+)\]\]', lambda m: gallery(m.group(1).split(',')), body)
     body = re.sub(r'\(currently around <strong>\$370 \+ \$85 biometrics fee</strong>\)', '(see the current USCIS fee schedule at <a href="https://www.uscis.gov/forms/filing-fees" target="_blank" rel="noopener">uscis.gov</a>)', body)
-    body = re.sub(r'\bP2P\b', 'Du Học Cùng Con', body)  # old brand leftover
-    body = body.replace('cần thời thêm thời gian', 'cần thêm thời gian')
     body = body.replace('uscis.gov/fees)', '<a href="https://www.uscis.gov/forms/filing-fees" target="_blank" rel="noopener">uscis.gov</a>)')
-    # Strip general "free consultation" claims; keep transfer-review wording (handled per page/article).
-    body = body.replace('Liên hệ tư vấn miễn phí', 'Liên hệ tư vấn')
-    body = body.replace('liên hệ tư vấn miễn phí', 'liên hệ tư vấn')
-    body = re.sub(r'để được tư vấn miễn phí!?', 'để được tư vấn', body)
+    body = _rewrite_copy(body)
     return body
 def video_links(vids, lang):
     out = []
@@ -219,7 +335,7 @@ def video_links(vids, lang):
 PORTED_META = {
  ('parents', 'vi'): ('Bảo lãnh cha mẹ đi Mỹ (diện IR-5)', 'Thông tin về hồ sơ bảo lãnh cha mẹ (IR-5) cho công dân Mỹ từ 21 tuổi: quy trình, giấy tờ cần chuẩn bị và cách Du Học Cùng Con hỗ trợ.'),
  ('siblings', 'vi'): ('Bảo lãnh anh chị em định cư Mỹ (diện F4)', 'Thông tin về hồ sơ bảo lãnh anh chị em ruột (F4) và gia đình đi kèm: quy trình, giấy tờ và cách Du Học Cùng Con hỗ trợ.'),
- ('marriage', 'vi'): ('Bảo lãnh vợ chồng, hôn phu/hôn thê', 'Thông tin về hồ sơ bảo lãnh kết hôn và hôn phu/hôn thê (K-1): các diện, quy trình và cách Du Học Cùng Con hỗ trợ chuẩn bị hồ sơ.'),
+ ('marriage', 'vi'): ('Bảo lãnh vợ chồng, hôn phu/hôn thê', 'Thông tin về hồ sơ bảo lãnh kết hôn và hôn phu/hôn thê (K-1): các diện, quy trình và cách Du Học Cùng Con hỗ trợ.'),
  ('n400', 'vi'): ('Thi quốc tịch Mỹ và đơn N-400', 'Quy trình thi quốc tịch Mỹ, cách điền đơn N-400 và các câu hỏi thường gặp.'),
  ('i94', 'vi'): ('Gia hạn I-94: cách gia hạn lưu trú ở Mỹ', 'Thông tin về gia hạn I-94 và những điều cần biết để duy trì thời gian lưu trú hợp pháp tại Mỹ.'),
  ('translation', 'vi'): ('Dịch thuật giấy tờ sang tiếng Anh', 'Dịch thuật giấy tờ sang tiếng Anh theo yêu cầu của sở di trú Mỹ (USCIS) và hệ thống trường học tại Mỹ.'),
@@ -228,33 +344,39 @@ PORTED_META = {
  ('records', 'en'): ('U.S. immigration record retrieval (FOIA)', 'Request a copy of your U.S. immigration file to verify your filing history, stay transparent, and protect against immigration fraud.'),
  ('reinstatement', 'vi'): ('Khôi phục tình trạng F-1 (Reinstatement)', 'Khôi phục tình trạng F-1 cho du học sinh tại Mỹ bị chấm dứt SEVIS: điều kiện, hồ sơ I-539 và quy trình.'),
  ('reinstatement', 'en'): ('F-1 status reinstatement', 'F-1 reinstatement for students in the U.S. whose SEVIS record was terminated: eligibility, Form I-539 packet, and process.'),
- ('partners', 'vi'): ('Trường đối tác & đại diện tuyển sinh ủy quyền', 'Du Học Cùng Con là đại diện tuyển sinh ủy quyền của nhiều trường ngôn ngữ, cao đẳng và đại học tại Mỹ.'),
- ('partners', 'en'): ('Partner schools & authorized representation', 'PN is an authorized recruitment representative for language schools, colleges and universities across the United States.'),
  ('i130', 'en'): ('Petition for Alien Relative (Form I-130)', 'Form I-130 petitions by U.S. citizens and permanent residents for a spouse, parents or children.'),
 }
+
+def _service_faq(pid, lang):
+    from faqs import FAQS
+    items = FAQS(lang).get(pid) or []
+    return items
+
 def ported_page(pid, lang):
     d = json.load(open(SRC / f'content/ported/{pid}--{lang}.json'))
     title, desc = PORTED_META[(pid, lang)]
     vi = lang == 'vi'
-    crumbs = [('Dịch vụ' if vi else 'Services', url('services', lang)), (title, None)] if pid != 'partners' else [(title, None)]
+    parent = 'family' if pid in FAMILY_IDS else 'student'
+    crumbs = [(T(lang, 'Bảo lãnh thân nhân', 'Family sponsorship') if parent == 'family' else T(lang, 'Hỗ trợ du học sinh', 'Student services'), url(parent, lang)), (title, None)]
     body = hero(lang, title, '', crumbs)
     html_body = rich(d['body'])
-    if pid == 'partners':
-        note = ('<p class="notice blue"><strong>Lưu ý:</strong> Mức học phí nêu trên chỉ mang tính tham khảo, có thể thay đổi tùy theo từng trường và chương trình học. Vui lòng liên hệ chúng tôi để biết học phí chính xác.</p>'
-                if lang == 'vi' else
-                '<p class="notice blue"><strong>Please note:</strong> Tuition figures are approximate and for reference only; they vary by school and program. Contact us for exact figures.</p>')
-        html_body, n = re.subn(r'(<h4>(?:Irvine|Atlanta|Dallas|Sandiego|San Diego))', note + r'\1', html_body, count=1)
-        if n == 0:
-            html_body = html_body + note
-    body += sec(f'<div class="prose">{html_body}</div>{video_links(d["videos"], lang)}<p class="notice">{DISCLAIMER[lang]}</p>', narrow=True)
+    faqs = _service_faq(pid, lang)
+    faq_html = sec(faq_block(lang, faqs), narrow=True) if faqs else ''
+    body += sec(geo_p(lang) + f'<div class="prose">{html_body}</div>{video_links(d["videos"], lang)}', narrow=True)
+    body += faq_html
     body += cta_band(lang)
-    return {'title': f'{title} | {"Du Học Cùng Con" if vi else "Du Hoc Cung Con"}', 'desc': desc, 'body': body}
+    ld = faq_ld(faqs)
+    return {'title': f'{title} | {"Du Học Cùng Con" if vi else "Du Hoc Cung Con"}', 'desc': desc, 'body': body, 'ld': ld}
 
-# ------------------------------------------------------------------ articles
+def _article_key(ent):
+    return ent.get('vi') or ent.get('en')
+
 def load_articles():
     idx = json.load(open(SRC / 'content/articles/_index.json'))
     arts = {'vi': [], 'en': []}
     for ent in idx:
+        key = _article_key(ent)
+        cat = ARTICLE_CATS.get(key) or ARTICLE_CATS.get(ent.get('en') or '') or ent.get('cat') or 'student'
         for lang in ('vi', 'en'):
             s = ent[lang]
             if not s: continue
@@ -262,6 +384,10 @@ def load_articles():
             other = 'en' if lang == 'vi' else 'vi'
             d['alt'] = NEWS_BASE[other] + ent[other] + '/' if ent[other] else None
             d['url'] = NEWS_BASE[lang] + s + '/'
+            d['cat'] = cat
+            d['key'] = key
+            d['vi_slug'] = ent.get('vi')
+            d['en_slug'] = ent.get('en')
             arts[lang].append(d)
     for lang in arts: arts[lang].sort(key=lambda a: a['date'] or '0000', reverse=True)
     return arts
@@ -272,39 +398,140 @@ def fmt_date(dt, lang):
     months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
     return f'{int(d):02d}/{m}/{y}' if lang == 'vi' else f'{months[int(m) - 1]} {int(d)}, {y}'
 
+def _cat_label(cat, lang):
+    info = NEWS_CATS.get(cat)
+    if not info:
+        return cat
+    return info[lang]
+
+def _cat_url(cat, lang):
+    return PAGES[NEWS_CATS[cat]['id']][lang]
+
+def _excerpt(text, n=150):
+    text = (text or '').strip()
+    if len(text) <= n:
+        return text
+    cut = text[:n].rsplit(' ', 1)[0]
+    return cut + '…'
+
 def post_card(a, lang):
-    cat = CAT[a['cat']][0 if lang == 'vi' else 1]
+    cat = _cat_label(a['cat'], lang)
     if a.get('cover') and a['cover'] in IMAGES:
         th = f'<div class="thumb">{img(a["cover"], sizes="(min-width: 1000px) 360px, (min-width: 700px) 50vw, 100vw")}</div>'
     else:
         th = f'<div class="thumb type"><span>{e(cat)}</span></div>'
-    return f'''<a class="post" href="{a["url"]}" data-cat="{a["cat"]}">{th}<div class="body"><span class="cat">{e(cat)}</span><h3>{e(a["title"])}</h3><p>{e(a["description"][:150].rsplit(" ", 1)[0] + ("…" if len(a["description"]) > 150 else ""))}</p><div class="meta"><span>{fmt_date(a["date"], lang)}</span></div></div></a>'''
+    return f'''<a class="post" href="{a["url"]}" data-cat="{a["cat"]}">{th}<div class="body"><span class="cat">{e(cat)}</span><h3>{e(a["title"])}</h3><p>{e(_excerpt(a.get("description") or ""))}</p><div class="meta"><span>{fmt_date(a["date"], lang)}</span></div></div></a>'''
+
+def _article_service_pid(a):
+    for key in (a.get('vi_slug'), a.get('key'), a.get('en_slug'), a.get('slug')):
+        if key and key in ARTICLE_SERVICE:
+            return ARTICLE_SERVICE[key]
+    cat = a.get('cat')
+    if cat == 'family' or cat == 'success' and False:
+        return 'family'
+    if cat == 'schools':
+        return 'partners'
+    if cat == 'success':
+        # default: family unless it looks student-related — mapping should have caught featured ones
+        return 'family'
+    return 'student'
+
+def case_card(a, lang, summary=None):
+    cat = _cat_label(a['cat'], lang)
+    summary = summary or _excerpt(a.get('description') or '', 110)
+    if a.get('cover') and a['cover'] in IMAGES:
+        media = img(a['cover'], sizes='(min-width: 1100px) 280px, (min-width: 640px) 45vw, 100vw')
+    else:
+        media = f'<span class="thumb type" style="display:flex;align-items:center;justify-content:center;height:100%">{e(cat)}</span>'
+    hover = T(lang, 'Đọc câu chuyện →', 'Read the story →')
+    more = T(lang, 'Xem hồ sơ →', 'View case →')
+    return f'''<a class="case-card reveal" href="{a["url"]}">
+<div class="case-media">{media}<span class="case-hover"><span>{e(hover)}</span><span class="arrow">→</span></span></div>
+<div class="case-body"><span class="cat">{e(cat)}</span><h3>{e(a["title"])}</h3><p>{e(summary)}</p><span class="more">{e(more)}</span></div>
+</a>'''
+
+def featured_cases_html(lang, arts):
+    cards = []
+    by_slug = {a.get('vi_slug') or a.get('slug'): a for a in arts[lang]}
+    # also index en slugs
+    for a in arts[lang]:
+        if a.get('en_slug'):
+            by_slug.setdefault(a['en_slug'], a)
+        by_slug.setdefault(a.get('slug'), a)
+    for slug in FEATURED_CASES:
+        a = by_slug.get(slug)
+        if not a:
+            continue
+        summ = (FEATURED_SUMMARIES.get(slug) or {}).get(lang)
+        cards.append(case_card(a, lang, summ))
+    if not cards:
+        return ''
+    title = T(lang, 'Hồ sơ điển hình', 'Featured Cases')
+    lead = T(lang, 'Một số hồ sơ đã được cơ quan có thẩm quyền chấp thuận — câu chuyện từ các bài viết của Du Học Cùng Con.',
+             'A selection of cases approved by the competent authorities — stories from Du Hoc Cung Con articles.')
+    return f'''<section class="section alt has-map"><div class="wrap">
+<div class="intro-split"><div>{eyebrow(title)}<h2>{e(title)}</h2></div><p class="lead">{e(lead)}</p></div>
+<div class="cases">{''.join(cards)}</div>
+</div></section>'''
 
 def article_page(a, lang, arts):
     vi = lang == 'vi'
-    cat = CAT[a['cat']][0 if vi else 1]
+    cat = _cat_label(a['cat'], lang)
+    cat_u = _cat_url(a['cat'], lang) if a['cat'] in NEWS_CATS else NEWS_BASE[lang]
     meta = f'<div class="article-meta"><span>{e(cat)}</span>' + (f'<span>{fmt_date(a["date"], lang)}</span>' if a['date'] else '') + (f'<span>{a["minutes"]} {"phút đọc" if vi else "min read"}</span>' if a.get('minutes') else '') + '</div>'
-    body = hero(lang, a['title'], '', [('Tin tức' if vi else 'News', NEWS_BASE[lang]), (cat, None)]).replace('</h1>', '</h1>' + meta, 1)
+    body = hero(lang, a['title'], '', [('Tin tức' if vi else 'News', NEWS_BASE[lang]), (cat, cat_u)]).replace('</h1>', '</h1>' + meta, 1)
     cover = f'<div class="wrap"><div class="article-cover">{img(a["cover"], sizes="(min-width: 900px) 900px, 100vw", eager=True)}</div></div>' if a.get('cover') and a['cover'] in IMAGES else ''
     related = [x for x in arts[lang] if x['cat'] == a['cat'] and x['url'] != a['url']][:3]
-    rel = f'<section class="section alt"><div class="wrap"><h2>{"Bài viết liên quan" if vi else "Related articles"}</h2><div class="posts" style="margin-top:20px">{"".join(post_card(x, lang) for x in related)}</div></div></section>' if related else ''
-    body += cover + sec(f'<article class="prose">{rich(a["body"])}</article>{video_links(a["videos"], lang)}<p class="notice">{DISCLAIMER[lang]}</p><p><a href="{NEWS_BASE[lang]}">← {"Tất cả bài viết" if vi else "All articles"}</a></p>', narrow=True) + rel + cta_band(lang)
+    rel = f'<section class="section alt"><div class="wrap"><h2>{"Bài viết liên quan" if vi else "Related articles"}</h2><div class="posts">{"".join(post_card(x, lang) for x in related)}</div></div></section>' if related else ''
+    spid = _article_service_pid(a)
+    # withchild is VI-only; fall back on EN
+    if lang not in PAGES.get(spid, {}):
+        spid = 'student' if spid in STUDENT_IDS else 'family'
+        if lang not in PAGES.get(spid, {}):
+            spid = 'contact'
+    svc_label = T(lang, 'Xem dịch vụ phù hợp', 'See the related service')
+    cta = f'''<div class="article-cta card">
+<p>{T(lang, "Bạn cần hỗ trợ tương tự? Xem trang dịch vụ phù hợp hoặc đặt lịch hẹn với Du Học Cùng Con.", "Need similar support? See the matching service page or book an appointment with Du Hoc Cung Con.")}</p>
+<div class="btn-row"><a class="btn btn-outline" href="{url(spid, lang)}">{e(svc_label)} →</a>
+<a class="btn btn-primary" href="{cta_href(lang)}">{cta_label(lang)}</a></div></div>'''
+    body += cover + sec(f'<article class="prose">{rich(a["body"])}</article>{video_links(a["videos"], lang)}{cta}<p><a href="{NEWS_BASE[lang]}">← {"Tất cả bài viết" if vi else "All articles"}</a></p>', narrow=True) + rel + cta_band(lang)
     ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a['description'], 'inLanguage': lang,
-          'author': {'@type': 'Organization', 'name': 'PN Immigration & Education Services LLC'}, 'publisher': {'@type': 'Organization', 'name': 'Du Học Cùng Con'}}
+          'author': {'@type': 'Organization', 'name': 'Du Học Cùng Con', 'legalName': C['company']},
+          'publisher': {'@type': 'Organization', 'name': 'Du Học Cùng Con', 'legalName': C['company']}}
     if a['date']: ld['datePublished'] = a['date']
     return {'title': f'{a["title"]} | {"Du Học Cùng Con" if vi else "Du Hoc Cung Con"}', 'desc': a['description'], 'body': body, 'og': a.get('cover') if a.get('cover') in IMAGES else None,
             'og_type': 'article', 'ld': '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>'}
 
-def news_index(lang, arts):
+def _news_head(lang, title, lead, crumbs):
+    return hero(lang, title, lead, crumbs)
+
+def news_index(lang, arts, cat=None):
     vi = lang == 'vi'
-    cats = [c for c in CAT if any(a['cat'] == c for a in arts[lang])]
-    chips = f'<button type="button" data-cat="all" aria-pressed="true">{"Tất cả" if vi else "All"}</button>' + ''.join(f'<button type="button" data-cat="{c}" aria-pressed="false">{e(CAT[c][0 if vi else 1])}</button>' for c in cats)
-    body = hero(lang, 'Tin tức du học & di trú Mỹ' if vi else 'U.S. immigration & student news', 'Cập nhật thông tin, câu chuyện hồ sơ thực tế và kinh nghiệm sống tại Mỹ.' if vi else 'Updates, real case stories and practical tips for life in the U.S.', [('Tin tức' if vi else 'News', None)])
-    body += sec(f'<div class="chips" role="group" aria-label="{"Lọc theo chủ đề" if vi else "Filter by topic"}">{chips}</div><div class="posts">{"".join(post_card(a, lang) for a in arts[lang])}</div>')
+    chips = f'<button type="button" data-cat="all" aria-pressed="{str(cat is None).lower()}">{"Tất cả" if vi else "All"}</button>'
+    chips += ''.join(
+        f'<button type="button" data-cat="{c}" aria-pressed="{str(cat==c).lower()}">{e(NEWS_CATS[c][lang])}</button>'
+        for c in NEWS_CAT_ORDER
+    )
+    items = [a for a in arts[lang] if cat is None or a['cat'] == cat]
+    if cat:
+        title = NEWS_CATS[cat][lang]
+        lead = T(lang, 'Bài viết thuộc chuyên mục này từ Du Học Cùng Con.', 'Articles in this category from Du Hoc Cung Con.')
+        crumbs = [(T(lang, 'Tin tức', 'News'), NEWS_BASE[lang]), (title, None)]
+        h1 = title
+        page_title = f'{title} | {"Du Học Cùng Con" if vi else "Du Hoc Cung Con"}'
+        desc = T(lang, f'Tin tức {title} từ Du Học Cùng Con.', f'{title} news from Du Hoc Cung Con.')
+    else:
+        h1 = 'Tin tức hỗ trợ du học sinh & di trú Mỹ' if vi else 'U.S. immigration & international student news'
+        lead = 'Cập nhật thông tin, câu chuyện hồ sơ thực tế và kinh nghiệm sống tại Mỹ.' if vi else 'Updates, real case stories and practical tips for life in the U.S.'
+        crumbs = [(T(lang, 'Tin tức', 'News'), None)]
+        page_title = 'Tin tức hỗ trợ du học sinh & di trú Mỹ | Du Học Cùng Con' if vi else 'U.S. Immigration & International Student News | Du Hoc Cung Con'
+        desc = 'Tin tức hỗ trợ du học sinh và di trú Mỹ từ Du Học Cùng Con: chính sách visa, câu chuyện hồ sơ thành công, trường học và bảo lãnh thân nhân.' if vi else 'U.S. immigration and international student news from Du Hoc Cung Con: visa policy updates, real case stories, schools, and family sponsorship.'
+    body = _news_head(lang, h1, lead, crumbs)
+    body = body.replace('</div></section>', geo_p(lang) + '</div></section>', 1)
+    links = ''.join(f'<a class="chip" href="{_cat_url(c, lang)}">{e(NEWS_CATS[c][lang])}</a> ' for c in NEWS_CAT_ORDER)
+    body += sec(f'<p class="cat-links">{links}</p><div class="chips" role="group" aria-label="{"Lọc theo chủ đề" if vi else "Filter by topic"}">{chips}</div><div class="posts">{"".join(post_card(a, lang) for a in items)}</div>')
     body += cta_band(lang)
-    return {'title': 'Tin tức du học & di trú Mỹ | Du Học Cùng Con' if vi else 'U.S. Immigration & Student News | Du Hoc Cung Con',
-            'desc': 'Tin tức du học và di trú Mỹ từ Du Học Cùng Con: chính sách visa, câu chuyện hồ sơ thành công, kinh nghiệm du học và cuộc sống tại Mỹ.' if vi else 'U.S. immigration and student news from Du Hoc Cung Con: visa policy updates, real case stories, and practical tips for life in America.',
-            'body': body}
+    return {'title': page_title, 'desc': desc, 'body': body}
 
 # ------------------------------------------------------------------ redirects
 def stub(target, lang):
@@ -358,32 +585,42 @@ def write_redirects(arts):
     return rows
 
 # ------------------------------------------------------------------ main
+def _section_for(pid):
+    if pid in FAMILY_IDS:
+        return 'family'
+    if pid in STUDENT_IDS:
+        return 'student'
+    return pid
+
 def main():
     global CSS_V, JS_V
     print(f'config: BASE_PATH={BASE_PATH!r} BASE_URL={BASE_URL} CANONICAL_HOST={CANONICAL_HOST} WRITE_CNAME={WRITE_CNAME} WRITE_HTACCESS={WRITE_HTACCESS} NOINDEX_ALL={NOINDEX_ALL} OUT={OUT}')
     CSS_V, JS_V = prepare_assets()
     arts = load_articles()
-    alt = lambda pid, lang: PAGES[pid]['en' if lang == 'vi' else 'vi']
+    alt = lambda pid, lang: PAGES[pid].get('en' if lang == 'vi' else 'vi')
     for lang in ('vi', 'en'):
         latest = ''.join(post_card(a, lang) for a in arts[lang][:3])
-        hp = pages_main.home(lang, latest); hp['body'] = hp['body']
+        featured = featured_cases_html(lang, arts)
+        hp = pages_main.home(lang, latest, featured)
         render(PAGES['home'][lang], lang, hp, alt('home', lang), 'home', extra_head=org_jsonld())
         simple = {'about': pages_main.about, 'services': pages_services.services, 'family': pages_services.family, 'student': pages_students.student,
                   'transfer': pages_students.transfer, 'tei': pages_students.tei, 'reviews': pages_students.reviews, 'thanks': pages_contact.thanks,
-                  'privacy': pages_contact.privacy, 'terms': pages_contact.terms}
+                  'privacy': pages_contact.privacy, 'terms': pages_contact.terms, 'partners': pages_students.partners}
         for pid, fn in simple.items():
-            sect = 'services' if pid in ('family', 'student', 'transfer') else pid
             page = fn(lang)
-            render(PAGES[pid][lang], lang, page, alt(pid, lang), sect, extra_head=page.get('ld', ''))
+            render(PAGES[pid][lang], lang, page, alt(pid, lang), _section_for(pid))
         render(PAGES['contact'][lang], lang, pages_contact.contact(lang, BASE_URL), alt('contact', lang), 'contact')
         render(NEWS_BASE[lang], lang, news_index(lang, arts), NEWS_BASE['en' if lang == 'vi' else 'vi'], 'news')
+        for c in NEWS_CAT_ORDER:
+            pid = NEWS_CATS[c]['id']
+            render(PAGES[pid][lang], lang, news_index(lang, arts, cat=c), alt(pid, lang), 'news')
         for a in arts[lang]:
             p = article_page(a, lang, arts)
             render(a['url'], lang, p, a['alt'], 'news', extra_head=p['ld'])
     for pid, lang, _ in PORTED:
         other = 'en' if lang == 'vi' else 'vi'
-        a2 = PAGES[pid][other] if (pid, other) in PORTED_META else None
-        render(PAGES[pid][lang], lang, ported_page(pid, lang), a2, 'services' if pid != 'partners' else None)
+        a2 = PAGES[pid].get(other) if (pid, other) in PORTED_META else None
+        render(PAGES[pid][lang], lang, ported_page(pid, lang), a2, _section_for(pid))
     # 404
     p404 = {'title': 'Không tìm thấy trang | Page not found – Du Học Cùng Con', 'desc': '', 'noindex': True,
             'body': hero('vi', 'Không tìm thấy trang', 'Trang bạn tìm có thể đã được chuyển. Page not found — it may have moved.') +

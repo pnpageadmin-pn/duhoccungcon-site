@@ -3,14 +3,12 @@ from pages_base import *
 
 def services(lang):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
-    body = hero(lang, T('Dịch vụ', 'Services'), T('Giải pháp di trú và hỗ trợ giáo dục chuyên nghiệp, minh bạch và cá nhân hóa theo từng trường hợp.', 'Professional, transparent, and personalized assistance tailored to every individual case.'), [(T('Dịch vụ', 'Services'), None)])
-    body += sec(f'<span class="eyebrow">{T("Visa & du học sinh", "Visa & student services")}</span><h2>{T("Dành cho du học sinh tại Mỹ", "For international students in the U.S.")}</h2><div class="grid-3" style="margin-top:20px">{svc_cards(lang, group="edu")}</div>')
-    body += sec(f'<span class="eyebrow">{T("Di trú Hoa Kỳ", "U.S. immigration")}</span><h2>{T("Hồ sơ bảo lãnh & di trú", "Family petitions & immigration filings")}</h2><div class="grid-3" style="margin-top:20px">{svc_cards(lang, group="imm")}</div>', 'alt')
-    body += sec(f'<p class="notice">{DISCLAIMER[lang]}</p>', narrow=True)
-    body += cta_band(lang)
-    return {'title': T('Dịch vụ di trú & du học Mỹ | Du Học Cùng Con', 'Immigration & Student Services | Du Hoc Cung Con'),
-            'desc': T('Các dịch vụ của Du Học Cùng Con: bảo lãnh thân nhân, thi quốc tịch N-400, xin I-20, chuyển trường SEVIS, khôi phục F-1, trích lục hồ sơ di trú, dịch thuật.', 'Du Hoc Cung Con services: family sponsorship, Form I-20 admissions, SEVIS transfers, F-1 reinstatement, immigration record retrieval and more.'),
-            'body': body}
+    body = hero(lang, T('Dịch vụ', 'Services'), geo_line(lang), [(T('Dịch vụ', 'Services'), None)])
+    body += sec(f'<span class="eyebrow">{T("Hỗ trợ Du Học Sinh tại Mỹ", "Student services in the U.S.")}</span><h2>{T("Dành cho du học sinh tại Mỹ", "For international students in the U.S.")}</h2><div class="grid-3" class="is-spaced">{svc_cards(lang, group="edu")}</div>')
+    body += sec(f'<span class="eyebrow">{T("Di trú Hoa Kỳ", "U.S. immigration")}</span><h2>{T("Hồ sơ bảo lãnh & di trú", "Family petitions & immigration filings")}</h2><div class="grid-3" class="is-spaced">{svc_cards(lang, group="imm")}</div>', 'alt')
+    return finish_service(lang, 'services', body,
+        T('Dịch vụ hỗ trợ hồ sơ di trú & Du Học Sinh tại Mỹ | Du Học Cùng Con', 'Immigration filings & student support services | Du Hoc Cung Con'),
+        T('Các dịch vụ của Du Học Cùng Con: bảo lãnh thân nhân, thi quốc tịch N-400, xin I-20, chuyển trường SEVIS, khôi phục F-1, trích lục hồ sơ di trú, dịch thuật.', 'Du Hoc Cung Con services: family sponsorship, Form I-20 admissions, SEVIS transfers, F-1 reinstatement, immigration record retrieval and more.'))
 
 def family(lang):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
@@ -39,9 +37,8 @@ def family(lang):
              T('<strong>Giấy phép lao động (I-765):</strong> xin cấp mới hoặc gia hạn thẻ EAD.', '<strong>Employment authorization (I-765):</strong> initial or renewal EAD applications.')]
     toc = ''.join(f'<li><a href="#{a}">{e(t)} ({e(f.split(" /")[0])})</a></li>' for a, t, f, _ in blocks) + f'<li><a href="#khac">{T("Hồ sơ USCIS khác", "Other USCIS forms")}</a></li>'
     body = hero(lang, T('Dịch vụ hỗ trợ chuẩn bị hồ sơ bảo lãnh thân nhân đi Mỹ', 'Family sponsorship form preparation services'),
-                T('Đoàn tụ gia đình tại Hoa Kỳ đòi hỏi sự chính xác về giấy tờ, biểu mẫu và tiến độ nộp hồ sơ. Chúng tôi giúp công dân Mỹ và thường trú nhân sắp xếp, hoàn thiện bộ hồ sơ rõ ràng, tiết kiệm thời gian và hạn chế sai sót.',
-                  'Reuniting with loved ones in the U.S. requires accurate documentation and organized evidence. We help U.S. citizens and permanent residents prepare, translate, and organize family petition packages with clarity and care.'),
-                [(T('Dịch vụ', 'Services'), url('services', lang)), (T('Bảo lãnh thân nhân', 'Family sponsorship'), None)])
+                geo_line(lang),
+                [(T('Bảo lãnh thân nhân', 'Family sponsorship'), None)])
     if vi:
         sub = f'''<h2>Các diện bảo lãnh thân nhân chúng tôi hỗ trợ</h2><div class="grid-3" style="margin:20px 0 36px">
 <a class="card" href="{url("parents","vi")}"><h3>Bảo lãnh cha mẹ (IR-5)</h3><p class="muted">Công dân Mỹ từ 21 tuổi trở lên chuẩn bị I-130, giấy tờ chứng minh quan hệ và hồ sơ bảo trợ tài chính.</p><span class="more">Xem chi tiết →</span></a>
@@ -54,14 +51,12 @@ def family(lang):
 <div class="card"><h3>Sibling sponsorship (F4)</h3><p class="muted">Clerical help for U.S. citizens filing for brothers and sisters, organizing birth and family relationship records.</p></div></div>'''
     body += sec(sub + f'<h2>{T("Các loại hồ sơ", "Petition types")}</h2><ul class="toc">{toc}</ul>' +
                 ''.join(svc_block(a, t, f, list(zip(H4, cols))) for a, t, f, cols in blocks) +
-                f'<article class="svc" id="khac"><header><h3>{T("Các hồ sơ USCIS khác", "Other USCIS forms")}</h3><span class="tag">{T("Hỗ trợ hành chính", "Administrative support")}</span></header><div style="padding:18px 22px">{checks(other)}</div></article>' +
-                f'<p class="notice">{T("Lưu ý quan trọng: PN Immigration & Education Services LLC không phải là văn phòng luật sư và không cung cấp tư vấn pháp lý, ý kiến pháp lý hay đại diện pháp lý trước bất kỳ tòa án hoặc cơ quan chính phủ nào. Chúng tôi cung cấp dịch vụ hỗ trợ hành chính, dịch thuật và chuẩn bị điền đơn di trú dựa hoàn toàn trên thông tin và chỉ dẫn do khách hàng cung cấp.", "Important notice: PN Immigration & Education Services LLC is not a law firm and does not provide legal advice, legal opinions, or legal representation before any court or government agency. We provide administrative assistance, certified translation, and immigration form preparation based solely on the information and instructions provided by our clients.")}</p>')
-    body += sec(f'<div class="center"><h2>{T("Quy trình hỗ trợ chuẩn bị hồ sơ", "Our 3-step document preparation process")}</h2></div><div style="margin-top:20px">' + steps([
+                f'<article class="svc" id="khac"><header><h3>{T("Các hồ sơ USCIS khác", "Other USCIS forms")}</h3><span class="tag">{T("Hỗ trợ hành chính", "Administrative support")}</span></header><div class="svc-extra">{checks(other)}</div></article>')
+    body += sec(f'<div class="center"><h2>{T("Quy trình hỗ trợ chuẩn bị hồ sơ", "Our 3-step document preparation process")}</h2></div><div class="is-spaced">' + steps([
         (T('Tiếp nhận & rà soát giấy tờ', 'Checklist & information review'), T('Kiểm tra giấy tờ hiện có của người bảo lãnh và người được bảo lãnh để lập danh sách hồ sơ cần chuẩn bị.', 'We review your current civil documents and provide a customized checklist for both petitioner and beneficiary.')),
         (T('Dịch thuật & điền biểu mẫu', 'Translation & form completion'), T('Dịch tài liệu sang tiếng Anh và điền chính xác các biểu mẫu theo đúng thông tin khách hàng cung cấp.', 'We translate Vietnamese documents into English and complete USCIS forms strictly based on the information you provide.')),
         (T('Kiểm tra chéo & bàn giao', 'Final assembly & pre-submission check'), T('Đóng gói bộ hồ sơ khoa học, rà soát kỹ từng mục trước khi khách hàng ký tên và gửi nộp.', 'We organize your complete package so you can confidently sign and submit your application.'))]) +
-        f'</div><div class="grid-3" style="margin-top:36px"><div class="card"><h3>{T("Hỗ trợ trực tiếp tại Georgia", "Direct on-site support in Georgia")}</h3><p class="muted">{T("Làm việc trực tiếp với các gia đình tại Mỹ, không qua trung gian.", "Based in Atlanta and Norcross, we work directly with families without third-party intermediaries.")}</p></div><div class="card"><h3>{T("Chi phí rõ ràng", "Clear & transparent pricing")}</h3><p class="muted">{T("Phạm vi dịch vụ và chi phí được thông báo trước khi bắt đầu chuẩn bị hồ sơ.", "Every service scope and fee is outlined upfront before we begin preparing your paperwork.")}</p></div><div class="card"><h3>{T("Song ngữ chính xác", "Bilingual precision")}</h3><p class="muted">{T("Hỗ trợ bằng cả tiếng Việt và tiếng Anh để không bỏ sót chi tiết khi dịch giấy tờ.", "Fluent support in English and Vietnamese so no details are lost in translation.")}</p></div></div>', 'alt')
-    body += cta_band(lang)
-    return {'title': T('Dịch vụ hỗ trợ hồ sơ bảo lãnh thân nhân đi Mỹ | Du Học Cùng Con', 'Family Sponsorship Form Preparation | Du Hoc Cung Con'),
-            'desc': T('Hỗ trợ chuẩn bị hồ sơ bảo lãnh thân nhân đi Mỹ: bảo lãnh cha mẹ, vợ chồng, anh chị em, hôn phu/hôn thê, N-400, I-485 – minh bạch, tận tâm.', 'Transparent, non-legal administrative assistance for U.S. family petitions: I-130, K-1, N-400, I-485 and other USCIS forms.'),
-            'body': body}
+        f'</div><div class="grid-3 is-spaced-lg"><div class="card"><h3>{T("Hỗ trợ trực tiếp tại Georgia", "Direct on-site support in Georgia")}</h3><p class="muted">{T("Làm việc trực tiếp với các gia đình tại Mỹ, không qua trung gian.", "Based in Atlanta and Norcross, we work directly with families without third-party intermediaries.")}</p></div><div class="card"><h3>{T("Chi phí rõ ràng", "Clear & transparent pricing")}</h3><p class="muted">{T("Phạm vi dịch vụ và chi phí được thông báo trước khi bắt đầu chuẩn bị hồ sơ.", "Every service scope and fee is outlined upfront before we begin preparing your paperwork.")}</p></div><div class="card"><h3>{T("Song ngữ chính xác", "Bilingual precision")}</h3><p class="muted">{T("Hỗ trợ bằng cả tiếng Việt và tiếng Anh để không bỏ sót chi tiết khi dịch giấy tờ.", "Fluent support in English and Vietnamese so no details are lost in translation.")}</p></div></div>', 'alt')
+    return finish_service(lang, 'family', body,
+        T('Dịch vụ hỗ trợ hồ sơ bảo lãnh thân nhân đi Mỹ | Du Học Cùng Con', 'Family Sponsorship Form Preparation | Du Hoc Cung Con'),
+        T('Hỗ trợ chuẩn bị hồ sơ bảo lãnh thân nhân đi Mỹ: bảo lãnh cha mẹ, vợ chồng, anh chị em, hôn phu/hôn thê, N-400, I-485 – minh bạch, tận tâm.', 'Transparent, non-legal administrative assistance for U.S. family petitions: I-130, K-1, N-400, I-485 and other USCIS forms.'))

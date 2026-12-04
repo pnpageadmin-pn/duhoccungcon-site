@@ -1,7 +1,7 @@
 """Shared data + HTML helpers for the build. All facts here come from the existing duhoccungcon.com content."""
 import json, html as H, os, re
 from pathlib import Path
-from routes import PAGES, NEWS_BASE
+from routes import PAGES, NEWS_BASE, NEWS_CATS, NEWS_CAT_ORDER, ARTICLE_CATS, ARTICLE_SERVICE, FEATURED_CASES, FEATURED_SUMMARIES
 
 ROOT = Path(__file__).resolve().parent.parent
 IMAGES = json.load(open(ROOT / 'src/content/images.json'))
@@ -22,7 +22,7 @@ def with_base(path):
     """Prefix a site-root path (/en/, /assets/...) with BASE_PATH. Leave external URLs alone."""
     if path is None or path == '':
         return (BASE_PATH + '/') if BASE_PATH else '/'
-    if path.startswith(('http://', 'https://', 'mailto:', 'tel:', 'viber:', '#', '//', 'javascript:')):
+    if path.startswith(('http://', 'https://', 'mailto:', 'tel:', 'viber:', 'sms:', '#', '//', 'javascript:')):
         return path
     if not path.startswith('/'):
         path = '/' + path
@@ -56,16 +56,25 @@ def prefix_html(html):
     return srcset_re.sub(srcset, html)
 
 C = {
-    'hotline': '+1 (678) 696-6868', 'hotline_tel': '+16786966868',
+    'office': '+1 (470) 915-1674', 'office_tel': '+14709151674',
+    'hotline': '+1 (470) 915-1674', 'hotline_tel': '+14709151674',  # aliases so older callers still work
+    'msg1': '+1 (470) 915-1674', 'msg1_tel': '+14709151674',
+    'msg2': '+1 (657) 263-6754', 'msg2_tel': '+16572636754',
     'wa': '+1 (657) 263-6754', 'wa_link': 'https://wa.me/16572636754', 'wa_tel': '+16572636754',
-    'viber_link': 'viber://chat?number=%2B16572636754',
-    'vn': '+84 938 553 499', 'vn_tel': '+84938553499',
+    'wa_link_office': 'https://wa.me/14709151674',
+    'viber_link': 'viber://chat?number=%2B14709151674',
+    'viber_link2': 'viber://chat?number=%2B16572636754',
+    'sms_link': 'sms:+14709151674', 'sms_link2': 'sms:+16572636754',
+    'zalo_link': 'https://zalo.me/14709151674', 'zalo_link2': 'https://zalo.me/16572636754',
     'email': 'info@duhoccungcon.com',
     'addr1': '8735 Dunwoody Place #12061', 'addr2': 'Atlanta, GA 30350, USA',
     'vn_office': 'Sophia Lawfirm Office, Indochina Park Tower, 04 Nguyen Dinh Chieu, Tan Dinh Ward, HCMC, Vietnam',
     'fb': 'https://www.facebook.com/duhoccungcon.us',
+    'messenger': 'https://m.me/duhoccungcon.us',
     'company': 'PN Immigration & Education Services LLC',
+    'brand': 'Du Học Cùng Con | PN Immigration & Education Services',
 }
+
 FORMS = [  # existing Google Forms from the old Contact page
     ('🎓', 'F-1 Visa & Admissions', {'vi': 'Nộp đơn I-20 & du học F-1', 'en': 'I-20 application & student visa'}, 'https://forms.gle/FktL9mHoodqykVJz7'),
     ('🏛️', 'Family Based Petitions', {'vi': 'Bảo lãnh gia đình, kết hôn', 'en': 'Relative & marriage green cards'}, 'https://forms.gle/GEGJgMyrAuY3cin16'),
@@ -86,6 +95,14 @@ SVG = {
  'pin': '<path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>',
  'fb': '<path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/>',
  'form': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/>',
+
+ 'sms': '<path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM8 9h8v2H8V9zm6 4H8v-2h6v2z"/>',
+ 'viber': '<path d="M18.2 2.1C14.2.7 7.9.9 5.1 3.7 2.7 6.2 2 10 2.1 13.2c.1 2.6.6 6.2 2.7 8 .4.4 1 .4 1.3-.1l1.4-2.2c.3-.4.2-1-.1-1.3-.7-.6-1.2-1.6-1.3-2.7-.3-3.1.3-6.2 2.2-8 2-1.9 6.6-2.2 9.4-1.2 2.4.9 3.9 3.3 4 6.2.1 2.1-.5 4.3-2 5.6-1.3 1.1-3 1.5-4.7 1.3-.5 0-.9.4-.9.9v1.7c0 .5.4.9 1 .9 2.4.2 4.9-.5 6.8-2.1 2.2-1.9 3.2-5 3-8.1-.3-4.1-2.7-7.6-6.7-9zM14.3 16c-.3.3-.7.4-1.1.3-2.6-.8-4.7-2.8-5.6-5.4-.2-.4 0-.9.3-1.2l.9-.9c.3-.3.7-.3 1 0l1.2 1.2c.3.3.3.7 0 1l-.4.4c.6 1.2 1.6 2.2 2.8 2.8l.4-.4c.3-.3.7-.3 1 0l1.2 1.2c.3.3.3.7 0 1l-.7.9z"/>',
+ 'zalo': '<path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6l-4 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3.2 3.2v7.2h1.6V9.1l2 2.6 2-2.6v4.3h1.6V6.2h-1.5L10.8 10 8.7 6.2H7.2zm9.2 0h-1.6v7.2h4.4v-1.5h-2.8V6.2z"/>',
+ 'plane': '<path d="M21 11.5 3.5 3.6c-.4-.2-.9.2-.7.6L6 11l-3.2 1.2c-.5.2-.5.9 0 1.1L6 13.5l-3.2 6.8c-.2.4.3.8.7.6L21 12.7c.4-.2.4-.8 0-1.2z"/>',
+ 'building': '<path d="M4 21h16v-2H4v2zM6 3v14h4v-4h4v4h4V3H6zm6 8H8V9h4v2zm0-4H8V5h4v2zm6 4h-4V9h4v2zm0-4h-4V5h4v2z"/>',
+ 'messenger': '<path d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.2 1.9.4 2.9.4 5.5 0 10-4.1 10-9.3S17.5 2 12 2zm1 12.5-2.6-2.8-5 2.8L11 9l2.7 2.7 4.9-2.7-5.6 5.5z"/>',
+ 'arrow': '<path d="M13.2 5.2 19 12l-5.8 6.8-1.5-1.3L15.6 13H4v-2h11.6l-3.9-4.5 1.5-1.3z"/>',
  'globe': '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.6 15.6 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4z"/>',
 }
 def icon(name, cls='ico'):
@@ -155,22 +172,138 @@ def reviews_html(lang, n=3, full=False):
 
 DISCLAIMER = {
  'vi': 'PN Immigration & Education Services LLC cung cấp dịch vụ hỗ trợ chuẩn bị hồ sơ di trú và tư vấn giáo dục. Chúng tôi không phải là công ty luật, không cung cấp tư vấn pháp lý và không đại diện pháp lý cho khách hàng. Quyết định xét duyệt cuối cùng thuộc thẩm quyền duy nhất của các cơ quan chính phủ Hoa Kỳ có thẩm quyền (USCIS, NVC, Lãnh sự quán Hoa Kỳ).',
- 'en': 'PN Immigration & Education Services LLC is a document preparation and education consulting service, not a law firm, and does not provide legal advice or legal representation. Final adjudications rest solely with the competent U.S. government authorities (USCIS, NVC, U.S. Consulates).',
+ 'en': 'PN Immigration & Education Services LLC provides immigration document preparation support and education consulting. We are not a law firm, do not provide legal advice, and do not provide legal representation. Final decisions rest solely with the competent U.S. government agencies (USCIS, NVC, U.S. Consulates).',
 }
+def T(lang, a, b):
+    return a if lang == 'vi' else b
+
+def brand_alt():
+    return 'Du Học Cùng Con | PN Immigration & Education Services'
+
+def geo_line(lang):
+    if lang == 'vi':
+        return 'Du Học Cùng Con | PN Immigration & Education Services LLC – đăng ký hoạt động tại Georgia, chuyên chuẩn bị hồ sơ di trú (non-attorney) và hỗ trợ sinh viên quốc tế F-1 trên toàn nước Mỹ.'
+    return 'Du Hoc Cung Con | PN Immigration & Education Services LLC – registered in Georgia, specializing in immigration document preparation (non-attorney) and F-1 international student support nationwide.'
+
+def geo_p(lang, cls='geo-line'):
+    return f'<p class="{cls}">{e(geo_line(lang))}</p>'
+
+def cta_label(lang):
+    return 'Đặt lịch hẹn' if lang == 'vi' else 'Book an appointment'
+
+def cta_href(lang, anchor='dat-lich-hen'):
+    return f'{url("contact", lang)}#{anchor}'
+
+def office_link(cls=''):
+    attr = f' class="{cls}"' if cls else ''
+    return f'<a href="tel:{C["office_tel"]}"{attr}>{e(C["office"])}</a>'
+
+def eyebrow(text):
+    return f'<span class="eyebrow">{icon("plane", "ico plane")}{text}</span>'
+
+def faq_block(lang, items):
+    """items: list of (question, answer). Visible FAQ only; JSON-LD via faq_ld()."""
+    if not items:
+        return ''
+    title = 'Câu hỏi thường gặp' if lang == 'vi' else 'Frequently asked questions'
+    acc = []
+    for i, (q, a) in enumerate(items):
+        opened = ' open' if i == 0 else ''
+        acc.append(
+            f'<details class="faq-item"{opened}>'
+            f'<summary>{e(q)}</summary><div class="faq-a"><p>{a}</p></div></details>'
+        )
+    return f'<div class="faq"><h2>{e(title)}</h2>{"".join(acc)}</div>'
+
+def faq_ld(items):
+    if not items:
+        return ''
+    import json
+    ents = [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in items]
+    d = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': ents}
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
+
+def data_table(headers, rows, note=None):
+    th = ''.join(f'<th scope="col">{e(h)}</th>' for h in headers)
+    trs = []
+    for row in rows:
+        trs.append('<tr>' + ''.join(f'<td>{c}</td>' for c in row) + '</tr>')
+    note_html = f'<p class="table-note">{note}</p>' if note else ''
+    return f'<div class="table-wrap"><table class="data"><thead><tr>{th}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>{note_html}'
+
+def phone_pair(lang, kind='sms'):
+    """Two-number popover rows for a messaging app."""
+    office = C['msg1']
+    other = C['msg2']
+    if kind == 'sms':
+        links = (C['sms_link'], C['sms_link2'])
+        label = 'SMS'
+    elif kind == 'wa':
+        links = (C['wa_link_office'], C['wa_link'])
+        label = 'WhatsApp'
+    elif kind == 'viber':
+        links = (C['viber_link'], C['viber_link2'])
+        label = 'Viber'
+    else:
+        links = (C['zalo_link'], C['zalo_link2'])
+        label = 'Zalo'
+    rows = []
+    tags = (T(lang, 'Văn phòng', 'Office'), T(lang, 'Tin nhắn', 'Messaging'))
+    for num, href, tag in ((office, links[0], tags[0]), (other, links[1], tags[1])):
+        extra = ''
+        if kind == 'zalo':
+            msg = T(lang, 'Đã sao chép số Zalo ', 'Zalo number copied: ') + num
+            extra = f' <button type="button" class="copy-num" data-copy="{num}" data-copy-msg="{e(msg)}">{T(lang, "Sao chép", "Copy")}</button>'
+        ext = ' target="_blank" rel="noopener"' if kind != 'sms' else ''
+        rows.append(f'<li><a href="{href}"{ext}>{e(num)}</a> <span class="num-tag">{e(tag)}</span>{extra}</li>')
+    return f'<ul class="num-list">{"".join(rows)}</ul>'
+
+def dock_html(lang):
+    def pop(kind, title):
+        return (
+            f'<div class="dock-pop" id="dock-{kind}" hidden role="dialog" aria-label="{e(title)}">'
+            f'<p class="dock-pop-title">{e(title)}</p>{phone_pair(lang, kind)}'
+            f'<button type="button" class="dock-close" aria-label="{T(lang, "Đóng", "Close")}">×</button></div>'
+        )
+    items = [
+        ('sms', 'sms', 'SMS'),
+        ('wa', 'wa', 'WhatsApp'),
+        ('viber', 'viber', 'Viber'),
+        ('zalo', 'zalo', 'Zalo'),
+    ]
+    btns = []
+    for kind, ic, label in items:
+        btns.append(
+            f'<div class="dock-item">'
+            f'<button type="button" class="dock-btn" data-dock="{kind}" aria-expanded="false" aria-controls="dock-{kind}" title="{e(label)}">{icon(ic)}<span class="dock-label">{e(label)}</span></button>'
+            f'{pop(kind, label)}'
+            f'</div>'
+        )
+    top = T(lang, 'Lên đầu trang', 'Back to top')
+    return (
+        f'<div class="dock" id="contact-dock" aria-label="{T(lang, "Liên hệ nhanh", "Quick contact")}">'
+        + ''.join(btns)
+        + f'<a class="dock-btn dock-top" href="#top" title="{e(top)}">{icon("arrow")}<span class="dock-label">{e(top)}</span></a>'
+        + '</div>'
+    )
 
 def cta_band(lang, title=None, text=None):
     vi = lang == 'vi'
     title = title or ('Sẵn sàng đồng hành cùng Du Học Cùng Con?' if vi else 'Ready to get started with Du Hoc Cung Con?')
     text = text or ('Liên hệ với đội ngũ của chúng tôi ngay hôm nay để được hướng dẫn hồ sơ một cách trung thực và toàn diện.' if vi
                     else 'Reach out to our coordination team today for honest, step-by-step administrative support with your admission or form preparation process.')
-    return f'''<section class="section"><div class="wrap"><div class="cta-band">
-<div><h2>{e(title)}</h2><p>{e(text)}</p><div class="btn-row"><a class="btn btn-primary" href="{url("contact", lang)}#tu-van">{"Đặt lịch tư vấn" if vi else "Book a consultation"}</a>
-<a class="btn btn-ghost" href="{url("contact", lang)}#bieu-mau">{"Mở hồ sơ theo dịch vụ" if vi else "Open a case by service"}</a></div></div>
-<div class="contacts">
-<a href="tel:{C["hotline_tel"]}">{icon("phone")}<span>{C["hotline"]}<small>Hotline</small></span></a>
-<a href="{C["wa_link"]}" target="_blank" rel="noopener">{icon("wa")}<span>{C["wa"]}<small>WhatsApp · Zalo · Viber</small></span></a>
-<a href="mailto:{C["email"]}">{icon("mail")}<span>{C["email"]}<small>Email</small></span></a>
-</div></div></div></section>'''
+    mid = 'SMS / Zalo / Viber / WhatsApp'
+    return (
+        '<section class="section"><div class="wrap"><div class="cta-band">'
+        f'<div><h2>{e(title)}</h2><p>{e(text)}</p><div class="btn-row"><a class="btn btn-primary" href="{cta_href(lang)}">{cta_label(lang)}</a>'
+        f'<a class="btn btn-ghost" href="{url("contact", lang)}#bieu-mau">{"Mở hồ sơ theo dịch vụ" if vi else "Open a case by service"}</a></div></div>'
+        '<div class="contacts">'
+        f'<a href="tel:{C["office_tel"]}">{icon("phone")}<span>{C["office"]}<small>Office</small></span></a>'
+        f'<a href="{C["wa_link_office"]}" target="_blank" rel="noopener">{icon("wa")}<span>{C["msg1"]}<small>{mid}</small></span></a>'
+        f'<a href="{C["wa_link"]}" target="_blank" rel="noopener">{icon("chat")}<span>{C["msg2"]}<small>{mid}</small></span></a>'
+        f'<a href="mailto:{C["email"]}">{icon("mail")}<span>{C["email"]}<small>Email</small></span></a>'
+        '</div></div></div></section>'
+    )
 
 def svc_block(anchor, title, tag, cols):
     """cols: list of (heading, [items])"""
@@ -181,4 +314,4 @@ def checks(items):
     return '<ul class="checks">' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 
 def steps(items):
-    return '<ol class="steps">' + ''.join(f'<li><strong>{e(a)}</strong>{e(b)}</li>' for a, b in items) + '</ol>'
+    return '<ol class="steps">' + ''.join(f'<li><strong>{e(a)}</strong> {e(b) if b else ""}</li>' for a, b in items) + '</ol>'
