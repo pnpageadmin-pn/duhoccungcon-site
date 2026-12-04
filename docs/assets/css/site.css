@@ -281,3 +281,10 @@ fieldset.field{border:0;padding:0;margin:0 0 14px}
 [hidden]{display:none!important}
 .owner-note{display:none}
 .chip{display:inline-block;padding:.35em .8em;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.88rem;color:var(--navy)}
+.campus-cards{align-items:stretch}
+.campus-card{display:flex;flex-direction:column;height:100%}
+.campus-card .campus-addr{margin:.15em 0 .5em;font-weight:600}
+.campus-card .campus-meta{margin-top:auto;padding-top:12px}
+.campus-contact{display:flex;flex-direction:column;gap:.2em;margin:0 0 .35em}
+.campus-email{margin:0}
+.chip-soon{display:inline-block;margin:.15em 0 0 .15em;padding:.18em .6em;border-radius:999px;background:var(--sand);color:var(--navy);font-size:.75rem;font-weight:700;letter-spacing:.01em;vertical-align:middle;white-space:nowrap}

@@ -1,4 +1,5 @@
 """Student support, School transfer, The English Island, Reviews. Copy from existing pages."""
+import json
 from pages_base import *
 
 def student(lang):
@@ -8,7 +9,7 @@ def student(lang):
      ('i-20', T('Ghi danh & xin thư nhập học', 'School placement & admission'), 'Form I-20 / SEVP', [
        [T('Học sinh, sinh viên đang ở Mỹ muốn đăng ký chương trình ESL, cao đẳng cộng đồng, đại học hoặc sau đại học được chứng nhận SEVP.', 'Students in the U.S. seeking admission to SEVP-certified ESL programs, community colleges, universities, or graduate programs.'), T('Sinh viên tìm trường đối tác uy tín tại Georgia và trên toàn nước Mỹ với lịch khai giảng linh hoạt, học phí hợp lý.', 'Students looking for reputable partner institutions in Georgia and nationwide with flexible intakes and affordable tuition.')],
        [T('Hộ chiếu còn hạn, giấy tờ tình trạng cư trú hiện tại (I-94), bảng điểm/bằng cấp đã dịch sang tiếng Anh.', 'Valid passport, proof of current status (I-94), and transcripts/diplomas translated into English.'), T('Sao kê ngân hàng tại Mỹ hoặc chứng từ bảo trợ tài chính đáp ứng yêu cầu cấp I-20 của trường.', 'U.S. bank statements or sponsorship records meeting the school’s I-20 funding requirements.')],
-       [T('Nộp hồ sơ nhập học với tư cách đại diện tuyển sinh chính thức của các trường đối tác như The English Island (Norcross, GA) và Pacific American Global University (PAGU).', 'Direct admission support as an official recruitment representative for partners such as The English Island (Norcross, GA) and Pacific American Global University (PAGU).'), T('Dịch thuật học bạ, sắp xếp hồ sơ ghi danh và làm việc trực tiếp với DSO của trường để nhận I-20.', 'Transcript translation, enrollment packet assembly, and coordination with the school’s DSO for timely I-20 issuance.')]]),
+       [T('Nộp hồ sơ nhập học với tư cách đại diện tuyển sinh chính thức của các trường đối tác như The English Island (Atlanta & Norcross, GA) và Pacific American Global University (PAGU).', 'Direct admission support as an official recruitment representative for partners such as The English Island (Atlanta & Norcross, GA) and Pacific American Global University (PAGU).'), T('Dịch thuật học bạ, sắp xếp hồ sơ ghi danh và làm việc trực tiếp với DSO của trường để nhận I-20.', 'Transcript translation, enrollment packet assembly, and coordination with the school’s DSO for timely I-20 issuance.')]]),
      ('cos', T('Chuyển đổi diện sang F-1 tại Mỹ', 'Onshore change of status to F-1'), 'Form I-539', [
        [T('Người đang ở Mỹ theo diện hợp pháp (B-1/B-2, J-1, H-4/F-2…) muốn chuyển sang F-1 mà không cần rời Hoa Kỳ.', 'Individuals in valid status (B-1/B-2, J-1, H-4/F-2…) wishing to change to F-1 without leaving the U.S.')],
        [T('I-20 diện “Change of Status” do trường SEVP cấp và biên lai phí SEVIS I-901.', '“Change of Status” I-20 from an SEVP-certified school and SEVIS I-901 fee receipt.'), T('Hộ chiếu, I-94, bằng chứng duy trì tình trạng hợp pháp, chứng minh tài chính và thư trình bày kế hoạch học tập.', 'Passport, I-94, proof of maintaining status, financial documents, and a statement of academic purpose.')],
@@ -37,7 +38,7 @@ def student(lang):
         f'<p class="notice">{T("Lưu ý quan trọng: PN Immigration & Education Services LLC không phải là văn phòng luật sư và không cung cấp tư vấn pháp lý hay đại diện pháp luật. Chúng tôi chỉ hỗ trợ tuyển sinh giáo dục, điều phối thủ tục SEVIS, dịch thuật và hoàn thiện biểu mẫu cho đương đơn đang ở Hoa Kỳ dựa trên thông tin do khách hàng cung cấp.", "Important notice: PN Immigration & Education Services LLC is not a law firm and does not provide legal advice or legal representation. We provide educational admissions support, SEVIS coordination, translation, and form preparation for applicants in the U.S. based solely on information provided by our clients.")}</p>')
     body += sec(f'''<div class="split"><div><h2>{T("Mạng lưới đối tác giáo dục tại Hoa Kỳ", "Our education partner network")}</h2>
 <p>{T("Du Học Cùng Con là đơn vị phụ trách tuyển sinh và dịch vụ sinh viên chính thức của nhiều trường ngôn ngữ, cao đẳng, đại học — từ chương trình Anh ngữ chuyên sâu đến bậc đại học và sau đại học. Đặc biệt với chương trình Day 1 CPT, du học sinh được phép đi thực tập ngay khi bắt đầu khóa học.", "Du Hoc Cung Con is the official admissions and student services partner of many language schools, colleges and universities — from intensive English to undergraduate and graduate programs, including Day 1 CPT programs.")}</p>
-{checks([T("<strong>Có mặt trực tiếp tại Mỹ:</strong> hỗ trợ trực tiếp tại Georgia, không qua trung gian.", "<strong>Direct presence in the U.S.:</strong> hands-on help from Georgia when students need it most."), T("<strong>Lộ trình thực tế:</strong> tư vấn dựa trên mục tiêu học tập và điều kiện thực tế của từng gia đình.", "<strong>Practical pathways:</strong> realistic options tailored to each student’s goals and family budget."), T("<strong>Định hướng tại chỗ:</strong> hỗ trợ tân sinh viên hòa nhập, kết nối cộng đồng tại văn phòng Norcross.", "<strong>On-site orientation:</strong> settling-in help and community connections at our Norcross office.")])}
+{checks([T("<strong>Có mặt trực tiếp tại Mỹ:</strong> hỗ trợ trực tiếp tại Georgia, không qua trung gian.", "<strong>Direct presence in the U.S.:</strong> hands-on help from Georgia when students need it most."), T("<strong>Lộ trình thực tế:</strong> tư vấn dựa trên mục tiêu học tập và điều kiện thực tế của từng gia đình.", "<strong>Practical pathways:</strong> realistic options tailored to each student’s goals and family budget."), T("<strong>Định hướng tại chỗ:</strong> hỗ trợ tân sinh viên hòa nhập, kết nối cộng đồng tại các cơ sở The English Island ở Atlanta và Norcross.", "<strong>On-site orientation:</strong> settling-in help and community connections at The English Island campuses in Atlanta and Norcross.")])}
 <div class="btn-row"><a class="btn btn-outline" href="{url("partners", lang)}">{T("Trường đối tác →", "Partner schools →")}</a><a class="btn btn-outline" href="{url("transfer", lang)}">{T("Chuyển trường SEVIS →", "SEVIS transfer →")}</a></div></div>
 <div class="photo">{pick("tei-lobby", sizes="(min-width: 900px) 560px, 100vw")}</div></div>''', 'alt')
     body += cta_band(lang)
@@ -71,11 +72,11 @@ def transfer(lang):
 
 def tei(lang):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
-    body = hero(lang, T('Hỗ trợ sinh viên tại trường The English Island', 'On-site student services at The English Island'),
-                T('Đối tác tuyển sinh và hỗ trợ sinh viên chính thức tại cơ sở Norcross, Georgia — hỗ trợ song ngữ về nhập học, Form I-20, hồ sơ F-1 và SEVIS.', 'Official on-campus student support and admissions partner for The English Island in Norcross, GA — bilingual help with Form I-20 enrollment, F-1 forms, and SEVIS administration.'),
+    body = hero(lang, T('Hỗ trợ sinh viên tại The English Island – Atlanta & Norcross', 'Student support at The English Island – Atlanta & Norcross'),
+                T('Đơn vị ủy quyền hỗ trợ sinh viên Việt Nam của The English Island (Atlanta & Norcross, Georgia) — hỗ trợ song ngữ về nhập học, Form I-20, hồ sơ F-1 và SEVIS.', 'Authorized Vietnamese student support partner of The English Island (Atlanta & Norcross, Georgia) — bilingual help with Form I-20 enrollment, F-1 forms, and SEVIS administration.'),
                 [('The English Island', None)])
     body += sec(f'''<div class="split"><div>
-<p>{T("The English Island là học viện đào tạo Anh ngữ chuyên sâu (ESL) tọa lạc tại Norcross, bang Georgia — cung cấp các chương trình tiếng Anh học thuật, giao tiếp và luyện thi cho sinh viên quốc tế diện visa F-1. Với tư cách là đối tác tuyển sinh và dịch vụ sinh viên chính thức tại cơ sở Norcross, Du Học Cùng Con hỗ trợ sinh viên hoàn tất thủ tục nhập học, xin Form I-20 và chuyển trường SEVIS nhanh chóng, minh bạch.", "The English Island is an established English as a Second Language (ESL) institution in Norcross, Georgia, offering intensive English and academic preparation programs for F-1 international students. As the official admissions and student services partner for the Norcross campus, Du Hoc Cung Con provides streamlined admissions assistance, Form I-20 guidance, and SEVIS transfer support.")}</p>
+<p>{T("The English Island là học viện đào tạo Anh ngữ chuyên sâu (ESL) tại Georgia, với trụ sở chính ở Atlanta và cơ sở mới tại Norcross (sắp hoạt động) — cung cấp các chương trình tiếng Anh học thuật, giao tiếp và luyện thi cho sinh viên quốc tế diện visa F-1. Du Học Cùng Con là đơn vị ủy quyền hỗ trợ sinh viên Việt Nam của The English Island (Atlanta & Norcross, Georgia), đồng hành cùng sinh viên hoàn tất thủ tục nhập học, xin Form I-20 và chuyển trường SEVIS nhanh chóng, minh bạch.", "The English Island is an established English as a Second Language (ESL) institution in Georgia, with its main campus in Atlanta and a new campus in Norcross (opening soon), offering intensive English and academic preparation programs for F-1 international students. Du Hoc Cung Con is the authorized Vietnamese student support partner of The English Island (Atlanta & Norcross, Georgia), providing streamlined admissions assistance, Form I-20 guidance, and SEVIS transfer support.")}</p>
 <a class="btn btn-outline" href="https://www.theenglishisland.com/" target="_blank" rel="noopener">{T("Website The English Island ↗", "The English Island website ↗")}</a></div>
 <div class="photo">{pick("tei-banner", sizes="(min-width: 900px) 560px, 100vw")}</div></div>''')
     cards = [
@@ -85,14 +86,44 @@ def tei(lang):
     ]
     body += sec('<div class="grid-3">' + ''.join(f'<div class="card"><h3>{e(t)}</h3>{checks(items)}</div>' for t, items in cards) + '</div>', 'alt')
     body += sec(f'''<h2>{T("Cơ sở học tập & trụ sở chính", "Campus & headquarters")}</h2><p class="muted">{T("Thông tin liên hệ của trường The English Island:", "Contact details for The English Island:")}</p>
-<div class="grid-2" style="margin-top:16px">
-<div class="card"><h3>🏫 {T("Cơ sở Norcross", "Norcross campus")}</h3><p>3150 Holcomb Bridge Rd, Norcross, GA 30071</p><p class="muted">{T("Tiếp nhận hồ sơ nhập học trực tiếp & hỗ trợ sinh viên Việt Nam ngay tại trường. Nằm ngay trung tâm cộng đồng người Việt tại Georgia, dễ di chuyển từ Duluth, Doraville và Buford.", "In-person admission intake & on-campus Vietnamese student support, in the heart of Georgia’s Vietnamese community, close to Duluth, Doraville, and Buford.")}</p><p>Email: <a href="mailto:support@theenglishisland.com">support@theenglishisland.com</a></p></div>
-<div class="card"><h3>🏛️ {T("Trụ sở chính (Atlanta)", "Main headquarters (Atlanta)")}</h3><p>2030 Powers Ferry Rd SE, Suite 130, Atlanta, GA 30339</p><p>{T("Điện thoại", "Phone")}: <a href="tel:+16783248760">678-324-8760</a> · WhatsApp: <a href="https://wa.me/14049738811" target="_blank" rel="noopener">404-973-8811</a></p><p>Email: <a href="mailto:admin@theenglishisland.com">admin@theenglishisland.com</a></p></div></div>
+<div class="grid-2 campus-cards" style="margin-top:16px">
+<div class="card campus-card">
+<h3>{T("Atlanta (Trụ sở chính)", "Atlanta (Headquarters)")}</h3>
+<p class="campus-addr">2030 Powers Ferry Rd SE, Suite 130, Atlanta, GA 30339</p>
+<p class="muted">{T("Cơ sở đang hoạt động tại Atlanta — tiếp nhận hồ sơ nhập học và hỗ trợ sinh viên Việt Nam tại trụ sở chính của trường.", "The school’s main operating campus in Atlanta — admissions intake and Vietnamese student support at headquarters.")}</p>
+<div class="campus-meta">
+<p class="campus-contact"><span>{T("Điện thoại", "Phone")}: <a href="tel:+16783248760">678-324-8760</a></span><span>WhatsApp: <a href="https://wa.me/14049738811" target="_blank" rel="noopener">404-973-8811</a></span></p>
+<p class="campus-email">Email: <a href="mailto:admin@theenglishisland.com">admin@theenglishisland.com</a></p>
+</div></div>
+<div class="card campus-card">
+<h3>{T("Norcross", "Norcross")}</h3>
+<p class="campus-addr">3150 Holcomb Bridge Rd, Norcross, GA 30071 <span class="chip-soon">{T("Cơ sở mới – Sắp hoạt động", "New Campus – Opening Soon")}</span></p>
+<p class="muted">{T("Sắp khai trương tại trung tâm cộng đồng người Việt ở Georgia, gần Duluth, Doraville và Buford.", "Opening soon in the heart of Georgia’s Vietnamese community, close to Duluth, Doraville, and Buford.")}</p>
+<div class="campus-meta">
+<p class="campus-contact"><span>{T("Điện thoại", "Phone")}: <a href="tel:+17142513679">+1 (714) 251-3679</a></span><span>WhatsApp: <a href="https://wa.me/17142513679" target="_blank" rel="noopener">+1 (714) 251-3679</a></span></p>
+<p class="campus-email">Email: <a href="mailto:support@theenglishisland.com">support@theenglishisland.com</a></p>
+</div></div></div>
 <p class="notice">{T("Lưu ý: PN Immigration & Education Services LLC là đối tác tuyển sinh được ủy quyền của The English Island. Chúng tôi không phải là văn phòng luật sư và không cung cấp tư vấn pháp lý hay đại diện pháp luật trước bất kỳ cơ quan chính phủ nào.", "Notice: PN Immigration & Education Services LLC is an authorized recruitment partner of The English Island. We are not a law firm and do not provide legal advice or legal representation before any government agency.")}</p>''')
+    tei_ld = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {'@type': 'EducationalOrganization', 'name': 'The English Island – Atlanta (Headquarters)',
+             'url': 'https://www.theenglishisland.com/',
+             'address': {'@type': 'PostalAddress', 'streetAddress': '2030 Powers Ferry Rd SE, Suite 130',
+                         'addressLocality': 'Atlanta', 'addressRegion': 'GA', 'postalCode': '30339', 'addressCountry': 'US'},
+             'telephone': '+1-678-324-8760', 'email': 'admin@theenglishisland.com'},
+            {'@type': 'EducationalOrganization', 'name': 'The English Island – Norcross (New campus, opening soon)',
+             'url': 'https://www.theenglishisland.com/',
+             'address': {'@type': 'PostalAddress', 'streetAddress': '3150 Holcomb Bridge Rd',
+                         'addressLocality': 'Norcross', 'addressRegion': 'GA', 'postalCode': '30071', 'addressCountry': 'US'},
+             'telephone': '+1-714-251-3679', 'email': 'support@theenglishisland.com'},
+        ],
+    }
     body += cta_band(lang)
-    return {'title': T('The English Island Georgia | Tuyển sinh & hỗ trợ sinh viên – Du Học Cùng Con', 'The English Island Norcross GA | Admissions & Student Support'),
-            'desc': T('Du Học Cùng Con (PN Immigration & Education Services) là đối tác tuyển sinh và hỗ trợ sinh viên chính thức của The English Island tại Norcross, Georgia, Mỹ.', 'PN Immigration & Education Services LLC (Du Hoc Cung Con) is the official admissions and student services partner for The English Island in Norcross, Georgia.'),
-            'body': body, 'og': PICKS['tei-banner']}
+    return {'title': T('The English Island Georgia | Tuyển sinh & hỗ trợ sinh viên – Du Học Cùng Con', 'The English Island Atlanta & Norcross GA | Admissions & Student Support'),
+            'desc': T('Du Học Cùng Con (PN Immigration & Education Services) là đơn vị ủy quyền hỗ trợ sinh viên Việt Nam của The English Island (Atlanta & Norcross, Georgia).', 'PN Immigration & Education Services LLC (Du Hoc Cung Con) is the authorized Vietnamese student support partner of The English Island (Atlanta & Norcross, Georgia).'),
+            'body': body, 'og': PICKS['tei-banner'],
+            'ld': '<script type="application/ld+json">' + json.dumps(tei_ld, ensure_ascii=False) + '</script>'}
 
 def reviews(lang):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)

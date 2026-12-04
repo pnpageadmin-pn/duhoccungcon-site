@@ -373,7 +373,8 @@ def main():
                   'privacy': pages_contact.privacy, 'terms': pages_contact.terms}
         for pid, fn in simple.items():
             sect = 'services' if pid in ('family', 'student', 'transfer') else pid
-            render(PAGES[pid][lang], lang, fn(lang), alt(pid, lang), sect)
+            page = fn(lang)
+            render(PAGES[pid][lang], lang, page, alt(pid, lang), sect, extra_head=page.get('ld', ''))
         render(PAGES['contact'][lang], lang, pages_contact.contact(lang, BASE_URL), alt('contact', lang), 'contact')
         render(NEWS_BASE[lang], lang, news_index(lang, arts), NEWS_BASE['en' if lang == 'vi' else 'vi'], 'news')
         for a in arts[lang]:

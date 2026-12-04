@@ -55,8 +55,8 @@ def home(lang, latest_posts_html):
 </div></section>
 <section class="section alt"><div class="wrap split rev">
 <div class="photo">{pick("office", sizes="(min-width: 900px) 560px, 100vw")}</div>
-<div><span class="eyebrow">On campus student services</span><h2>{T("Hỗ trợ sinh viên tại trường The English Island – Norcross", "On-campus support at The English Island – Norcross")}</h2>
-<p>{T("Là đơn vị phụ trách tuyển sinh và hỗ trợ sinh viên tại cơ sở Norcross, Georgia của The English Island, chúng tôi có mặt trực tiếp để hỗ trợ du học sinh Việt Nam.", "As the admissions and student services partner for The English Island’s Norcross, Georgia campus, we are on site to support Vietnamese students in person.")}</p>
+<div><span class="eyebrow">On campus student services</span><h2>{T("Hỗ trợ sinh viên tại The English Island – Atlanta & Norcross", "Student support at The English Island – Atlanta & Norcross")}</h2>
+<p>{T("Du Học Cùng Con là đơn vị ủy quyền hỗ trợ sinh viên Việt Nam của The English Island (Atlanta & Norcross, Georgia).", "Du Hoc Cung Con is the authorized Vietnamese student support partner of The English Island (Atlanta & Norcross, Georgia).")}</p>
 {checks([T("Chuyên viên hỗ trợ sinh viên nói tiếng Việt", "Vietnamese-speaking student services specialists"), T("Hỗ trợ visa F-1 & nộp đơn", "F-1 visa & application support"), T("Tuyển sinh & hỗ trợ nhập học", "Student recruitment & admission")])}
 <a class="btn btn-outline" href="{url("tei", lang)}">The English Island →</a></div>
 </div></section>
@@ -108,7 +108,7 @@ def about(lang):
  T("Hướng dẫn chỗ ở và ổn định cuộc sống khi mới đến Mỹ.", "We support and guide with housing and settlement.")])}</div></div>''', 'alt')
     body += sec(f'''<div class="center"><span class="eyebrow">{T("Giá trị cốt lõi", "Guiding principles")}</span><h2>{T("Vì sao chọn Du Học Cùng Con?", "Why choose Du Hoc Cung Con?")}</h2></div>
 <div class="grid-3" style="margin-top:24px">
-<div class="card"><div class="icon-badge">📍</div><h3>{T("Đồng hành trực tiếp tại Hoa Kỳ", "Direct presence in the U.S.")}</h3><p class="muted">{T("Trụ sở chính tại Atlanta và văn phòng hỗ trợ sinh viên tại Norcross, Georgia — luôn có mặt kịp thời để giải quyết các vấn đề thực tế của du học sinh.", "Headquartered in Atlanta with a student support office in Norcross, Georgia — on hand to solve the real issues students face.")}</p></div>
+<div class="card"><div class="icon-badge">📍</div><h3>{T("Đồng hành trực tiếp tại Hoa Kỳ", "Direct presence in the U.S.")}</h3><p class="muted">{T("Trụ sở chính tại Atlanta, đồng hành cùng sinh viên tại The English Island (Atlanta & Norcross, Georgia) — luôn có mặt kịp thời để giải quyết các vấn đề thực tế của du học sinh.", "Headquartered in Atlanta, supporting students at The English Island (Atlanta & Norcross, Georgia) — on hand to solve the real issues students face.")}</p></div>
 <div class="card"><div class="icon-badge">🎯</div><h3>{T("Không chạy theo số lượng", "Not a numbers game")}</h3><p class="muted">{T("Tập trung vào giải pháp duy trì tình trạng F-1 hợp pháp, chuyển trường SEVIS và lộ trình phù hợp cho từng cá nhân.", "We focus on maintaining lawful F-1 status, SEVIS transfers and the right pathway for each individual.")}</p></div>
 <div class="card"><div class="icon-badge">🔍</div><h3>{T("Minh bạch, rõ ràng", "Transparent and clear")}</h3><p class="muted">{T("Mọi quy trình đều được trao đổi thẳng thắn, rõ ràng về chi phí cũng như phạm vi thực hiện.", "Clear communication on procedures, realistic timelines, and straightforward fees without hidden costs.")}</p></div>
 </div>''')
