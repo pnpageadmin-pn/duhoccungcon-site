@@ -64,7 +64,7 @@ def home(lang, latest_posts_html, featured_html=""):
 </div></section>
 ''' + cta_band(lang)
     return {
-        'title': T('Du Học Cùng Con – Hỗ trợ Du học & Di trú Mỹ | PN Immigration & Education Services', 'Du Hoc Cung Con | U.S. Student & Immigration Support – PN Immigration & Education Services'),
+        'title': T('Du Học Cùng Con – Hỗ trợ Du Học Sinh & Hồ sơ Di trú tại Mỹ | PN Immigration & Education Services', 'Du Hoc Cung Con | U.S. Student & Immigration Support – PN Immigration & Education Services'),
         'desc': T('PN Immigration & Education Services (Du Học Cùng Con) hỗ trợ du học sinh và gia đình Việt tại Mỹ: bảo lãnh thân nhân, xin I-20, chuyển trường SEVIS, khôi phục F-1 và hồ sơ USCIS.',
                   'PN Immigration & Education Services (Du Hoc Cung Con) offers U.S.-based international student support, SEVIS transfers, and immigration form preparation from Georgia.'),
         'body': body, 'og': PICKS['founder']}
