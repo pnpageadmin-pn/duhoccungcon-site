@@ -531,14 +531,14 @@ def news_index(lang, arts, cat=None):
         desc = T(lang, f'Tin tức {title} từ Du Học Cùng Con.', f'{title} news from Du Hoc Cung Con.')
     else:
         h1 = 'Tin tức hỗ trợ du học sinh & di trú Mỹ' if vi else 'U.S. immigration & international student news'
-        lead = 'Cập nhật thông tin, câu chuyện hồ sơ thực tế và kinh nghiệm sống tại Mỹ.' if vi else 'Updates, real case stories and practical tips for life in the U.S.'
+        lead = ('Chào mừng quý phụ huynh và các bạn sinh viên đến với chuyên mục tin tức du học và di trú Mỹ của PN Immigration &amp; Education Services LLC (Du Học Cùng Con). Tại đây, đội ngũ của chúng tôi tại Georgia liên tục tổng hợp và chia sẻ các thông tin cập nhật về quy định dành cho sinh viên quốc tế F-1, thủ tục chuyển trường SEVIS, lịch chiếu khán, kinh nghiệm chuẩn bị hồ sơ hành chính cũng như đời sống học tập thực tế tại Hoa Kỳ.' if vi else 'Welcome, parents and students, to the U.S. study-abroad and immigration news section of PN Immigration &amp; Education Services LLC (Du Hoc Cung Con). Here, our Georgia-based team regularly gathers and shares updates on rules for F-1 international students, SEVIS school transfer procedures, the visa bulletin, tips for preparing administrative paperwork, and real student life in the United States.')
         crumbs = [(T(lang, 'Tin tức', 'News'), None)]
         page_title = 'Tin tức hỗ trợ du học sinh & di trú Mỹ | Du Học Cùng Con' if vi else 'U.S. Immigration & International Student News | Du Hoc Cung Con'
         desc = 'Tin tức hỗ trợ du học sinh và di trú Mỹ từ Du Học Cùng Con: chính sách visa, câu chuyện hồ sơ thành công, trường học và bảo lãnh thân nhân.' if vi else 'U.S. immigration and international student news from Du Hoc Cung Con: visa policy updates, real case stories, schools, and family sponsorship.'
     body = _news_head(lang, h1, lead, crumbs)
-    body = body.replace('</div></section>', geo_p(lang) + '</div></section>', 1)
-    links = ''.join(f'<a class="chip" href="{_cat_url(c, lang)}">{e(NEWS_CATS[c][lang])}</a> ' for c in NEWS_CAT_ORDER)
-    body += sec(f'<p class="cat-links">{links}</p><div class="chips" role="group" aria-label="{"Lọc theo chủ đề" if vi else "Filter by topic"}">{chips}</div><div class="posts">{"".join(post_card(a, lang) for a in items)}</div>')
+    if cat:
+        body = body.replace('</div></section>', geo_p(lang) + '</div></section>', 1)
+    body += sec(f'<div class="chips" role="group" aria-label="{"Lọc theo chủ đề" if vi else "Filter by topic"}">{chips}</div><div class="posts">{"".join(post_card(a, lang) for a in items)}</div>')
     body += cta_band(lang)
     return {'title': page_title, 'desc': desc, 'body': body}
 

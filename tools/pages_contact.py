@@ -54,7 +54,8 @@ def contact(lang, base_url):
 <li><strong>{T("Liên hệ trực tiếp:", "Direct contact:")}</strong> {T("PN sẽ xếp lịch gọi điện hoặc gặp trực tuyến để trao đổi lộ trình chi tiết.", "PN schedules a call or online meeting to discuss your detailed roadmap.")}</li></ol></div>'''
     cards = ''.join(f'<a class="form-card" href="{u}" target="_blank" rel="noopener"><span class="icon-badge" aria-hidden="true">{ic}</span><span><b>{e(n)} ↗</b><span>{e(d[lang])}</span></span></a>' for ic, n, d, u in FORMS)
     body = hero(lang, T('Liên hệ & đặt lịch hẹn', 'Contact us & book an appointment'),
-                geo_line(lang),
+                T('Quý phụ huynh và các bạn sinh viên có thể liên hệ Du Học Cùng Con (PN Immigration &amp; Education Services LLC) bằng cách điền thông tin qua biểu mẫu bên dưới. Đội ngũ của chúng tôi luôn sẵn sàng lắng nghe, giải đáp thắc mắc và hỗ trợ kịp thời về thủ tục sinh viên quốc tế F-1, chuyển trường SEVIS cũng như chuẩn bị hồ sơ hành chính di trú tại Mỹ.',
+                  'Parents and students can reach Du Hoc Cung Con (PN Immigration &amp; Education Services LLC) by filling out the form below. Our team is always ready to listen, answer your questions, and provide timely support with F-1 international student procedures, SEVIS school transfers, and U.S. immigration paperwork preparation.'),
                 [(T('Liên hệ', 'Contact'), None)])
     office_fig = f'<figure class="contact-office">{pick("office-front", sizes="(min-width: 960px) 420px, 100vw", eager=True)}<figcaption>{T("Văn phòng Du Học Cùng Con tại Georgia.", "Du Hoc Cung Con office in Georgia.")}</figcaption></figure>'
     body += sec(f'<div class="contact-layout"><div id="tu-van" class="contact-main">{form}{steps}</div><aside class="contact-aside">{office_fig}{info}</aside></div>', id='dat-lich-hen')

@@ -744,3 +744,7 @@ a:hover>.more,.more:hover{letter-spacing:.02em}
 .scope-notice p{margin:0;color:var(--ink);line-height:1.6}
 .scope-notice strong{color:#9A3412}
 .scope-ico{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:700}
+.page-hero p,.page-hero .geo-line,.page-hero .lead{color:rgba(255,255,255,.9)}
+.page-hero .crumbs,.page-hero .crumbs a{color:rgba(255,255,255,.85)}
+.page-hero a:not(.btn){color:#fff}
+.cta-band p,.cta-band .geo-line{color:rgba(255,255,255,.88)}
