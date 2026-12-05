@@ -307,7 +307,7 @@ def render(path, lang, page, alt_path=None, section=None, extra_head=''):
     alt_fallback = H.unescape(re.sub(r'<[^>]+>', '', h1m.group(1))).strip() if h1m else title
     page = dict(page, body=page['body'].replace(' alt=""', f' alt="{e(alt_fallback)}"'))
     og = page.get('og')
-    og_url = BASE_URL + (f'/assets/img/{IMAGES[og]["variants"][-1][1]}' if og else '/assets/og-default.jpg')
+    og_url = BASE_URL + (img_src(IMAGES[og]['variants'][-1][1]) if og else '/assets/og-default.jpg')
     alts = ''
     if alt_path:
         v, en = (path, alt_path) if lang == 'vi' else (alt_path, path)
@@ -504,13 +504,74 @@ def _excerpt(text, n=150):
     cut = text[:n].rsplit(' ', 1)[0]
     return cut + '…'
 
-def post_card(a, lang):
+def post_card(a, lang, pinned=False):
     cat = _cat_label(a['cat'], lang)
+    badge = f'<span class="pin-badge">{icon("ghim")}<span>{T(lang, "Nổi bật", "Featured")}</span></span>' if pinned else ''
     if a.get('cover') and a['cover'] in IMAGES:
-        th = f'<div class="thumb">{img(a["cover"], sizes="(min-width: 1000px) 360px, (min-width: 700px) 50vw, 100vw")}</div>'
+        th = f'<div class="thumb">{badge}{img(a["cover"], sizes="(min-width: 1000px) 360px, (min-width: 700px) 50vw, 100vw")}</div>'
     else:
-        th = f'<div class="thumb type"><span>{e(cat)}</span></div>'
+        th = f'<div class="thumb type">{badge}<span>{e(cat)}</span></div>'
     return f'''<a class="post" href="{a["url"]}" data-cat="{a["cat"]}">{th}<div class="body"><span class="cat">{e(cat)}</span><h3>{e(a["title"])}</h3><p>{e(_excerpt(a.get("description") or ""))}</p><div class="meta"><span>{fmt_date(a["date"], lang)}</span></div></div></a>'''
+
+FEATURED_NEWS_FALLBACK = 6
+
+def load_featured_news():
+    path = SRC / 'content/featured-news.json'
+    if not path.exists():
+        return {'vi': [], 'en': []}
+    try:
+        data = json.load(open(path))
+    except Exception:
+        return {'vi': [], 'en': []}
+    if not isinstance(data, dict):
+        return {'vi': [], 'en': []}
+    return data
+
+def featured_articles(lang, arts):
+    """Return pinned articles for the news index.
+
+    If featured-news.json lists slugs for this language, show exactly those
+    (valid slugs only, in listed order) — no padding. If the list is empty
+    or missing, fall back to the newest FEATURED_NEWS_FALLBACK articles so
+    the section is not blank before pins are chosen.
+    """
+    pins = load_featured_news().get(lang) or []
+    if not isinstance(pins, list):
+        pins = []
+    by_slug = {}
+    for a in arts[lang]:
+        for key in (a.get('slug'), a.get('vi_slug'), a.get('en_slug')):
+            if key:
+                by_slug.setdefault(key, a)
+    selected, seen = [], set()
+    for slug in pins:
+        if not isinstance(slug, str) or not slug.strip():
+            continue
+        a = by_slug.get(slug.strip())
+        if a and a['url'] not in seen:
+            selected.append(a)
+            seen.add(a['url'])
+    if not pins:
+        for a in arts[lang]:
+            if a['url'] in seen:
+                continue
+            selected.append(a)
+            seen.add(a['url'])
+            if len(selected) >= FEATURED_NEWS_FALLBACK:
+                break
+    return selected
+
+def featured_news_html(lang, arts):
+    items = featured_articles(lang, arts)
+    if not items:
+        return ''
+    vi = lang == 'vi'
+    h = 'Tin tức nổi bật' if vi else 'Featured news'
+    hid = 'tin-tuc-noi-bat' if vi else 'featured-news'
+    cards = ''.join(post_card(a, lang, pinned=True) for a in items)
+    return (f'<section class="section featured-news" aria-labelledby="{hid}">'
+            f'<div class="wrap"><h2 id="{hid}">{e(h)}</h2>'
+            f'<div class="fn-grid" data-count="{len(items)}">{cards}</div></div></section>')
 
 def _article_service_pid(a):
     for key in (a.get('vi_slug'), a.get('key'), a.get('en_slug'), a.get('slug')):
@@ -595,7 +656,7 @@ def article_page(a, lang, arts):
           'publisher': {'@type': 'Organization', 'name': 'Du Học Cùng Con', 'legalName': C['company'], 'url': BASE_URL + '/', 'logo': {'@type': 'ImageObject', 'url': BASE_URL + '/assets/icon-512.png'}}}
     if a['date']: ld['datePublished'] = a['date']; ld['dateModified'] = a.get('modified') or a['date']
     if a.get('cover') and a['cover'] in IMAGES:
-        ld['image'] = BASE_URL + '/assets/img/' + IMAGES[a['cover']]['variants'][-1][1]
+        ld['image'] = BASE_URL + img_src(IMAGES[a['cover']]['variants'][-1][1])
     return {'title': f'{a["title"]} | {"Du Học Cùng Con" if vi else "Du Hoc Cung Con"}', 'desc': a['description'], 'body': body, 'og': a.get('cover') if a.get('cover') in IMAGES else None,
             'og_type': 'article', 'lastmod': a.get('modified') or a.get('date'), 'ld': '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' + faq_ld(faqs)}
 
@@ -626,6 +687,8 @@ def news_index(lang, arts, cat=None):
     body = _news_head(lang, h1, lead, crumbs)
     if cat:
         body = body.replace('</div></section>', geo_p(lang) + '</div></section>', 1)
+    if not cat:
+        body += featured_news_html(lang, arts)
     body += sec(f'<div class="chips" role="group" aria-label="{"Lọc theo chủ đề" if vi else "Filter by topic"}">{chips}</div><div class="posts">{"".join(post_card(a, lang) for a in items)}</div>')
     body += cta_band(lang)
     return {'title': page_title, 'desc': desc, 'body': body}

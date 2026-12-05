@@ -76,6 +76,30 @@ info@duhoccungcon.com that must be confirmed once. After activation FormSubmit s
 
 See `OWNER-NOTES.md` for items that need the owner's input before launch.
 
+
+## Featured news pins (`src/content/featured-news.json`)
+
+The news index (`/tin-tuc/` and `/en/news/`) shows a **Tin tức nổi bật / Featured news** block between the intro banner and the category filters. Those cards stay visible when a visitor uses the category chips.
+
+The file looks like this:
+
+```json
+{
+  "vi": ["slug-bai-viet-1", "slug-bai-viet-2"],
+  "en": ["english-slug-1", "english-slug-2"]
+}
+```
+
+How it works:
+
+* Each list can have any number of slugs (1, 2, 4, 6, 9, …). The page shows **exactly** the valid slugs, in that order. There is no padding to a fixed count.
+* Invalid or unknown slugs are skipped and are **not** replaced.
+* Vietnamese and English lists are independent. Use the Vietnamese slug in `"vi"` and the English slug in `"en"` (see `src/content/articles/_index.json`).
+* If a language list is **empty** (`[]` or missing), the build temporarily fills that language with the **6 newest** articles so the section is not blank. Once you add slugs, only those articles appear.
+* Pinned articles also stay in the regular list below the filters.
+
+After editing the file, rebuild and deploy: `./tools/deploy_hostinger.sh` (commit the JSON change to `main` first).
+
 ## Visa Bulletin table
 
 The family sponsorship page renders priority dates from `src/content/visa-bulletin.json`. See `src/content/VISA-BULLETIN-README.md` for the monthly update steps.

@@ -1,5 +1,5 @@
 """Shared data + HTML helpers for the build. All facts here come from the existing duhoccungcon.com content."""
-import json, html as H, os, re
+import json, html as H, os, re, hashlib
 from pathlib import Path
 from routes import PAGES, NEWS_BASE, NEWS_CATS, NEWS_CAT_ORDER, ARTICLE_CATS, ARTICLE_SERVICE, FEATURED_CASES, FEATURED_SUMMARIES
 
@@ -102,22 +102,34 @@ SVG = {
  'plane': '<path d="M21 11.5 3.5 3.6c-.4-.2-.9.2-.7.6L6 11l-3.2 1.2c-.5.2-.5.9 0 1.1L6 13.5l-3.2 6.8c-.2.4.3.8.7.6L21 12.7c.4-.2.4-.8 0-1.2z"/>',
  'building': '<path d="M4 21h16v-2H4v2zM6 3v14h4v-4h4v4h4V3H6zm6 8H8V9h4v2zm0-4H8V5h4v2zm6 4h-4V9h4v2zm0-4h-4V5h4v2z"/>',
  'messenger': '<path d="M12 2C6.5 2 2 6.1 2 11.2c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.2 1.9.4 2.9.4 5.5 0 10-4.1 10-9.3S17.5 2 12 2zm1 12.5-2.6-2.8-5 2.8L11 9l2.7 2.7 4.9-2.7-5.6 5.5z"/>',
+ 'ghim': '<path d="M16.2 2.2c.7 0 1.3.6 1.3 1.3v1l-2.3 2.3 1.3 5.8 2.3.9v1.5h-5.3V21h-2.4v-6h-5.3v-1.5l2.3-.9 1.3-5.8L6.1 4.5v-1c0-.7.6-1.3 1.3-1.3h8.8z"/>',
  'arrow': '<path d="M13.2 5.2 19 12l-5.8 6.8-1.5-1.3L15.6 13H4v-2h11.6l-3.9-4.5 1.5-1.3z"/>',
  'globe': '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.6 15.6 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.7-5.6a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4z"/>',
 }
 def icon(name, cls='ico'):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{SVG[name]}</svg>'
 
+_IMG_VER = {}
+def img_ver(name):
+    """Short content hash so /assets/img/* can stay immutable-cached without serving a stale file."""
+    if name not in _IMG_VER:
+        p = ROOT / 'src/static/img' / name
+        _IMG_VER[name] = hashlib.sha1(p.read_bytes()).hexdigest()[:8] if p.exists() else '0'
+    return _IMG_VER[name]
+
+def img_src(name):
+    return f'/assets/img/{name}?v={img_ver(name)}'
+
 def img(iid, sizes='(min-width: 900px) 50vw, 100vw', cls='', eager=False, alt=None, w=None):
     m = IMAGES[iid]
     v = m['variants']
     big = v[-1]
-    srcset = ', '.join(f'/assets/img/{n} {wd}w' for wd, n in v)
+    srcset = ', '.join(f'{img_src(n)} {wd}w' for wd, n in v)
     h = round(m['h'] * big[0] / m['w'])
     a = m.get('alt') if alt is None else alt
     attrs = f' class="{cls}"' if cls else ''
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
-    return (f'<img src="/assets/img/{big[1]}" srcset="{srcset}" sizes="{sizes}" width="{big[0]}" height="{h}" '
+    return (f'<img src="{img_src(big[1])}" srcset="{srcset}" sizes="{sizes}" width="{big[0]}" height="{h}" '
             f'alt="{e(a or "")}"{attrs} {load}>')
 
 def pick(k, **kw):
