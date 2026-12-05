@@ -87,7 +87,7 @@ def thanks(lang):
 def _legal(lang, title_vi, title_en, sections, desc):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
     body = hero(lang, T(title_vi, title_en), '', [(T(title_vi, title_en), None)])
-    body += sec('<div class="prose">' + f'<p class="notice blue">{T("Nội dung mang tính thông tin chung. Chủ website cần rà soát (và nên tham khảo ý kiến chuyên môn) trước khi phát hành chính thức.", "General, informational text. The site owner must review it (ideally with professional advice) before launch.")}</p><!-- OWNER REVIEW NEEDED -->' +
+    body += sec('<div class="prose">' +
                 ''.join(f'<h2>{e(h)}</h2><p>{e(p)}</p>' for h, p in sections) + f'<p class="muted small">{T("Cập nhật lần cuối", "Last updated")}: 2026-12-04</p></div>', narrow=True)
     return {'title': T(title_vi, title_en) + ' | ' + T('Du Học Cùng Con', 'Du Hoc Cung Con'), 'desc': desc, 'body': body}
 
