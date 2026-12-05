@@ -26,6 +26,10 @@ CNAME = 'duhoccungcon.us'
 _truthy = ('1', 'true', 'yes', 'on')
 WRITE_CNAME = os.environ.get('WRITE_CNAME', '0' if BASE_PATH else '1').lower() in _truthy
 NOINDEX_ALL = os.environ.get('NOINDEX', '1' if BASE_PATH else '0').lower() in _truthy
+# .com cutover: serve every legacy redirect from .htaccess only (no noindex meta-refresh stubs) and
+# 301 any leftover legacy /vi/* URL to the Vietnamese news index instead of a 404.
+HTACCESS_ONLY_ALL = os.environ.get('HTACCESS_ONLY_ALL', '0').lower() in _truthy
+LEGACY_FALLBACK = os.environ.get('LEGACY_FALLBACK', '0').lower() in _truthy
 WRITE_HTACCESS = os.environ.get('WRITE_HTACCESS', '0' if BASE_PATH else '1').lower() in _truthy
 _origin = (os.environ.get('SITE_ORIGIN') or os.environ.get('BASE_URL') or '').rstrip('/')
 if _origin:
@@ -716,8 +720,13 @@ def htaccess(rows):
             f'RewriteRule ^ https://{host}%{{REQUEST_URI}} [L,R=301]\n'
         )
     redirs = ''.join(
-        f'RewriteRule ^{re.escape(a.lstrip("/"))}/?$ {b} [R=301,L]\n' for a, b in rows
+        f'RewriteRule ^{re.escape(a.strip("/"))}/?$ {b} [R=301,L]\n' for a, b in rows
     )
+    if LEGACY_FALLBACK:
+        redirs += ('# Legacy Website Builder URLs not listed above (old /vi/... slugs): never 404\n'
+                   'RewriteCond %{REQUEST_FILENAME} !-f\n'
+                   'RewriteCond %{REQUEST_FILENAME} !-d\n'
+                   'RewriteRule ^vi/ /tin-tuc/ [R=301,L]\n')
     tpl = (Path(__file__).parent / 'htaccess.tpl').read_text()
     return (tpl.replace('{{HOST}}', host)
                .replace('{{CANON_RULES}}', canon_rules)
@@ -737,7 +746,7 @@ def write_redirects(arts):
         # Hostinger: do not emit index.html stubs for removed pages — leftover
         # DirectoryIndex files would shadow a .htaccess 301. Preview still gets stubs.
         key = old if old.endswith('/') else old + '/'
-        if WRITE_HTACCESS and key in HTACCESS_ONLY_REDIRECTS:
+        if WRITE_HTACCESS and (HTACCESS_ONLY_ALL or key in HTACCESS_ONLY_REDIRECTS):
             continue
         d = OUT / old.strip('/') ; d.mkdir(parents=True, exist_ok=True)
         (d / 'index.html').write_text(stub(new, lang))
