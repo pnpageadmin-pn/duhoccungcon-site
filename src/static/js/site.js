@@ -184,3 +184,44 @@
     w.addEventListener('scroll',function(){ if(!ticking){ticking=true; requestAnimationFrame(upd);} },{passive:true}); upd();
   }
 })();
+/* Reviews carousel (WB-4): infinite loop, autoplay ~5s, pause on hover/focus, prev/next, dots, swipe. */
+(function(){
+  var d=document, w=window;
+  var reduce=w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(d.querySelectorAll('[data-carousel]'),function(root){
+    var track=root.querySelector('.rv-track'); if(!track) return;
+    var slides=[].slice.call(track.children), n=slides.length; if(n<2) return;
+    var vi=(d.documentElement.lang||'vi')==='vi';
+    // clones for a seamless loop
+    slides.forEach(function(s){ var c=s.cloneNode(true); c.setAttribute('aria-hidden','true'); c.classList.add('rv-clone'); c.removeAttribute('id'); track.appendChild(c); });
+    root.classList.add('rv-ready');
+    var all=track.children, i=0, timer=null, paused=false, busy=false;
+    var dotsWrap=root.querySelector('.rv-dots'), dots=[];
+    if(dotsWrap){ for(var k=0;k<n;k++){ (function(k){ var b=d.createElement('button'); b.type='button'; b.className='rv-dot';
+      b.setAttribute('aria-label',(vi?'Xem đánh giá ':'Show review ')+(k+1)+' / '+n);
+      b.addEventListener('click',function(){ go(k); restart(); }); dotsWrap.appendChild(b); dots.push(b); })(k); } }
+    function pos(idx){ return all[idx]?all[idx].offsetLeft-all[0].offsetLeft:0; }
+    function paint(anim){ track.style.transition=anim&&!reduce?'transform .55s cubic-bezier(.2,.7,.2,1)':'none'; track.style.transform='translateX('+(-pos(i))+'px)';
+      var a=((i%n)+n)%n; dots.forEach(function(b,j){ b.setAttribute('aria-current',j===a?'true':'false'); }); }
+    function go(idx){ i=idx; paint(true); }
+    function next(){ if(busy) return; i++; paint(true); if(i>=n){ busy=true; setTimeout(function(){ i=0; paint(false); busy=false; }, reduce?0:580); } }
+    function prev(){ if(busy) return; if(i<=0){ i=n; paint(false); void track.offsetWidth; } i--; paint(true); }
+    var pb=root.querySelector('.rv-prev'), nb=root.querySelector('.rv-next');
+    if(pb) pb.addEventListener('click',function(){ prev(); restart(); });
+    if(nb) nb.addEventListener('click',function(){ next(); restart(); });
+    function start(){ if(reduce||timer) return; timer=setInterval(function(){ if(!paused&&!d.hidden) next(); },5000); }
+    function stop(){ clearInterval(timer); timer=null; }
+    function restart(){ stop(); start(); }
+    root.addEventListener('mouseenter',function(){ paused=true; });
+    root.addEventListener('mouseleave',function(){ paused=false; });
+    root.addEventListener('focusin',function(){ paused=true; });
+    root.addEventListener('focusout',function(){ paused=false; });
+    root.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){ next(); restart(); } else if(e.key==='ArrowLeft'){ prev(); restart(); } });
+    var x0=null, y0=null;
+    track.addEventListener('touchstart',function(e){ var t=e.touches[0]; x0=t.clientX; y0=t.clientY; paused=true; },{passive:true});
+    track.addEventListener('touchend',function(e){ if(x0===null) return; var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null; paused=false;
+      if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ if(dx<0) next(); else prev(); restart(); } },{passive:true});
+    var rt; w.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ paint(false); },120); });
+    paint(false); start();
+  });
+})();

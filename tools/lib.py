@@ -144,14 +144,14 @@ REVIEWS = [
   'text': {'vi': '“Anh Phong chị Phương làm việc rất chuyên nghiệp, tận tâm và rõ ràng, minh bạch. Trường hợp mình khá khó, đã bị agent lừa làm hồ sơ và khống chế hết thông tin liên lạc, sau đó đe doạ đòi thêm tiền. May mắn nhờ anh Phong và chị Phương giúp đỡ chứ nếu không thì không biết hậu quả lớn như thế nào. Vô cùng cảm ơn anh chị đã giúp đỡ.”',
            'en': '“Mr. Phong and Ms. Phuong work very professionally, dedicatedly, clearly, and transparently. My case was quite difficult—I had been scammed by a previous agent who withheld all my contact credentials and threatened me for more money. Fortunately, Mr. Phong and Ms. Phuong stepped in to help; otherwise, I don\'t know how severe the consequences would have been. I am deeply grateful to both of them for their support.”'},
   'outcome': {'vi': 'Khôi phục quyền kiểm soát hồ sơ & xử lý minh bạch, an toàn', 'en': 'Recovered full case control & resolved paperwork safely and transparently'}},
- {'name': 'Anh Nguyen', 'date': {'vi': '28/02/2025', 'en': 'February 28, 2025'}, 'badge': 'RECOMMEND',
-  'tag': {'vi': 'Hướng dẫn chi tiết từng bước', 'en': 'Step-by-step guidance'},
+ {'name': 'Anh Nguyen', 'date': {'vi': '28/02/2025', 'en': 'February 28, 2025'}, 'badge': 'VERIFIED CLIENT',
+  'tag': {'vi': 'Hướng dẫn quy trình chi tiết', 'en': 'Detailed step-by-step guidance'},
   'short': {'vi': '“Chị hướng dẫn mình từng bước rõ ràng từ khi bắt đầu. Team chị Phương thật sự chuyên nghiệp và xuất sắc ❤️”', 'en': '“She guided me clearly step by step right from the very beginning. Ms. Phuong’s team is truly professional and outstanding ❤️”'},
   'text': {'vi': '“Mình được biết team chị Phương qua người quen giới thiệu. Chị hướng dẫn mình từng bước rõ ràng từ khi bắt đầu. Team chị Phương thật sự chuyên nghiệp và xuất sắc ❤️”',
            'en': '“I learned about Ms. Phuong’s team through an acquaintance\'s referral. She guided me clearly step by step right from the very beginning. Ms. Phuong’s team is truly professional and outstanding ❤️”'},
   'outcome': {'vi': 'Lộ trình rõ ràng từng bước ngay từ giai đoạn chuẩn bị ban đầu', 'en': 'Clear, structured roadmap from the initial preparation stage'}},
  {'name': 'Huy Tran', 'date': {'vi': '08/02/2025', 'en': 'February 8, 2025'}, 'badge': 'VERIFIED CLIENT',
-  'tag': {'vi': 'Tư vấn lộ trình cá nhân hóa', 'en': 'Personalized case strategy'},
+  'tag': {'vi': 'Lộ trình cá nhân hóa', 'en': 'Personalized roadmap'},
   'short': {'vi': '“Rất an tâm khi làm việc với Phương và Du học cùng con.”', 'en': '“I feel completely confident working with Phuong and Du Hoc Cung Con.”'},
   'text': {'vi': '“Phương làm việc rất chuyên nghiệp, rõ ràng và tận tâm. Phương tìm hiểu hoàn cảnh, kế hoạch và mục tiêu của từng khách hàng và đưa ra hướng đi, lựa chọn tối ưu nhất cho từng bộ hồ sơ. Rất an tâm khi làm việc với Phương và Du học cùng con.”',
            'en': '“Phuong works very professionally, clearly, and dedicatedly. She takes the time to understand each client’s circumstances, plans, and goals to recommend the most optimal direction and options for every single application. I feel completely confident working with Phuong and Du Hoc Cung Con.”'},
@@ -169,6 +169,28 @@ def reviews_html(lang, n=3, full=False):
 <blockquote>{e(quote)}</blockquote>{outcome}
 <div class="who"><span class="avatar" aria-hidden="true">{initials}</span><div><b>{e(r["name"])}</b>{e(r["tag"][lang])} · {src} · {r["date"][lang]}</div></div></article>''')
     return f'<div class="reviews{" full" if full else ""}">' + '\n'.join(out) + '</div>'
+
+def reviews_carousel(lang, full=False, uid='rv'):
+    """All reviews as an accessible looping carousel (JS-enhanced; scrollable list without JS)."""
+    vi = lang == 'vi'
+    src = 'Facebook'
+    slides = []
+    n = len(REVIEWS)
+    for k, r in enumerate(REVIEWS):
+        initials = ''.join(w[0] for w in r['name'].split()[:2]).upper()
+        quote = r['text'][lang] if full else r['short'][lang]
+        outcome = f'<p class="outcome">{"Kết quả" if vi else "Outcome"}: {e(r["outcome"][lang])}</p>' if full else ''
+        slides.append(f'''<article class="review rv-slide" role="group" aria-roledescription="{"đánh giá" if vi else "slide"}" aria-label="{k + 1} / {n}"><div><span class="badge">{r["badge"]}</span> <span class="stars" role="img" aria-label="{"5 trên 5 sao" if vi else "5 out of 5 stars"}">★★★★★</span></div>
+<blockquote>{e(quote)}</blockquote>{outcome}
+<div class="who"><span class="avatar" aria-hidden="true">{initials}</span><div><b>{e(r["name"])}</b>{e(r["tag"][lang])} · {src} · {r["date"][lang]}</div></div></article>''')
+    label = 'Đánh giá của khách hàng' if vi else 'Client reviews'
+    prev_l = 'Đánh giá trước' if vi else 'Previous review'
+    next_l = 'Đánh giá tiếp theo' if vi else 'Next review'
+    return (f'<div class="rv-carousel{" full" if full else ""}" data-carousel role="region" aria-roledescription="carousel" aria-label="{label}" id="{uid}">'
+            f'<div class="rv-viewport"><div class="rv-track" aria-live="off">{"".join(slides)}</div></div>'
+            f'<div class="rv-controls"><button type="button" class="rv-prev" aria-controls="{uid}" aria-label="{prev_l}"><span aria-hidden="true">‹</span></button>'
+            f'<div class="rv-dots"></div>'
+            f'<button type="button" class="rv-next" aria-controls="{uid}" aria-label="{next_l}"><span aria-hidden="true">›</span></button></div></div>')
 
 DISCLAIMER = {
  'vi': 'PN Immigration & Education Services LLC cung cấp dịch vụ hỗ trợ chuẩn bị hồ sơ di trú và tư vấn giáo dục. Chúng tôi không phải là công ty luật, không cung cấp tư vấn pháp lý và không đại diện pháp lý cho khách hàng. Quyết định xét duyệt cuối cùng thuộc thẩm quyền duy nhất của các cơ quan chính phủ Hoa Kỳ có thẩm quyền (USCIS, NVC, Lãnh sự quán Hoa Kỳ).',

@@ -54,6 +54,9 @@ def brand_logo(lazy=False):
     return (f'<img src="/assets/img/logo.svg?v={LOGO_V}" width="417" height="139" '
             f'alt="{brand_alt()}" {load}>')
 
+import datetime as _dt
+BUILD_DATE = os.environ.get('BUILD_DATE') or _dt.date.today().isoformat()
+
 CAT = {'case': ('Câu chuyện hồ sơ', 'Case stories'), 'study': ('Du học', 'Study in the U.S.'), 'immigration': ('Di trú', 'Immigration'),
        'news': ('Tin tức', 'News'), 'life': ('Cuộc sống tại Mỹ', 'Life in the U.S.')}
 
@@ -228,31 +231,101 @@ def org_jsonld():
         'telephone': C['office_tel'],
         'email': C['email'],
         'address': {'@type': 'PostalAddress', 'streetAddress': C['addr1'], 'addressLocality': 'Atlanta', 'addressRegion': 'GA', 'postalCode': '30350', 'addressCountry': 'US'},
-        'areaServed': 'US',
+        'areaServed': {'@type': 'Country', 'name': 'United States'},
+        'knowsLanguage': ['vi', 'en'],
+        'contactPoint': [{'@type': 'ContactPoint', 'contactType': 'customer service', 'telephone': C['office_tel'], 'email': C['email'], 'areaServed': 'US', 'availableLanguage': ['Vietnamese', 'English']}],
         'sameAs': [C['fb']],
         'description': 'Immigration document preparation and F-1 international student support. Registered in Georgia, serving clients nationwide.',
     }
+    d['@id'] = BASE_URL + '/#organization'
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
 
+def website_jsonld(lang):
+    d = {'@context': 'https://schema.org', '@type': 'WebSite', '@id': BASE_URL + '/#website', 'url': BASE_URL + url('home', lang),
+         'name': 'Du Học Cùng Con', 'alternateName': C['brand'], 'inLanguage': lang, 'publisher': {'@id': BASE_URL + '/#organization'}}
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
+
+def breadcrumb_jsonld(body, path):
+    m = re.search(r'<nav class="crumbs"[^>]*>(.*?)</nav>', body, flags=re.S)
+    if not m:
+        return ''
+    items = []
+    for part in m.group(1).split(' > '):
+        a = re.match(r'\s*<a href="([^"]+)">(.*?)</a>\s*$', part, flags=re.S)
+        if a:
+            u, name = a.group(1), a.group(2)
+        else:
+            u, name = path, part
+        name = H.unescape(re.sub(r'<[^>]+>', '', name)).strip()
+        if name in ('TRANG CHỦ', 'HOME'):
+            name = 'Trang chủ' if name == 'TRANG CHỦ' else 'Home'
+        items.append({'@type': 'ListItem', 'position': len(items) + 1, 'name': name, 'item': BASE_URL + u})
+    if len(items) < 2:
+        return ''
+    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': items}, ensure_ascii=False) + '</script>'
+
 PAGES_OUT = []   # (path, lang, alt_path, noindex)
+PAGE_META = {}
+TITLE_OVERRIDES = {  # SEO: keep <title> around 60 characters (WB-4)
+    '/bao-lanh-than-nhan/': 'Bảo lãnh thân nhân tại Mỹ: I-130, I-485, N-400 | Du Học Cùng Con',
+    '/chuong-trinh-hoc/': 'Chương trình học tại Mỹ: ESL, đại học | Du Học Cùng Con',
+    '/don-i-130/': 'Đơn I-130 bảo lãnh người thân | Du Học Cùng Con',
+    '/chuyen-truong-f1/': 'Chuyển trường F-1 tại Mỹ (SEVIS) | Du Học Cùng Con',
+    '/giay-phep-lam-viec-kho-khan-tai-chinh/': 'Giấy phép làm việc khó khăn tài chính F-1 | Du Học Cùng Con',
+    '/gioi-thieu/': 'Giới thiệu Du Học Cùng Con | PN Immigration & Education Services',
+    '/the-english-island/': 'The English Island Georgia: tuyển sinh ESL | Du Học Cùng Con',
+    '/dich-vu/': 'Dịch vụ hồ sơ di trú & hỗ trợ Du Học Sinh | Du Học Cùng Con',
+    '/en/n-400/': 'Naturalization (Form N-400) Preparation | Du Hoc Cung Con',
+    '/en/economic-hardship-work-permit/': 'F-1 Economic Hardship Work Permit (I-765) | Du Hoc Cung Con',
+    '/en/about/': 'About Du Hoc Cung Con | PN Immigration & Education Services',
+    '/en/i-94-extension/': 'I-94 Extension (Form I-539) | Du Hoc Cung Con',
+    '/en/i-130/': 'Form I-130 Petition Preparation | Du Hoc Cung Con',
+    '/en/document-translation/': 'Document Translation for USCIS & Schools | Du Hoc Cung Con',
+    '/en/the-english-island/': 'The English Island, Atlanta & Norcross GA | Du Hoc Cung Con',
+    '/en/family-sponsorship/': 'Family Sponsorship: I-130, I-485, N-400 | Du Hoc Cung Con',
+    '/en/student-services/': 'International Student Support in the U.S. | Du Hoc Cung Con',
+}
+
+def _seo_title(path, title):
+    if path in TITLE_OVERRIDES:
+        return TITLE_OVERRIDES[path]
+    for suf in (' | Du Học Cùng Con', ' | Du Hoc Cung Con'):
+        if len(title) > 65 and title.endswith(suf):
+            return title[:-len(suf)]
+    return title
+
+def _seo_desc(desc, n=160):
+    desc = re.sub(r'\s+', ' ', H.unescape(desc or '')).strip()
+    if len(desc) <= n:
+        return desc
+    cut = desc[:n - 1].rsplit(' ', 1)[0].rstrip(',;:–—-')
+    return cut + '…'
+
 def render(path, lang, page, alt_path=None, section=None, extra_head=''):
-    title, desc = page['title'], page.get('desc') or ''
+    title, desc = _seo_title(path, page['title']), _seo_desc(page.get('desc') or '')
+    h1m = re.search(r'<h1[^>]*>(.*?)</h1>', page['body'], flags=re.S)
+    alt_fallback = H.unescape(re.sub(r'<[^>]+>', '', h1m.group(1))).strip() if h1m else title
+    page = dict(page, body=page['body'].replace(' alt=""', f' alt="{e(alt_fallback)}"'))
     og = page.get('og')
     og_url = BASE_URL + (f'/assets/img/{IMAGES[og]["variants"][-1][1]}' if og else '/assets/og-default.jpg')
     alts = ''
     if alt_path:
         v, en = (path, alt_path) if lang == 'vi' else (alt_path, path)
         alts = f'<link rel="alternate" hreflang="vi" href="{BASE_URL}{v}"><link rel="alternate" hreflang="en" href="{BASE_URL}{en}"><link rel="alternate" hreflang="x-default" href="{BASE_URL}{v}">'
+    else:
+        alts = f'<link rel="alternate" hreflang="{lang}" href="{BASE_URL}{path}"><link rel="alternate" hreflang="x-default" href="{BASE_URL}{path}">'
     noindex = True if NOINDEX_ALL else page.get('noindex')
     robots = '<meta name="robots" content="noindex, nofollow">' if noindex else ''
-    extra = extra_head + (page.get('ld') or '')
+    extra = extra_head + (page.get('ld') or '') + breadcrumb_jsonld(page['body'], path)
+    og_alt = (IMAGES[og].get('alt') if og else '') or brand_alt()
     doc = f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}
 <link rel="canonical" href="{BASE_URL}{path}">{alts}
 <meta property="og:type" content="{page.get("og_type", "website")}"><meta property="og:site_name" content="Du Học Cùng Con"><meta property="og:locale" content="{"vi_VN" if lang == "vi" else "en_US"}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE_URL}{path}"><meta property="og:image" content="{og_url}">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#002868">
+<meta property="og:image:alt" content="{e(og_alt)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{og_url}"><meta name="theme-color" content="#002868">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bvp-400-{"vietnamese" if lang == "vi" else "latin"}.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
@@ -265,6 +338,7 @@ def render(path, lang, page, alt_path=None, section=None, extra_head=''):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(prefix_html(doc))
     PAGES_OUT.append((path, lang, alt_path, noindex))
+    PAGE_META[path] = {'title': title, 'desc': desc, 'lang': lang, 'lastmod': page.get('lastmod')}
 
 # ------------------------------------------------------------------ rich text / articles / news
 def _rewrite_copy(body):
@@ -496,7 +570,9 @@ def article_page(a, lang, arts):
     cat_u = _cat_url(a['cat'], lang) if a['cat'] in NEWS_CATS else NEWS_BASE[lang]
     meta = f'<div class="article-meta"><span>{e(cat)}</span>' + (f'<span>{fmt_date(a["date"], lang)}</span>' if a['date'] else '') + (f'<span>{a["minutes"]} {"phút đọc" if vi else "min read"}</span>' if a.get('minutes') else '') + '</div>'
     body = hero(lang, a['title'], '', [('Tin tức' if vi else 'News', NEWS_BASE[lang]), (cat, cat_u)]).replace('</h1>', '</h1>' + meta, 1)
-    cover = f'<div class="wrap"><div class="article-cover">{img(a["cover"], sizes="(min-width: 900px) 900px, 100vw", eager=True)}</div></div>' if a.get('cover') and a['cover'] in IMAGES else ''
+    cc = a.get('cover_credit') or {}
+    credit = (f'<figcaption class="credit"><a href="{e(cc["url"])}" target="_blank" rel="noopener nofollow">{e(cc["text"])}</a></figcaption>' if cc.get('url') else f'<figcaption class="credit">{e(cc["text"])}</figcaption>') if cc.get('text') else ''
+    cover = f'<div class="wrap"><figure class="article-cover">{img(a["cover"], sizes="(min-width: 900px) 900px, 100vw", eager=True)}{credit}</figure></div>' if a.get('cover') and a['cover'] in IMAGES else ''
     related = [x for x in arts[lang] if x['cat'] == a['cat'] and x['url'] != a['url']][:3]
     rel = f'<section class="section alt"><div class="wrap"><h2>{"Bài viết liên quan" if vi else "Related articles"}</h2><div class="posts">{"".join(post_card(x, lang) for x in related)}</div></div></section>' if related else ''
     spid = _article_service_pid(a)
@@ -513,14 +589,15 @@ def article_page(a, lang, arts):
     faqs = a.get('faqs') or []
     faq_html = faq_block(lang, faqs) if faqs else ''
     body += cover + sec(f'<article class="prose">{rich(a["body"])}</article>{faq_html}{video_links(a["videos"], lang)}{cta}<p><a href="{NEWS_BASE[lang]}">← {"Tất cả bài viết" if vi else "All articles"}</a></p>', narrow=True) + rel + cta_band(lang)
-    ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a['description'], 'inLanguage': lang,
-          'author': {'@type': 'Organization', 'name': 'Du Học Cùng Con', 'legalName': C['company']},
-          'publisher': {'@type': 'Organization', 'name': 'Du Học Cùng Con', 'legalName': C['company']}}
-    if a['date']: ld['datePublished'] = a['date']
+    ld = {'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': a['title'][:110], 'description': a['description'], 'inLanguage': lang,
+          'mainEntityOfPage': {'@type': 'WebPage', '@id': BASE_URL + a['url']}, 'url': BASE_URL + a['url'], 'articleSection': cat,
+          'author': {'@type': 'Organization', 'name': 'Du Học Cùng Con', 'legalName': C['company'], 'url': BASE_URL + '/'},
+          'publisher': {'@type': 'Organization', 'name': 'Du Học Cùng Con', 'legalName': C['company'], 'url': BASE_URL + '/', 'logo': {'@type': 'ImageObject', 'url': BASE_URL + '/assets/icon-512.png'}}}
+    if a['date']: ld['datePublished'] = a['date']; ld['dateModified'] = a.get('modified') or a['date']
     if a.get('cover') and a['cover'] in IMAGES:
         ld['image'] = BASE_URL + '/assets/img/' + IMAGES[a['cover']]['variants'][-1][1]
     return {'title': f'{a["title"]} | {"Du Học Cùng Con" if vi else "Du Hoc Cung Con"}', 'desc': a['description'], 'body': body, 'og': a.get('cover') if a.get('cover') in IMAGES else None,
-            'og_type': 'article', 'ld': '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' + faq_ld(faqs)}
+            'og_type': 'article', 'lastmod': a.get('modified') or a.get('date'), 'ld': '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' + faq_ld(faqs)}
 
 def _news_head(lang, title, lead, crumbs):
     return hero(lang, title, lead, crumbs)
@@ -581,7 +658,8 @@ def htaccess(rows):
     tpl = (Path(__file__).parent / 'htaccess.tpl').read_text()
     return (tpl.replace('{{HOST}}', host)
                .replace('{{CANON_RULES}}', canon_rules)
-               .replace('{{REDIRECTS}}', redirs))
+               .replace('{{REDIRECTS}}', redirs)
+               .replace('{{ROBOTS_HEADER}}', '<IfModule mod_headers.c>\n  Header set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' if NOINDEX_ALL else ''))
 
 def write_redirects(arts):
     oldmap = json.load(open(SRC / 'content/oldmap.json'))
@@ -609,6 +687,41 @@ def write_redirects(arts):
         (OUT / '.htaccess').write_text(htaccess(rows))
     return rows
 
+# ------------------------------------------------------------------ llms.txt (GEO)
+def write_llms(arts):
+    L = lambda pid, lang: BASE_URL + url(pid, lang)
+    lines = [
+        f'# {C["brand"]}',
+        '',
+        f'> Du Học Cùng Con ({C["company"]}) is a U.S. company registered in Georgia that provides support services for Vietnamese international students living lawfully in the U.S. (F-1 school transfers, F-1 reinstatement document preparation, economic-hardship work permits, school placement) and family-based immigration document preparation (I-130, I-485, DS-260, N-400). It works online with clients in all 50 U.S. states, in Vietnamese and English. It is not a law firm and does not give legal advice; final decisions belong to USCIS, the U.S. Department of State and other U.S. agencies.',
+        '',
+        'Key facts:',
+        f'- Brand: {C["brand"]}',
+        f'- Legal name: {C["company"]}',
+        f'- Business address: {C["addr1"]}, {C["addr2"]}',
+        f'- Office phone: {C["office"]}',
+        f'- Messaging (SMS / Zalo / Viber / WhatsApp): {C["msg1"]}, {C["msg2"]}',
+        f'- Email: {C["email"]}',
+        f'- Facebook: {C["fb"]}',
+        '- Service area: online, all 50 U.S. states. Student services only for Vietnamese students already living lawfully in the U.S. (no initial visa applications from abroad).',
+        '- Appointments: book online on the contact page.',
+        '',
+        '## Main pages (Vietnamese)',
+    ]
+    vi_pages = [('home', 'Trang chủ'), ('about', 'Giới thiệu'), ('student', 'Hỗ trợ du học sinh tại Mỹ'), ('transfer', 'Chuyển trường F-1 (SEVIS)'),
+                ('reinstatement', 'Khôi phục tình trạng F-1'), ('hardship', 'Giấy phép làm việc khi khó khăn tài chính'), ('family', 'Bảo lãnh thân nhân (các diện IR, F1–F4, ngày ưu tiên Visa Bulletin)'),
+                ('i130', 'Đơn I-130'), ('n400', 'Thi quốc tịch N-400'), ('i94', 'Gia hạn I-94'), ('translation', 'Dịch thuật giấy tờ'), ('qa', 'Hỏi đáp'), ('contact', 'Liên hệ & đặt lịch hẹn')]
+    en_pages = [('home', 'Home'), ('about', 'About'), ('student', 'Student services in the U.S.'), ('transfer', 'F-1 school transfer (SEVIS)'),
+                ('reinstatement', 'F-1 reinstatement'), ('hardship', 'Economic hardship work permit'), ('family', 'Family sponsorship (IR, F1–F4, Visa Bulletin priority dates)'),
+                ('i130', 'Form I-130'), ('n400', 'Naturalization N-400'), ('i94', 'I-94 extension'), ('translation', 'Document translation'), ('qa', 'Q&A'), ('contact', 'Contact & book an appointment')]
+    lines += [f'- [{n}]({L(pid, "vi")})' for pid, n in vi_pages if PAGES.get(pid, {}).get('vi')]
+    lines += ['', '## Main pages (English)']
+    lines += [f'- [{n}]({L(pid, "en")})' for pid, n in en_pages if PAGES.get(pid, {}).get('en')]
+    lines += ['', '## Latest news']
+    lines += [f'- [{a["title"]}]({BASE_URL + a["url"]})' for a in arts['vi'][:8]]
+    lines += ['', f'Sitemap: {BASE_URL}/sitemap.xml', '']
+    (OUT / 'llms.txt').write_text('\n'.join(lines))
+
 # ------------------------------------------------------------------ main
 def _section_for(pid):
     if pid in FAMILY_IDS:
@@ -629,7 +742,7 @@ def main():
         latest = ''.join(post_card(a, lang) for a in arts[lang][:3])
         featured = featured_cases_html(lang, arts)
         hp = pages_redesign.home(lang, latest, featured)
-        render(PAGES['home'][lang], lang, hp, alt('home', lang), 'home', extra_head=org_jsonld())
+        render(PAGES['home'][lang], lang, hp, alt('home', lang), 'home', extra_head=org_jsonld() + website_jsonld(lang))
         simple = {'about': pages_main.about, 'services': pages_services.services, 'family': pages_family.family,
                   'i130': pages_family.i130, 'hardship': pages_redesign.hardship, 'programs': pages_redesign.programs, 'qa': pages_redesign.qa, 'n400': pages_family.n400, 'i94': pages_family.i94, 'translation': pages_family.translation,
                   'student': pages_students.student, 'transfer': pages_students.transfer, 'withchild': pages_students.withchild,
@@ -637,8 +750,8 @@ def main():
                   'privacy': pages_contact.privacy, 'terms': pages_contact.terms, 'partners': pages_students.partners}
         for pid, fn in simple.items():
             page = fn(lang)
-            render(PAGES[pid][lang], lang, page, alt(pid, lang), _section_for(pid))
-        render(PAGES['contact'][lang], lang, pages_contact.contact(lang, BASE_URL), alt('contact', lang), 'contact')
+            render(PAGES[pid][lang], lang, page, alt(pid, lang), _section_for(pid), extra_head=org_jsonld() if pid == 'about' else '')
+        render(PAGES['contact'][lang], lang, pages_contact.contact(lang, BASE_URL), alt('contact', lang), 'contact', extra_head=org_jsonld())
         render(NEWS_BASE[lang], lang, news_index(lang, arts), NEWS_BASE['en' if lang == 'vi' else 'vi'], 'news')
         for c in NEWS_CAT_ORDER:
             pid = NEWS_CATS[c]['id']
@@ -660,16 +773,18 @@ def main():
     urls = []
     for path, lang, altp, noindex in PAGES_OUT:
         if noindex or path == '/404.html': continue
-        x = f'<url><loc>{xesc(BASE_URL + path)}</loc>'
+        lm = (PAGE_META.get(path) or {}).get('lastmod') or BUILD_DATE
+        x = f'<url><loc>{xesc(BASE_URL + path)}</loc><lastmod>{lm}</lastmod>'
         if altp:
             v, en = (path, altp) if lang == 'vi' else (altp, path)
-            x += f'<xhtml:link rel="alternate" hreflang="vi" href="{xesc(BASE_URL + v)}"/><xhtml:link rel="alternate" hreflang="en" href="{xesc(BASE_URL + en)}"/>'
+            x += f'<xhtml:link rel="alternate" hreflang="vi" href="{xesc(BASE_URL + v)}"/><xhtml:link rel="alternate" hreflang="en" href="{xesc(BASE_URL + en)}"/><xhtml:link rel="alternate" hreflang="x-default" href="{xesc(BASE_URL + v)}"/>'
         urls.append(x + '</url>')
     (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n')
     if NOINDEX_ALL:
         (OUT / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
     else:
         (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n')
+    write_llms(arts)
     print(f'pages: {len(PAGES_OUT)}  redirects: {len(rows)}  sitemap urls: {len(urls)}')
     print(f'config: BASE_PATH={BASE_PATH!r} BASE_URL={BASE_URL} CANONICAL_HOST={CANONICAL_HOST} WRITE_CNAME={WRITE_CNAME} WRITE_HTACCESS={WRITE_HTACCESS} NOINDEX_ALL={NOINDEX_ALL} OUT={OUT}')
 

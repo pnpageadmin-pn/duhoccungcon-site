@@ -75,3 +75,11 @@ info@duhoccungcon.com that must be confirmed once. After activation FormSubmit s
 `tools/pages_contact.py` (`FORMSUBMIT`) to hide the address from spammers. A "Send by email instead" mailto button is the fallback.
 
 See `OWNER-NOTES.md` for items that need the owner's input before launch.
+
+## Visa Bulletin table
+
+The family sponsorship page renders priority dates from `src/content/visa-bulletin.json`. See `src/content/VISA-BULLETIN-README.md` for the monthly update steps.
+
+## SEO/GEO check
+
+`OUT=<build dir> python3 tools/validate_seo.py` checks titles, descriptions, H1s, alt text, JSON-LD and content rules.

@@ -939,3 +939,59 @@ a.tel:hover{color:var(--red);text-decoration:underline}
 .topbar a.tel:hover,.foot-band a.tel:hover,.cta-band a.tel:hover{color:#f3c5cb;text-decoration:underline}
 .info-list b{font-size:.92rem;margin-bottom:.2em}
 .msg-pills{flex-wrap:nowrap}.msg-pills a{padding:.35em .7em;font-size:.78rem;white-space:nowrap}@media(max-width:420px){.msg-pills{flex-wrap:wrap}}
+
+/* ===== WB-4 ===== */
+/* inline phone numbers inside running text (footer compliance/legal line, prose) keep the sentence size */
+.legal-block a.tel,.disclaimer a.tel,p a.tel:not(.btn){font-size:inherit;font-weight:inherit;line-height:inherit}
+.legal-block a.tel{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* hero rotator: longer phrases wrap instead of overflowing */
+.rd-rot{white-space:normal}
+.rd-rotator{line-height:1.35;min-height:2.9em}
+@media(max-width:600px){.rd-rotator{min-height:4.2em}}
+/* contact card typography (t118u) */
+.contact-layout .card h3,.contact-layout .form-title{font-family:var(--f-head);font-weight:700;color:var(--navy);font-size:1.35rem;line-height:1.3;margin:0 0 .7em;letter-spacing:0}
+.contact-layout .form-title{font-size:1.5rem}
+.contact-aside .info-list li{gap:14px;padding:14px 0;align-items:flex-start}
+.contact-aside .info-list .ico{width:20px;height:20px;margin-top:2px;flex:none}
+.contact-aside .info-list b{display:block;font-family:var(--f-body);font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 .3em;line-height:1.35}
+.contact-aside .info-list a.tel,.contact-aside .info-list a[href^="mailto:"],.contact-aside .info-list li>div>a{font-family:var(--f-body);font-size:1.0625rem;font-weight:500;color:var(--navy);line-height:1.4;text-decoration:none}
+.contact-aside .info-list li>div{font-size:.95rem;line-height:1.5;color:var(--ink)}
+.contact-aside .msg-block{gap:14px;margin-top:4px}
+.contact-aside .msg-item{gap:8px}
+.contact-aside .msg-pills{gap:6px;flex-wrap:wrap}
+.contact-aside .msg-pills a{font-size:.8125rem;font-weight:500;padding:.38em .8em;gap:.4em}
+.contact-aside .msg-pills .ico{width:15px;height:15px;margin:0;color:var(--red)}
+.contact-layout .form>p.muted.small,.contact-layout .consent,.contact-layout .form-note{font-size:.875rem;line-height:1.55;color:var(--muted)}
+.contact-steps .process-ol li{font-size:.9375rem}
+/* reviews carousel */
+.rv-carousel{position:relative}
+.rv-viewport{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.rv-track{display:flex;gap:20px;align-items:stretch;will-change:transform}
+.rv-slide{flex:0 0 100%;scroll-snap-align:start;margin:0}
+@media(min-width:700px){.rv-slide{flex-basis:calc((100% - 20px)/2)}}
+@media(min-width:1000px){.rv-slide{flex-basis:calc((100% - 40px)/3)}}
+.rv-carousel.full .rv-slide{flex-basis:100%}
+@media(min-width:900px){.rv-carousel.full .rv-slide{flex-basis:calc((100% - 20px)/2)}}
+.rv-ready .rv-viewport{overflow:hidden;scroll-snap-type:none}
+.rv-controls{display:none;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+.rv-ready .rv-controls{display:flex}
+.rv-prev,.rv-next{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.rv-prev:hover,.rv-next:hover,.rv-prev:focus-visible,.rv-next:focus-visible{border-color:var(--red);color:var(--red)}
+.rv-dots{display:flex;gap:8px}
+.rv-dot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#c9cfdb;cursor:pointer}
+.rv-dot[aria-current="true"]{background:var(--red);width:24px;border-radius:999px}
+.rv-dot:focus-visible,.rv-prev:focus-visible,.rv-next:focus-visible{outline:3px solid rgba(0,40,104,.35);outline-offset:2px}
+/* hero subtitle (t-hero) */
+.rd-hero .rd-sublead{font-family:var(--f-body);font-size:clamp(1rem,1.5vw,1.15rem);font-weight:500;color:var(--muted);line-height:1.55;margin:-.2em 0 .8em;max-width:40em}
+/* article cover credit */
+.article-cover figcaption.credit{font-size:.78rem;color:var(--muted);text-align:right;margin-top:6px}
+/* family visa bulletin table */
+.vb-table{width:100%;border-collapse:collapse;margin:12px 0 8px;font-size:.95rem}
+.vb-table th,.vb-table td{border:1px solid var(--line);padding:.6em .75em;text-align:left;vertical-align:top}
+.vb-table thead th{background:#002868;color:#fff;font-weight:600}
+.vb-table tbody th{font-weight:700;color:var(--navy);white-space:nowrap}
+.vb-wrap{overflow-x:auto}
+.vb-note{font-size:.88rem;color:var(--muted)}
+.contact-aside .info-list li>div>a:not(.tel):not(.msg-pills a){font-weight:500;font-size:1.0625rem;color:var(--navy)}
+.contact-aside .info-list li>div>a.tel{font-weight:500}
+.radios label{white-space:nowrap}

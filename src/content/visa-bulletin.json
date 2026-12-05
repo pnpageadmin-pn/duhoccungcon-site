@@ -1,0 +1,13 @@
+{
+  "month": "2026-12",
+  "updated": "2026-12-05",
+  "source_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin/2027/visa-bulletin-for-december-2026.html",
+  "chargeability": "All Chargeability Areas Except Those Listed",
+  "categories": {
+    "F1": {"final_action": "22JAN21", "filing": "01FEB21"},
+    "F2A": {"final_action": "22NOV26", "filing": "C"},
+    "F2B": {"final_action": "22AUG20", "filing": "01SEP20"},
+    "F3": {"final_action": "22OCT15", "filing": "01NOV15"},
+    "F4": {"final_action": "22OCT12", "filing": "01NOV12"}
+  }
+}

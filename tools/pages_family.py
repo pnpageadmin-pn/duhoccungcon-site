@@ -61,6 +61,79 @@ def case_studies(lang):
     return f'<div class="related"><h2>{T("Câu chuyện và bài viết liên quan", "Related case studies and articles")}</h2><ul>{lis}</ul></div>'
 
 
+_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+_MONTHS_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+
+def vb_date(code, lang):
+    """'22JAN21' -> 22/01/2021 (vi) / Jan 22, 2021 (en); 'C' -> Hiện hành/Current; 'U' -> Chưa cấp số/Unavailable."""
+    import re as _re
+    c = (code or '').strip().upper()
+    if c == 'C':
+        return 'Hiện hành (C)' if lang == 'vi' else 'Current (C)'
+    if c == 'U':
+        return 'Chưa cấp số (U)' if lang == 'vi' else 'Unavailable (U)'
+    m = _re.fullmatch(r'(\d{2})([A-Z]{3})(\d{2})', c)
+    if not m:
+        raise ValueError(f'Bad Visa Bulletin date: {code!r}')
+    d, mon, y = int(m.group(1)), [x.upper() for x in _MONTHS].index(m.group(2)) + 1, 2000 + int(m.group(3))
+    return f'{d:02d}/{mon:02d}/{y}' if lang == 'vi' else f'{_MONTHS[mon - 1]} {d}, {y}'
+
+
+def load_bulletin():
+    import json as _json
+    return _json.load(open(ROOT / 'src/content/visa-bulletin.json'))
+
+
+def family_categories(lang):
+    T = (lambda a, b: a if lang == 'vi' else b)
+    rows = [
+        ('IR', T('Thân nhân trực hệ (Immediate Relatives)', 'Immediate relatives (IR)'), T('Công dân Hoa Kỳ', 'U.S. citizen'),
+         T('Vợ/chồng; con dưới 21 tuổi chưa kết hôn; cha mẹ (người bảo lãnh từ 21 tuổi trở lên). Không phải chờ lịch Visa Bulletin.',
+           'Spouse; unmarried child under 21; parent (petitioner age 21 or older). No Visa Bulletin wait.')),
+        ('F1', T('Diện ưu tiên thứ nhất', 'First preference'), T('Công dân Hoa Kỳ', 'U.S. citizen'),
+         T('Con độc thân từ 21 tuổi trở lên.', 'Unmarried sons and daughters age 21 or older.')),
+        ('F2A', T('Diện ưu tiên thứ hai (A)', 'Second preference (A)'), T('Thường trú nhân', 'Permanent resident'),
+         T('Vợ/chồng và con dưới 21 tuổi chưa kết hôn.', 'Spouse and unmarried children under 21.')),
+        ('F2B', T('Diện ưu tiên thứ hai (B)', 'Second preference (B)'), T('Thường trú nhân', 'Permanent resident'),
+         T('Con độc thân từ 21 tuổi trở lên.', 'Unmarried sons and daughters age 21 or older.')),
+        ('F3', T('Diện ưu tiên thứ ba', 'Third preference'), T('Công dân Hoa Kỳ', 'U.S. citizen'),
+         T('Con đã kết hôn.', 'Married sons and daughters.')),
+        ('F4', T('Diện ưu tiên thứ tư', 'Fourth preference'), T('Công dân Hoa Kỳ (từ 21 tuổi)', 'U.S. citizen (age 21 or older)'),
+         T('Anh chị em ruột.', 'Brothers and sisters.')),
+    ]
+    body = ''.join(f'<tr><th scope="row">{code}</th><td>{e(name)}</td><td>{e(pet)}</td><td>{e(ben)}</td></tr>' for code, name, pet, ben in rows)
+    return f'''<h2 id="cac-dien-bao-lanh">{T('Các diện bảo lãnh gia đình', 'Family-based sponsorship categories')}</h2>
+<p>{T('Hồ sơ bảo lãnh gia đình được chia theo mối quan hệ và tình trạng của người bảo lãnh. Thân nhân trực hệ (IR) của công dân Mỹ không phải chờ số visa; các diện ưu tiên F1, F2A, F2B, F3 và F4 phải chờ đến lượt theo ngày ưu tiên trên Visa Bulletin của Bộ Ngoại giao Hoa Kỳ.',
+      'Family petitions are grouped by relationship and by the petitioner’s status. Immediate relatives (IR) of U.S. citizens do not wait for a visa number; the F1, F2A, F2B, F3 and F4 preference categories wait their turn by priority date in the U.S. Department of State Visa Bulletin.')}</p>
+<div class="vb-wrap"><table class="vb-table">
+<thead><tr><th scope="col">{T('Diện', 'Category')}</th><th scope="col">{T('Tên diện', 'Name')}</th><th scope="col">{T('Người bảo lãnh', 'Petitioner')}</th><th scope="col">{T('Người được bảo lãnh', 'Beneficiary')}</th></tr></thead>
+<tbody>{body}</tbody></table></div>
+<p class="vb-note">{T('Thông tin mang tính tham khảo; điều kiện từng trường hợp theo hướng dẫn chính thức của USCIS và Bộ Ngoại giao Hoa Kỳ.', 'For reference only; eligibility in each case follows official USCIS and Department of State guidance.')}
+ <a href="{BULLETIN_URL}" target="_blank" rel="noopener">{T('Xem lịch Visa Bulletin chính thức của Bộ Ngoại giao Hoa Kỳ', 'See the official U.S. Department of State Visa Bulletin')} ↗</a></p>'''
+
+
+def bulletin_table(lang):
+    T = (lambda a, b: a if lang == 'vi' else b)
+    vb = load_bulletin()
+    y, m = vb['month'].split('-')
+    month_l = f'{int(m)}/{y}' if lang == 'vi' else f'{_MONTHS_FULL[int(m) - 1]} {y}'
+    cats = vb['categories']
+    rows = ''.join(f'<tr><th scope="row">{c}</th><td>{vb_date(cats[c]["final_action"], lang)}</td><td>{vb_date(cats[c]["filing"], lang)}</td></tr>'
+                   for c in ('F1', 'F2A', 'F2B', 'F3', 'F4'))
+    uy, um, ud = vb['updated'].split('-')
+    upd = f'{ud}/{um}/{uy}' if lang == 'vi' else f'{_MONTHS_FULL[int(um) - 1]} {int(ud)}, {uy}'
+    return f'''<h2 id="ngay-uu-tien">{T(f'Ngày ưu tiên theo Visa Bulletin tháng {month_l}', f'Priority dates from the {month_l} Visa Bulletin')}</h2>
+<p>{T('Bảng dưới đây lấy từ cột “All Chargeability Areas Except Those Listed” — cột áp dụng cho người sinh tại Việt Nam. Hồ sơ có ngày ưu tiên (priority date) sớm hơn ngày trong bảng là đã đến lượt; “Hiện hành” nghĩa là không phải chờ.',
+      'The table uses the “All Chargeability Areas Except Those Listed” column, which applies to people born in Vietnam. A case whose priority date is earlier than the date shown is current; “Current” means there is no wait.')}</p>
+<div class="vb-wrap"><table class="vb-table">
+<caption class="visually-hidden">{T(f'Ngày ưu tiên diện bảo lãnh gia đình, Visa Bulletin tháng {month_l}', f'Family-sponsored priority dates, {month_l} Visa Bulletin')}</caption>
+<thead><tr><th scope="col">{T('Diện', 'Category')}</th><th scope="col">{T('Ngày được duyệt (Final Action Dates)', 'Final Action Dates')}</th><th scope="col">{T('Ngày được nộp hồ sơ (Dates for Filing)', 'Dates for Filing')}</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+<p class="vb-note">{T(f'Nguồn: <a href="{e(vb["source_url"])}" target="_blank" rel="noopener">Visa Bulletin tháng {month_l} – Bộ Ngoại giao Hoa Kỳ</a>. Cập nhật ngày {upd}. Ngày ưu tiên thay đổi hằng tháng và chỉ mang tính tham khảo; vui lòng đối chiếu với Visa Bulletin chính thức và trang “When to File” của USCIS để biết bảng nào áp dụng cho hồ sơ điều chỉnh tình trạng.',
+      f'Source: <a href="{e(vb["source_url"])}" target="_blank" rel="noopener">{month_l} Visa Bulletin – U.S. Department of State</a>. Updated {upd}. Priority dates change monthly and are for reference only; please check the official Visa Bulletin and the USCIS “When to File” page to see which chart applies to adjustment of status.')}</p>'''
+
+
 def book_row(lang):
     return f'<p class="btn-row"><a class="btn btn-primary" href="{cta_href(lang)}">{e(cta_label(lang))}</a></p>'
 
@@ -71,8 +144,8 @@ def family(lang):
     h1 = T('Hỗ trợ chuẩn bị hồ sơ bảo lãnh thân nhân tại Mỹ',
            'Family sponsorship document preparation in the U.S.')
     lead = T(
-        'Đoàn tụ gia đình tại Hoa Kỳ là hành trình quan trọng đòi hỏi sự chính xác tuyệt đối về giấy tờ, biểu mẫu và tiến độ nộp hồ sơ. PN Immigration &amp; Education Services LLC (Du Học Cùng Con) cung cấp dịch vụ hỗ trợ chuẩn bị hồ sơ bảo lãnh thân nhân đi Mỹ trực tiếp tại Georgia, giúp công dân Mỹ và thường trú nhân sắp xếp, hoàn thiện bộ hồ sơ hành chính rõ ràng, tiết kiệm thời gian và hạn chế sai sót giấy tờ.',
-        'Reuniting a family in the United States is an important journey that demands complete accuracy in documents, forms, and filing timelines. PN Immigration &amp; Education Services LLC (Du Hoc Cung Con) provides family sponsorship document preparation support directly in Georgia, helping U.S. citizens and permanent residents organize and complete a clear administrative file — saving time and reducing paperwork errors.')
+        'Đoàn tụ gia đình tại Hoa Kỳ là hành trình quan trọng đòi hỏi sự chính xác tuyệt đối về giấy tờ, biểu mẫu và tiến độ nộp hồ sơ. PN Immigration &amp; Education Services LLC (Du Học Cùng Con) cung cấp dịch vụ hỗ trợ chuẩn bị hồ sơ bảo lãnh thân nhân đi Mỹ từ Georgia, làm việc trực tuyến với khách hàng trên khắp 50 tiểu bang, giúp công dân Mỹ và thường trú nhân sắp xếp, hoàn thiện bộ hồ sơ hành chính rõ ràng, tiết kiệm thời gian và hạn chế sai sót giấy tờ.',
+        'Reuniting a family in the United States is an important journey that demands complete accuracy in documents, forms, and filing timelines. PN Immigration &amp; Education Services LLC (Du Hoc Cung Con) provides family sponsorship document preparation support from Georgia, working online with clients in all 50 states, helping U.S. citizens and permanent residents organize and complete a clear administrative file — saving time and reducing paperwork errors.')
     intro = T(
         'Trang này giải thích các bước hành chính phổ biến khi bảo lãnh vợ/chồng, cha mẹ, con cái hoặc anh chị em: chuẩn bị Form I-130, các đơn đi kèm khi đủ điều kiện (như I-485 hoặc DS-260), và cách đặt lịch hẹn với chúng tôi để mở hồ sơ.',
         'This page explains the usual administrative steps when petitioning for a spouse, parent, child, or sibling: preparing Form I-130, related filings when eligible (such as I-485 or DS-260), and how to book an appointment with us to open a file.')
@@ -90,23 +163,8 @@ def family(lang):
 <li>{T('Đơn N-400 (nhập quốc tịch) và gia hạn lưu trú I-94 / I-539 khi thuộc phạm vi dịch vụ của chúng tôi.', 'Form N-400 (naturalization) and I-94 / I-539 extension-of-stay filings when they fall within our services.')}</li>
 <li>{T('Dịch thuật giấy tờ sang tiếng Anh theo yêu cầu nộp cho USCIS.', 'English translations of supporting documents as required for USCIS filings.')}</li>
 </ul>
-<h2>{T('Các diện bảo lãnh gia đình (thông tin công khai của USCIS)', 'Family-based categories (from public USCIS information)')}</h2>
-<p>{T('USCIS phân loại hồ sơ bảo lãnh gia đình theo mối quan hệ và tình trạng của người bảo lãnh (công dân Hoa Kỳ hoặc thường trú nhân hợp pháp). Bảng dưới đây chỉ mang tính định hướng; điều kiện từng trường hợp được xác định theo hướng dẫn chính thức trên uscis.gov.',
-      'USCIS classifies family petitions by the relationship and the petitioner’s status (U.S. citizen or lawful permanent resident). The table below is a general guide; eligibility in each case follows official instructions on uscis.gov.')}</p>
-<table class="data">
-<thead><tr><th>{T('Nhóm', 'Group')}</th><th>{T('Người bảo lãnh', 'Petitioner')}</th><th>{T('Người được bảo lãnh (ví dụ)', 'Examples of beneficiaries')}</th></tr></thead>
-<tbody>
-<tr><td>{T('Người thân trực hệ (Immediate relatives)', 'Immediate relatives')}</td>
-<td>{T('Công dân Hoa Kỳ', 'U.S. citizen')}</td>
-<td>{T('Vợ/chồng; con độc thân dưới 21 tuổi; cha mẹ (người bảo lãnh từ 21 tuổi trở lên).', 'Spouse; unmarried child under 21; parent (petitioner age 21 or older).')}</td></tr>
-<tr><td>{T('Diện ưu tiên gia đình (Family preference)', 'Family preference')}</td>
-<td>{T('Công dân Hoa Kỳ hoặc thường trú nhân, tùy diện', 'U.S. citizen or lawful permanent resident, depending on the category')}</td>
-<td>{T('Con đã trưởng thành hoặc đã kết hôn, anh chị em ruột của công dân (từ 21 tuổi), vợ/chồng và con độc thân của thường trú nhân.', 'Adult or married children, siblings of a U.S. citizen (age 21+), and the spouse or unmarried children of a permanent resident.')}</td></tr>
-</tbody>
-</table>
-<p class="muted">{T('Một số diện ưu tiên phải chờ số visa theo Visa Bulletin của Bộ Ngoại giao Hoa Kỳ.',
-                    'Some preference categories must wait for a visa number according to the Department of State Visa Bulletin.')}
- <a href="{BULLETIN_URL}" target="_blank" rel="noopener">{T('Xem Visa Bulletin', 'View the Visa Bulletin')} ↗</a></p>
+{family_categories(lang)}
+{bulletin_table(lang)}
 <h2>{T('Các bước hành chính thường gặp', 'Typical administrative steps')}</h2>
 <ol>
 <li>{T('Xác định mối quan hệ đủ điều kiện và tình trạng của người bảo lãnh.', 'Confirm the qualifying relationship and the petitioner’s status.')}</li>

@@ -60,9 +60,10 @@ def home(lang, latest_posts_html, featured_html=''):
     vi = lang == 'vi'
     hero = f'''<section class="rd-hero"><div class="wrap rd-hero-grid">
 <div class="rd-hero-copy">
-{eyebrow(T("Dịch vụ hỗ trợ Du Học Sinh tại Mỹ", "Support services for international students in the U.S."))}
-<h1>{T("Điểm đến tin cậy của du học sinh Việt tại Mỹ — và của cả gia đình", "The trusted home base for Vietnamese students in the U.S. — and their families")}</h1>
-<p class="rd-rotator"><span class="rd-rot-pre">{T("Đồng hành cùng bạn:", "We help with:")}</span> <span class="rd-rot" aria-hidden="true" data-words="{e(T("Chuyển trường kịp thời, đúng quy định|Reinstatement F-1|Work permit khi khó khăn tài chính|Học tập khó khăn, rớt môn|Bảo lãnh thẻ xanh|Tìm trường phù hợp", "Timely, compliant school transfers|F-1 reinstatement|Economic hardship work permits|Academic trouble & failed classes|Family green card sponsorship|Finding the right school"))}"><span class="rd-rot-txt">{T("Chuyển trường kịp thời, đúng quy định", "Timely, compliant school transfers")}</span></span><span class="visually-hidden">{T("Chuyển trường kịp thời, đúng quy định; Reinstatement F-1; Work permit khi khó khăn tài chính; Học tập khó khăn, rớt môn; Bảo lãnh thẻ xanh; Tìm trường phù hợp", "Timely, compliant school transfers; F-1 reinstatement; economic hardship work permits; academic trouble and failed classes; family green card sponsorship; finding the right school")}</span></p>
+{eyebrow(T("Hỗ trợ Du Học Sinh và bảo lãnh đoàn tụ thân nhân tại Mỹ", "Support for Vietnamese students and family reunification in the U.S."))}
+<h1>{T("Điểm đến tin cậy của Phụ huynh và Du Học Sinh Việt", "A trusted partner for Vietnamese parents and students")}</h1>
+<p class="rd-sublead">{T("Từ giảng đường Mỹ đến ngày gia đình đoàn tụ — chúng tôi luôn đồng hành cùng bạn.", "From American classrooms to the day your family reunites — we are with you every step.")}</p>
+<p class="rd-rotator"><span class="rd-rot-pre">{T("Đồng hành cùng bạn:", "We help with:")}</span> <span class="rd-rot" aria-hidden="true" data-words="{e(T("Chuyển trường kịp thời, đúng quy định|Reinstatement F-1|Bị cắt I-20/SEVIS: hỗ trợ làm việc với trường để khôi phục tình trạng F-1|Work permit khi khó khăn tài chính|Tìm chương trình phù hợp hơn khi chương trình hiện tại quá khó|Học phí quá cao: tìm trường có học phí phù hợp hơn|Bảo lãnh thẻ xanh|Tìm trường phù hợp", "Timely, compliant school transfers|F-1 reinstatement|I-20/SEVIS terminated: working with your school to restore F-1 status|Economic hardship work permits|A better-fit program when your current one is too difficult|Tuition too high: finding a school with more manageable tuition|Family green card sponsorship|Finding the right school"))}"><span class="rd-rot-txt">{T("Chuyển trường kịp thời, đúng quy định", "Timely, compliant school transfers")}</span></span><span class="visually-hidden">{T("Chuyển trường kịp thời, đúng quy định; Reinstatement F-1; Bị cắt I-20/SEVIS: hỗ trợ làm việc với trường để khôi phục tình trạng F-1; Work permit khi khó khăn tài chính; Tìm chương trình phù hợp hơn khi chương trình hiện tại quá khó; Học phí quá cao: tìm trường có học phí phù hợp hơn; Bảo lãnh thẻ xanh; Tìm trường phù hợp", "Timely, compliant school transfers; F-1 reinstatement; I-20/SEVIS terminated: working with your school to restore F-1 status; Economic hardship work permits; A better-fit program when your current one is too difficult; Tuition too high: finding a school with more manageable tuition; Family green card sponsorship; Finding the right school")}</span></p>
 <p class="rd-lead">{T('<strong class="rd-brand">Du Học Cùng Con | PN Immigration &amp; Education Services LLC</strong> – điểm tựa tin cậy của phụ huynh, du học sinh và các gia đình Việt tại Mỹ, đăng ký hoạt động tại bang Georgia, chúng tôi hỗ trợ đương đơn trên khắp 50 tiểu bang.',
   '<strong class="rd-brand">Du Hoc Cung Con | PN Immigration &amp; Education Services LLC</strong> – a trusted anchor for parents, international students and Vietnamese families in the U.S. Registered in the State of Georgia, we support applicants across all 50 states.')}</p>
 <p class="rd-sub">{T("Bằng sự am hiểu thực tế và tận tâm trong từng bộ hồ sơ, chúng tôi đồng hành cùng du học sinh tháo gỡ khó khăn để duy trì tình trạng F-1 hợp pháp đến ngày tốt nghiệp; đồng thời hỗ trợ chuẩn bị hồ sơ bảo lãnh di trú chuẩn xác, giúp các gia đình Việt sớm hiện thực hóa ước mơ đoàn tụ và an cư vững chắc trên đất Mỹ.",
@@ -207,7 +208,7 @@ def home(lang, latest_posts_html, featured_html=''):
 
     meet = f'''<section class="section alt"><div class="wrap rd-meet">
 <div class="rd-meet-photos"><figure class="rd-office">{pick("office-front", sizes="(min-width: 900px) 480px, 100vw")}<figcaption>{T("Văn phòng Du Học Cùng Con tại Georgia.", "Du Hoc Cung Con office in Georgia.")}</figcaption></figure></div>
-<div>{eyebrow(T("Người đồng hành", "Who you’ll work with"))}<h2>{T("Một văn phòng thật, một người sáng lập bạn có thể gặp", "A real office and a founder you can meet")}</h2>
+<div>{eyebrow(T("Người đồng hành", "Who you’ll work with"))}<h2>{T("Một công ty đăng ký tại Mỹ, một người sáng lập đồng hành cùng bạn", "A registered U.S. company and a founder who works with you")}</h2>
 <p>{T("Du Học Cùng Con do Phuong Nguyen (Sandy) sáng lập và đăng ký hoạt động tại Georgia. Mỗi hồ sơ được tìm hiểu kỹ để đưa ra hướng xử lý hành chính phù hợp với hoàn cảnh từng gia đình.", "Du Hoc Cung Con was founded by Phuong Nguyen (Sandy) and is registered in Georgia. Each file is reviewed carefully to find an administrative path that fits the family’s situation.")}</p>
 <p>{T("Chúng tôi trung thực về những gì có thể và không thể làm: không phải công ty luật, không bảo đảm kết quả, và luôn dẫn nguồn chính thức.", "We are honest about what we can and cannot do: we are not a law firm, we do not guarantee outcomes, and we always point to official sources.")}</p>
 <p class="sig">Phuong Nguyen (Sandy) – Founder</p>
@@ -225,7 +226,7 @@ def home(lang, latest_posts_html, featured_html=''):
     reviews = f'''<section class="section alt"><div class="wrap">
 <div class="center">{eyebrow(T("Khách hàng nói gì", "What clients say"))}<h2>{T("Niềm tin của các gia đình và du học sinh Việt", "Trusted by Vietnamese families and students")}</h2>
 <p><a class="fb-score" href="{C["fb"]}" target="_blank" rel="noopener">{icon("fb")} {T("Xem đánh giá trên Facebook", "Read reviews on Facebook")} ↗</a></p></div>
-<div class="is-spaced">{reviews_html(lang, 3)}</div>
+<div class="is-spaced">{reviews_carousel(lang, uid="rv-home")}</div>
 <p class="center is-spaced"><a class="btn btn-outline" href="{url("reviews", lang)}">{T("Xem thêm đánh giá", "More reviews")}</a></p>
 </div></section>'''
 
@@ -239,10 +240,10 @@ def home(lang, latest_posts_html, featured_html=''):
         T("Bắt đầu bằng một cuộc trò chuyện", "Start with a conversation"),
         T("Đặt lịch hẹn để chúng tôi hiểu tình huống của bạn và hướng dẫn bước tiếp theo một cách trung thực.", "Book an appointment so we can understand your situation and point you to an honest next step."))
     return {
-        'title': T('Du Học Cùng Con – Điểm đến tin cậy của Du Học Sinh Việt tại Mỹ | PN Immigration & Education Services',
-                   'Du Hoc Cung Con – Trusted Support for Vietnamese Students in the U.S. | PN Immigration & Education Services'),
-        'desc': T('Du Học Cùng Con | PN Immigration & Education Services – điểm tựa tin cậy của phụ huynh, du học sinh, gia đình Việt tại Mỹ; đăng ký tại Georgia, hỗ trợ 50 tiểu bang.',
-                  'Du Hoc Cung Con | PN Immigration & Education Services – a trusted anchor for Vietnamese parents, students and families in the U.S. Georgia-registered, all 50 states.'),
+        'title': T('Hỗ trợ Du Học Sinh & bảo lãnh thân nhân tại Mỹ | Du Học Cùng Con',
+                   'U.S. Student Support & Family Sponsorship | Du Hoc Cung Con'),
+        'desc': T('Điểm đến tin cậy của phụ huynh và Du Học Sinh Việt tại Mỹ: hỗ trợ du học sinh F-1 và chuẩn bị hồ sơ bảo lãnh đoàn tụ thân nhân, trực tuyến khắp 50 tiểu bang.',
+                  'A trusted partner for Vietnamese parents and students in the U.S.: F-1 student support and family reunification petition preparation, online in all 50 states.'),
         'body': body, 'og': PICKS['founder']}
 
 

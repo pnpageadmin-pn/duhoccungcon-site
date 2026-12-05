@@ -6,6 +6,8 @@ DirectorySlash On
 Options -Indexes -MultiViews
 ErrorDocument 404 /404.html
 
+# Staging (.us) only: keep the whole site out of search results
+{{ROBOTS_HEADER}}
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteBase /
