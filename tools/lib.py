@@ -76,7 +76,7 @@ C = {
 }
 
 FORMS = [  # existing Google Forms from the old Contact page
-    ('🎓', 'F-1 Visa & Admissions', {'vi': 'Nộp đơn I-20 & du học F-1', 'en': 'I-20 application & student visa'}, 'https://forms.gle/FktL9mHoodqykVJz7'),
+    ('🎓', 'F-1 Visa & Admissions', {'vi': 'Nộp đơn I-20 (sinh viên đang ở Mỹ)', 'en': 'I-20 application (students in the U.S.)'}, 'https://forms.gle/FktL9mHoodqykVJz7'),
     ('🏛️', 'Family Based Petitions', {'vi': 'Bảo lãnh gia đình, kết hôn', 'en': 'Relative & marriage green cards'}, 'https://forms.gle/GEGJgMyrAuY3cin16'),
     ('🔄', 'School Transfer Form', {'vi': 'Chuyển trường & SEVIS', 'en': 'Institution & SEVIS transfers'}, 'https://forms.gle/Nw2ReNLsqHiLtrz37'),
     ('🛡️', 'F-1 Reinstatement', {'vi': 'Khôi phục visa & gia hạn I-20', 'en': 'Restoring status & I-20 extension'}, 'https://forms.gle/FktL9mHoodqykVJz7'),

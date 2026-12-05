@@ -29,10 +29,10 @@ def student(lang):
     ]
     toc = ''.join(f'<li><a href="#{a}">{e(t)}</a></li>' for a, t, f, _ in blocks)
     body = hero(lang, T('Dịch vụ hỗ trợ du học sinh quốc tế tại Mỹ', 'Support services for international students in the U.S.'),
-                geo_line(lang),
+                T('Hành trình du học tại Hoa Kỳ không chỉ dừng lại ở tấm vé máy bay, mà là cả quá trình thích nghi và duy trì tình trạng học tập hợp pháp nơi đất khách. Với đội ngũ làm việc trực tiếp tại Atlanta và Norcross, Georgia, PN Immigration &amp; Education Services LLC (Du Học Cùng Con) cung cấp dịch vụ hỗ trợ du học sinh tại Mỹ toàn diện — đồng hành cùng sinh viên quốc tế và phụ huynh Việt Nam từ thủ tục hồ sơ học vụ, chuyển trường SEVIS cho đến ổn định đời sống thực tế tại Hoa Kỳ.', 'Studying in the United States doesn’t end with a plane ticket — it is a whole process of adapting and maintaining lawful student status far from home. With a team working directly in Atlanta and Norcross, Georgia, PN Immigration &amp; Education Services LLC (Du Hoc Cung Con) provides comprehensive support services for international students in the U.S. — walking alongside international students and Vietnamese parents from academic paperwork and SEVIS school transfers to settling into everyday life in the United States.'),
                 [(T('Hỗ trợ du học sinh', 'Student services'), None)])
     WORK_H = [T('Các diện làm việc', 'Employment categories'), H4[1], H4[2]]
-    body += sec(f'''<p class="notice blue"><strong>{T("Phạm vi hỗ trợ:", "Service scope:")}</strong> {T("Các dịch vụ hỗ trợ Du Học Sinh tại Mỹ của chúng tôi áp dụng cho sinh viên Việt Nam và đương đơn đang sinh sống hợp pháp tại Hoa Kỳ. Chúng tôi không tiếp nhận hồ sơ xin visa du học ban đầu nộp từ Việt Nam hoặc ngoài nước Mỹ.", "Our student services apply to Vietnamese students and applicants currently residing lawfully in the United States. We do not accept initial student visa applications submitted from Vietnam or outside the U.S.")}</p>
+    body += sec(f'''<div class="scope-notice" role="note"><span class="scope-ico" aria-hidden="true">ⓘ</span><p><strong>{T("Phạm vi hỗ trợ dịch vụ:", "Service scope:")}</strong> {T("Các dịch vụ dành cho Du học sinh của chúng tôi chỉ áp dụng cho sinh viên Việt Nam và đương đơn đang sinh sống hợp pháp tại Hoa Kỳ. Chúng tôi không tiếp nhận hồ sơ xin visa du học ban đầu nộp từ Việt Nam hoặc ngoài nước Mỹ.", "Our student services apply only to Vietnamese students and applicants currently living lawfully in the United States. We do not accept initial student visa applications filed from Vietnam or from outside the U.S.")}</p></div>
 <ul class="toc">{toc}</ul>''' + ''.join(svc_block(a, t, f, list(zip(WORK_H if a == 'work' else H4, cols))) for a, t, f, cols in blocks))
 
     body += sec(f'''<div class="split"><div><h2>{T("Mạng lưới đối tác giáo dục tại Hoa Kỳ", "Our education partner network")}</h2>
@@ -288,8 +288,8 @@ def withchild(lang):
 <li>{T('Tăng cơ hội phát triển nghề nghiệp và hội nhập quốc tế của phụ huynh.', 'Widen the parent’s professional development and international experience.')}</li>
 </ul>
 <h2>{T('Học thạc sĩ, tiến sĩ và hồ sơ visa', 'Master’s or doctoral study and the visa file')}</h2>
-<p>{T('Đối với phụ huynh muốn học lên cao, nội dung hiện có của chúng tôi nêu rằng đăng ký chương trình Thạc sĩ (Master) hoặc Tiến sĩ (PhD/Doctor) thường thể hiện mục tiêu học tập rõ ràng, kế hoạch phát triển nghề nghiệp lâu dài, và hồ sơ có tính thuyết phục hơn so với một số chương trình ngắn hạn. Đây là yếu tố được đề cập khi chuẩn bị hồ sơ xin visa du học — không phải cam kết đậu visa.',
-      'For parents who want to pursue graduate study, our existing information notes that a master’s or doctoral program often shows a clear academic goal, a longer-term career plan, and a more substantive file than some shorter programs. That is a point we raise when preparing a student-visa file — not a promise that a visa will be issued.')}</p>
+<p>{T('Đối với phụ huynh muốn học lên cao, nội dung hiện có của chúng tôi nêu rằng đăng ký chương trình Thạc sĩ (Master) hoặc Tiến sĩ (PhD/Doctor) thường thể hiện mục tiêu học tập rõ ràng, kế hoạch phát triển nghề nghiệp lâu dài, và hồ sơ có tính thuyết phục hơn so với một số chương trình ngắn hạn. Đây là yếu tố nhà trường và cơ quan xét duyệt thường xem xét — không phải cam kết kết quả.',
+      'For parents who want to pursue graduate study, our existing information notes that a master’s or doctoral program often shows a clear academic goal, a longer-term career plan, and a more substantive file than some shorter programs. Schools and reviewing authorities often consider this — it is not a promise of any outcome.')}</p>
 <h2>{T('Cơ hội sau khi hoàn thành chương trình', 'After the parent completes the program')}</h2>
 <ul>
 <li>{T('Mở rộng mạng lưới quan hệ quốc tế.', 'A wider international network.')}</li>
@@ -299,9 +299,9 @@ def withchild(lang):
 <h2>{T('Du Học Cùng Con hỗ trợ những gì', 'How Du Hoc Cung Con can help')}</h2>
 <ul>
 <li>{T('Tư vấn chọn trường phù hợp cho cả phụ huynh và học sinh.', 'School-selection guidance for both the parent and the student.')}</li>
-<li>{T('Hỗ trợ hồ sơ nhập học và giấy tờ xin visa tại lãnh sự quán.', 'Admissions paperwork and documents for a consular visa application.')}</li>
+<li>{T('Hỗ trợ hồ sơ nhập học với trường tại Mỹ cho gia đình đang sinh sống hợp pháp tại Hoa Kỳ (không tiếp nhận hồ sơ xin visa du học ban đầu từ Việt Nam).', 'Admissions paperwork with U.S. schools for families already living lawfully in the U.S. (we do not handle initial student visa applications from Vietnam).')}</li>
 <li>{T('Định hướng lộ trình học tập rõ ràng.', 'A clear outline of the study path.')}</li>
-<li>{T('Đồng hành các thủ tục hành chính trước, trong và sau khi đến Mỹ.', 'Administrative support before, during, and after arrival in the United States.')}</li>
+<li>{T('Đồng hành các thủ tục hành chính trong thời gian gia đình học tập và sinh sống tại Hoa Kỳ.', 'Administrative support while the family studies and lives in the United States.')}</li>
 </ul>
 <p>{T('Xem thêm câu chuyện liên quan:', 'Related articles:')}
  <a href="{NEWS_BASE[lang] + ('cha-me-hoc-thac-si-con-hoc-truong-cong-lap-den-lop-12' if vi else 'parents-earn-a-masters-degree-while-children-attend-us-public-school') + '/'}">{T('Cha mẹ học thạc sĩ, con học trường công lập đến lớp 12', 'Parents pursue master’s degrees; children attend public school through 12th grade')}</a>;

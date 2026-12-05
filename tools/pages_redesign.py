@@ -89,8 +89,8 @@ def home(lang, latest_posts_html, featured_html=''):
     parents = [T("Hiểu rõ tình trạng F-1 của con: I-20, SEVIS, điều gì giúp con giữ tình trạng hợp lệ.", "Understand your child’s F-1 status: the I-20, SEVIS, and what keeps status valid."),
                T("Chọn chương trình phù hợp ngân sách và lộ trình — học phí luôn được ghi rõ là tham khảo.", "Pick programs that fit your budget and goals — tuition is always marked as reference only."),
                T("Có người nói tiếng Việt ở Mỹ khi con cần hỗ trợ giấy tờ gấp.", "A Vietnamese-speaking contact in the U.S. when paperwork becomes urgent."),
-               T("Tìm hiểu hướng du học cùng con nếu cả gia đình muốn sang Mỹ.", "Explore studying together if the whole family wants to come.")]
-    students = [T("Tìm trường, xin I-20, chuyển trường SEVIS đúng hạn.", "Find a school, get an I-20, transfer your SEVIS record on time."),
+               T("Con đã ở Mỹ? Chúng tôi hỗ trợ ngay tại Hoa Kỳ — không tiếp nhận hồ sơ xin visa du học ban đầu từ Việt Nam.", "Child already in the U.S.? We help right here — we do not handle initial student visa applications from Vietnam.")]
+    students = [T("Đang ở Mỹ: tìm chương trình mới, chuyển bậc học, chuyển trường SEVIS đúng hạn.", "Already in the U.S.: find a new program, move up a level, transfer your SEVIS record on time."),
                 T("Bị chấm dứt SEVIS? Tìm hiểu hồ sơ khôi phục tình trạng F-1 (I-539).", "SEVIS terminated? Learn about the F-1 reinstatement filing (I-539)."),
                 T("Gặp biến cố tài chính? Tìm hiểu giấy phép làm việc do khó khăn kinh tế nghiêm trọng.", "Facing a financial shock? Learn about the severe economic hardship work permit."),
                 T("Sau này cần bảo lãnh người thân hoặc thẻ xanh — vẫn cùng một đầu mối.", "Later need a family petition or green card — the same point of contact.")]
@@ -154,7 +154,7 @@ def home(lang, latest_posts_html, featured_html=''):
 
     steps_ = [
         ('1', T("Chọn chương trình & tìm trường", "Choose a program & find a school"),
-         T("ESL, cao đẳng, đại học, sau đại học, trung học — chọn trường được SEVP chứng nhận, phù hợp lộ trình và ngân sách. Hỗ trợ hồ sơ nhập học và I-20.", "ESL, college, university, graduate, high school — SEVP-certified schools that fit your path and budget. Help with admissions and the I-20."),
+         T("Dành cho du học sinh đang ở Mỹ: chọn chương trình mới, chuyển bậc (ESL lên cao đẳng, đại học, sau đại học) hoặc trường phù hợp hơn — trường được SEVP chứng nhận, hợp lộ trình và ngân sách.", "For students already in the U.S.: a new program, a move up (ESL to college, university, graduate) or a better-fit school — SEVP-certified, matched to your path and budget."),
          url('programs', lang), T("Chương trình học", "Programs")),
         ('2', T("Chuyển trường F-1", "F-1 school transfer"),
          T("Phối hợp với trường cũ và trường mới để chuyển hồ sơ SEVIS đúng hạn, theo quy định hiện hành.", "Coordinate with both schools so your SEVIS record transfers on time, under the current rules."),
@@ -380,6 +380,8 @@ def programs(lang):
 def qa_groups(lang):
     T = _T(lang)
     status = [
+        (T('Du Học Cùng Con có nhận hồ sơ xin visa du học từ Việt Nam không?', 'Does Du Hoc Cung Con handle student visa applications from Vietnam?'),
+         T('Không. Các dịch vụ dành cho Du học sinh của chúng tôi chỉ áp dụng cho sinh viên Việt Nam và đương đơn đang sinh sống hợp pháp tại Hoa Kỳ. Chúng tôi không tiếp nhận hồ sơ xin visa du học ban đầu nộp từ Việt Nam hoặc ngoài nước Mỹ. Phụ huynh ở Việt Nam vẫn có thể đặt lịch hẹn khi con đã đang học tại Mỹ.', 'No. Our student services apply only to Vietnamese students and applicants currently living lawfully in the United States. We do not accept initial student visa applications filed from Vietnam or from outside the U.S. Parents in Vietnam are welcome to book an appointment once their child is already studying in the U.S.')),
         (T('Visa F-1 và tình trạng F-1 khác nhau thế nào?', 'How is an F-1 visa different from F-1 status?'),
          T('Visa là giấy tờ dán trong hộ chiếu để xin nhập cảnh Mỹ. Tình trạng (status) là tư cách bạn đang có khi ở trong Mỹ, ghi nhận qua I-94 và hồ sơ SEVIS. Visa hết hạn khi đang ở Mỹ không tự động làm bạn mất tình trạng, nhưng nếu ra khỏi Mỹ thì thường cần visa còn hạn để quay lại.',
            'The visa is the stamp in your passport used to request entry to the U.S. Status is your legal standing while inside the U.S., recorded through your I-94 and SEVIS record. A visa expiring while you are in the U.S. does not by itself end your status, but you usually need a valid visa to re-enter after travel.')),
