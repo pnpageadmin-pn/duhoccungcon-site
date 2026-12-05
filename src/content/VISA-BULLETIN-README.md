@@ -32,6 +32,6 @@ Rules for the monthly routine:
   Jan 1, 2017 (EN); `C` shows "Hiện hành" / "Current".
 * Never guess a value. If the official page cannot be read, leave the file
   unchanged. Cross-check: the USCIS "When to File" page repeats the filing chart.
-* Then rebuild and deploy (from `main`, after committing the JSON change):
-  `./tools/deploy_com.sh` for production duhoccungcon.com, and
-  `./tools/deploy_hostinger.sh` for the .us staging site while it still exists.
+* Then rebuild and deploy the production site (from `main`, after committing
+  the JSON change): `./tools/deploy_com.sh` only. duhoccungcon.us is a
+  permanent 301 to https://www.duhoccungcon.com and does not need a content deploy.
