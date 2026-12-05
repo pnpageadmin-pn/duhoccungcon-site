@@ -152,14 +152,14 @@ def tei(lang):
 
 def reviews(lang):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
-    body = hero(lang, T('Đánh giá từ khách hàng', 'Client reviews'), T('Sự an tâm của phụ huynh và sự vững vàng của sinh viên quốc tế tại Hoa Kỳ là thước đo giá trị lớn nhất của chúng tôi.', 'The peace of mind of parents and the confidence of international students in the U.S. are our most important measures of success.'), [(T('Đánh giá', 'Reviews'), None)])
+    body = hero(lang, T('Đánh giá từ khách hàng', 'Client reviews'), T('Sự an tâm của phụ huynh và sự vững vàng của sinh viên quốc tế tại Hoa Kỳ là thước đo giá trị lớn nhất của PN Immigration &amp; Education Services LLC (Du Học Cùng Con). Dưới đây là những chia sẻ, đánh giá Du Học Cùng Con thực tế từ các bạn du học sinh và gia đình đã trực tiếp sử dụng dịch vụ hỗ trợ học vụ tại Mỹ, chuyển trường SEVIS và chuẩn bị hồ sơ di trú cùng đội ngũ của chúng tôi tại Georgia.', 'Parents’ peace of mind and the steady footing of international students in the United States are the truest measure of value for PN Immigration &amp; Education Services LLC (Du Hoc Cung Con). Below are real reviews of Du Hoc Cung Con from international students and families who worked directly with our Georgia-based team on academic support in the U.S., SEVIS school transfers, and immigration document preparation.'), [(T('Đánh giá', 'Reviews'), None)])
     body += sec(f'''<div class="center"><p class="lead">{T("Toàn bộ đánh giá dưới đây được khách hàng thực tế đăng công khai trên trang Facebook chính thức của Du Học Cùng Con sau khi hoàn thành dịch vụ.", "All reviews below were posted publicly by real clients on the official Du Hoc Cung Con Facebook page after completing their services.")}</p>
 <p><a class="fb-score" href="{C["fb"]}" target="_blank" rel="noopener">{icon("fb")} Facebook <span class="stars">★★★★★</span></a></p></div>
 <div style="margin-top:28px">{reviews_html(lang, 5, full=True)}</div>
 <p class="center" style="margin-top:28px"><a class="btn btn-outline" href="{C["fb"]}" target="_blank" rel="noopener">{icon("fb")} {T("Viết đánh giá trên Facebook ↗", "Leave a review on Facebook ↗")}</a></p>''', 'alt')
     body += cta_band(lang)
     return {'title': T('Đánh giá Du Học Cùng Con | Cảm nhận thực tế từ khách hàng', 'Du Hoc Cung Con Reviews | Real Client Testimonials'),
-            'desc': T('Đánh giá thực tế về Du Học Cùng Con (PN Immigration & Education Services) từ phụ huynh và du học sinh đã được hỗ trợ học vụ, chuyển trường và hồ sơ di trú tại Mỹ.', 'Real reviews of Du Hoc Cung Con (PN Immigration & Education Services) from students and families helped with SEVIS transfers and U.S. immigration filings.'),
+            'desc': T('Đánh giá thực tế về Du Học Cùng Con từ du học sinh và gia đình đã được hỗ trợ học vụ tại Mỹ, chuyển trường SEVIS và chuẩn bị hồ sơ di trú cùng đội ngũ tại Georgia.', 'Real reviews of Du Hoc Cung Con (PN Immigration & Education Services) from students and families helped with SEVIS transfers and U.S. immigration filings.'),
             'body': body}
 
 
