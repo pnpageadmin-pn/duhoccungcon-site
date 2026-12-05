@@ -47,8 +47,8 @@ def contact(lang, base_url):
 <li>{icon("pin")}<div><b>{T("Địa chỉ đăng ký kinh doanh (Hoa Kỳ)", "Principal office (USA)")}</b>{C["addr1"]}, {C["addr2"]}</div></li>
 <li>{icon("pin")}<div><b>{T("Văn phòng liên hệ tại Việt Nam", "VN partner office")}</b>{C["vn_office"]}</div></li>
 <li>{icon("fb")}<div><b>Facebook</b><a href="{C["fb"]}" target="_blank" rel="noopener">facebook.com/duhoccungcon.us</a></div></li>
-</ul></div>
-<div class="card" class="is-spaced"><h3>{T("Sau khi gửi biểu mẫu", "What happens next")}</h3><ol class="process-ol">
+</ul></div>'''
+    steps = f'''<div class="card contact-steps"><h3>{T("Sau khi gửi biểu mẫu", "What happens next")}</h3><ol class="process-ol">
 <li><strong>{T("Tiếp nhận:", "Intake:")}</strong> {T("thông tin của bạn được chuyển tới đội ngũ PN.", "your details reach the PN team.")}</li>
 <li><strong>{T("Rà soát chuyên môn:", "Review:")}</strong> {T("đánh giá thông tin theo tiêu chuẩn USCIS hoặc quy định tuyển sinh của trường.", "your information is reviewed against USCIS standards or the admissions requirements of your target school.")}</li>
 <li><strong>{T("Liên hệ trực tiếp:", "Direct contact:")}</strong> {T("PN sẽ xếp lịch gọi điện hoặc gặp trực tuyến để trao đổi lộ trình chi tiết.", "PN schedules a call or online meeting to discuss your detailed roadmap.")}</li></ol></div>'''
@@ -57,7 +57,7 @@ def contact(lang, base_url):
                 geo_line(lang),
                 [(T('Liên hệ', 'Contact'), None)])
     office_fig = f'<figure class="contact-office">{pick("office-front", sizes="(min-width: 960px) 420px, 100vw", eager=True)}<figcaption>{T("Văn phòng Du Học Cùng Con tại Georgia.", "Du Hoc Cung Con office in Georgia.")}</figcaption></figure>'
-    body += sec(f'<div class="contact-layout"><div id="tu-van">{form}</div><aside class="contact-aside">{office_fig}{info}</aside></div>', id='dat-lich-hen')
+    body += sec(f'<div class="contact-layout"><div id="tu-van" class="contact-main">{form}{steps}</div><aside class="contact-aside">{office_fig}{info}</aside></div>', id='dat-lich-hen')
     body += sec(f'''<h2>{T("Mở hồ sơ theo dịch vụ", "Open a case by service")}</h2>
 <p class="muted">{T("Chọn đúng biểu mẫu Google Form cho dịch vụ của bạn. Các câu hỏi chuyên sâu sẽ hiển thị để bạn điền thông tin chính xác; bạn sẽ nhận email tóm tắt nội dung đã gửi.", "Pick the Google Form for your service. Detailed questions will appear so you can provide accurate information, and you’ll receive an email summary of your answers.")}</p>
 <div class="forms-grid is-spaced">{cards}</div>''', 'alt', id='bieu-mau')

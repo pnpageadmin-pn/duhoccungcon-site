@@ -62,9 +62,11 @@ def home(lang, latest_posts_html, featured_html=''):
 <div class="rd-hero-copy">
 {eyebrow(T("Dịch vụ hỗ trợ Du Học Sinh tại Mỹ", "Support services for international students in the U.S."))}
 <h1>{T("Điểm đến tin cậy của du học sinh Việt tại Mỹ — và của cả gia đình", "The trusted home base for Vietnamese students in the U.S. — and their families")}</h1>
-<p class="rd-lead">{e(geo_line(lang))}</p>
-<p>{T("Từ chọn chương trình, tìm trường, chuyển trường, khôi phục tình trạng F-1, giấy phép làm việc khi gặp khó khăn tài chính, đến hồ sơ bảo lãnh và thẻ xanh khi gia đình có nhu cầu — một đầu mối, nói tiếng Việt, ngay tại Mỹ.",
-       "From choosing a program and finding a school to F-1 transfers, reinstatement, a work permit after severe economic hardship, and later family sponsorship or a green card — one Vietnamese-speaking point of contact, right here in the U.S.")}</p>
+<p class="rd-rotator"><span class="rd-rot-pre">{T("Đồng hành cùng bạn:", "We help with:")}</span> <span class="rd-rot" aria-hidden="true" data-words="{e(T("Chuyển trường kịp thời, đúng quy định|Reinstatement F-1|Work permit khi khó khăn tài chính|Học tập khó khăn, rớt môn|Bảo lãnh thẻ xanh|Tìm trường phù hợp", "Timely, compliant school transfers|F-1 reinstatement|Economic hardship work permits|Academic trouble & failed classes|Family green card sponsorship|Finding the right school"))}"><span class="rd-rot-txt">{T("Chuyển trường kịp thời, đúng quy định", "Timely, compliant school transfers")}</span></span><span class="visually-hidden">{T("Chuyển trường kịp thời, đúng quy định; Reinstatement F-1; Work permit khi khó khăn tài chính; Học tập khó khăn, rớt môn; Bảo lãnh thẻ xanh; Tìm trường phù hợp", "Timely, compliant school transfers; F-1 reinstatement; economic hardship work permits; academic trouble and failed classes; family green card sponsorship; finding the right school")}</span></p>
+<p class="rd-lead">{T('<strong class="rd-brand">Du Học Cùng Con | PN Immigration &amp; Education Services LLC</strong> – điểm tựa tin cậy của phụ huynh, du học sinh và các gia đình Việt tại Mỹ, đăng ký hoạt động tại bang Georgia, chúng tôi hỗ trợ đương đơn trên khắp 50 tiểu bang.',
+  '<strong class="rd-brand">Du Hoc Cung Con | PN Immigration &amp; Education Services LLC</strong> – a trusted anchor for parents, international students and Vietnamese families in the U.S. Registered in the State of Georgia, we support applicants across all 50 states.')}</p>
+<p class="rd-sub">{T("Bằng sự am hiểu thực tế và tận tâm trong từng bộ hồ sơ, chúng tôi đồng hành cùng du học sinh tháo gỡ khó khăn để duy trì tình trạng F-1 hợp pháp đến ngày tốt nghiệp; đồng thời hỗ trợ chuẩn bị hồ sơ bảo lãnh di trú chuẩn xác, giúp các gia đình Việt sớm hiện thực hóa ước mơ đoàn tụ và an cư vững chắc trên đất Mỹ.",
+  "With hands-on understanding and genuine care for every file, we walk alongside students as they work through difficulties to maintain lawful F-1 status all the way to graduation, and we help prepare accurate family immigration petitions so Vietnamese families can sooner realize their dream of reuniting and settling securely in America.")}</p>
 <div class="btn-row">{book_btn(lang)}<a class="btn btn-outline" href="#hanh-trinh">{T("Xem hành trình du học sinh", "See the student journey")}</a></div>
 <div class="rd-audience-chips"><a href="#phu-huynh">{T("Dành cho phụ huynh", "For parents")}</a><a href="#du-hoc-sinh">{T("Dành cho du học sinh", "For students")}</a><a href="{url("qa", lang)}">{T("Hỏi đáp visa & giấy phép đi làm", "Visa & work-permit Q&A")}</a></div>
 </div>
@@ -76,6 +78,13 @@ def home(lang, latest_posts_html, featured_html=''):
 </div>
 </div>
 <div class="wrap">{trust_strip(lang)}</div></section>'''
+    ticks = [T("Visa hết hạn ≠ mất tình trạng", "Expired visa ≠ lost status"), T("Out of status? Tìm hiểu hướng xử lý", "Out of status? Know your options"),
+             T("Rớt môn — gặp DSO sớm", "Failed a class? See your DSO early"), T("Chuyển trường đúng hạn SEVIS", "On-time SEVIS transfers"),
+             T("I-765 (c)(3)(iii) khi khó khăn tài chính", "I-765 (c)(3)(iii) for economic hardship"), "CPT · OPT · STEM OPT",
+             T("I-130 · I-485 khi gia đình có nhu cầu", "I-130 · I-485 when your family needs it"), T("Hỗ trợ bằng tiếng Việt", "Support in Vietnamese")]
+    _ti = ''.join(f'<li>{e(x)}</li>' for x in ticks)
+    ticker = f'<div class="rd-ticker" role="region" aria-label="{T("Chủ đề hỗ trợ", "Support topics")}"><div class="rd-ticker-track"><ul>{_ti}</ul><ul aria-hidden="true">{_ti}</ul></div></div>'
+
 
     parents = [T("Hiểu rõ tình trạng F-1 của con: I-20, SEVIS, điều gì giúp con giữ tình trạng hợp lệ.", "Understand your child’s F-1 status: the I-20, SEVIS, and what keeps status valid."),
                T("Chọn chương trình phù hợp ngân sách và lộ trình — học phí luôn được ghi rõ là tham khảo.", "Pick programs that fit your budget and goals — tuition is always marked as reference only."),
@@ -95,6 +104,53 @@ def home(lang, latest_posts_html, featured_html=''):
 <h3>{T("Có người hiểu hồ sơ của bạn", "Someone who understands your file")}</h3>{checks(students)}
 <div class="btn-row"><a class="btn btn-outline" href="{url("student", lang)}">{T("Hỗ trợ du học sinh", "Student services")}</a><a class="btn btn-link" href="{url("qa", lang)}">{T("Hỏi đáp nhanh →", "Quick Q&A →")}</a></div></article>
 </div></div></section>'''
+
+
+    sols = [
+        ('visa', T("Visa hết hạn khi đang học", "Visa expired while studying"),
+         T("Visa (con dấu trong hộ chiếu) chỉ dùng để xin nhập cảnh. Nếu bạn vẫn học đúng quy định, I-20 còn hiệu lực, SEVIS đang Active và I-94 hợp lệ, visa hết hạn khi đang ở Mỹ là chuyện bình thường — không làm mất tình trạng F-1.",
+           "The visa stamp is only for requesting entry. If you are studying as required, your I-20 is valid, SEVIS is Active and your I-94 is valid, a visa expiring while you are in the U.S. is normal — it does not end your F-1 status."),
+         [T("Kiểm tra I-20, I-94 và tình trạng SEVIS cùng DSO.", "Check your I-20, I-94 and SEVIS status with your DSO."),
+          T("Nếu định về Việt Nam rồi quay lại, chuẩn bị hồ sơ xin visa F-1 mới tại lãnh sự trước chuyến đi.", "If you plan to travel and return, prepare a new F-1 visa application at a consulate before the trip."),
+          T("Theo dõi ngày kết thúc chương trình trên I-20 để gia hạn kịp thời.", "Watch the program end date on your I-20 so you can extend in time.")],
+         url('qa', lang) + '#kho-khan-giai-phap', T("Đọc giải đáp", "Read the answer")),
+        ('status', T("Out of status, SEVIS bị chấm dứt", "Out of status / SEVIS terminated"),
+         T("Đừng hoảng — nhưng hãy hành động sớm. Thời gian kể từ khi mất tình trạng ảnh hưởng trực tiếp đến lựa chọn của bạn.",
+           "Don’t panic — but act early. How long you have been out of status directly affects your options."),
+         [T("Xác định lý do và ngày SEVIS bị chấm dứt.", "Pin down why and when SEVIS was terminated."),
+          T("Khôi phục tình trạng (reinstatement) bằng Form I-539 kèm I-20 có đề xuất của DSO — thường trong vòng 5 tháng.", "Reinstatement on Form I-539 with a DSO-recommended I-20 — generally within 5 months."),
+          T("Hoặc rời Mỹ và quay lại với I-20 mới; mỗi hướng có cân nhắc riêng. Không đi làm khi chưa được phép.", "Or depart and return on a new I-20; each route has trade-offs. Do not work without authorization.")],
+         url('reinstatement', lang), T("Khôi phục F-1", "F-1 reinstatement")),
+        ('academic', T("Học tập khó khăn, bị rớt môn", "Academic trouble, failed classes"),
+         T("Rớt một môn không tự động làm mất tình trạng. Rủi ro thật sự là bị cảnh cáo học vụ (academic probation), bị đình chỉ, hoặc tự ý học dưới mức toàn thời gian khi chưa được DSO cho phép — những điều có thể dẫn đến SEVIS bị chấm dứt.",
+           "Failing one class does not by itself end your status. The real risks are academic probation, suspension, or dropping below full-time without DSO approval — which can lead to SEVIS termination."),
+         [T("Gặp academic advisor và DSO ngay khi điểm số có dấu hiệu xấu, trước hạn rút môn.", "See your academic advisor and DSO as soon as grades slip, before the withdrawal deadline."),
+          T("Hỏi về giảm tải môn học (Reduced Course Load) vì khó khăn học tập ban đầu — tiếng Anh, phương pháp học tại Mỹ, xếp lớp chưa phù hợp; tối thiểu 6 tín chỉ, chỉ một lần mỗi bậc học.", "Ask about a Reduced Course Load for initial academic difficulty — English, U.S. teaching methods, improper placement; at least 6 credits, once per program level."),
+          T("Lập kế hoạch học lại, chuyển trường phù hợp hơn hoặc reinstatement nếu đã bị chấm dứt.", "Plan a retake, a better-fit school, or reinstatement if already terminated.")],
+         url('qa', lang) + '#kho-khan-giai-phap', T("Giải pháp học tập", "Academic options")),
+        ('transfer', T("Cần chuyển trường kịp thời", "Need to transfer on time"),
+         T("Chuyển trường có thể diễn ra kịp tiến độ khi đi đúng quy trình DSO/SEVIS, đúng thứ tự và đúng ngày. Hãy tiếp tục học toàn thời gian ở trường hiện tại cho đến ngày release.",
+           "A transfer can stay on schedule when you follow the DSO/SEVIS process in order and on the right dates. Keep studying full-time at your current school until the release date."),
+         [T("Chọn trường mới phù hợp và nhận thư nhập học.", "Choose a better-fit school and get admitted."),
+          T("Báo DSO trường hiện tại để đặt ngày release SEVIS.", "Ask your current DSO to set the SEVIS release date."),
+          T("Nhận I-20 chuyển trường và bắt đầu học trong thời hạn quy định (thường trong vòng 5 tháng).", "Get the transfer I-20 and start classes within the required window (generally within 5 months).")],
+         url('transfer', lang), T("Chuyển trường F-1", "F-1 transfer")),
+        ('money', T("Gia đình gặp khó khăn tài chính", "Family financial hardship"),
+         T("Biến cố như mất học bổng, tỷ giá biến động mạnh hay nguồn tài trợ thay đổi đột ngột không có nghĩa là phải bỏ học.",
+           "Setbacks like losing aid, sharp exchange-rate swings or a sudden change in your sponsor’s finances don’t have to end your studies."),
+         [T("Hỏi trường về học bổng, kế hoạch đóng học phí và việc làm trong trường (tối đa 20 giờ/tuần khi đang học).", "Ask your school about aid, payment plans and on-campus work (up to 20 hours/week in session)."),
+          T("Nếu đã học đủ một năm học, DSO có thể đề xuất để bạn nộp I-765 diện (c)(3)(iii).", "After one full academic year, your DSO may recommend you for an I-765 under (c)(3)(iii)."),
+          T("USCIS quyết định; chỉ đi làm sau khi nhận thẻ EAD.", "USCIS decides; work only after you receive the EAD.")],
+         url('hardship', lang), T("Giấy phép làm việc", "Work permit")),
+    ]
+    _sc = ''.join(f'''<article class="rd-sol rd-sol-{k}"><div class="rd-sol-n">{i + 1:02d}</div><h3>{e(ti)}</h3><p>{e(fa)}</p>
+<h4>{T("Hướng giải quyết", "The way forward")}</h4><ul>{"".join(f"<li>{e(s)}</li>" for s in st)}</ul><a class="more" href="{u}">{e(lb)} →</a></article>''' for i, (k, ti, fa, st, u, lb) in enumerate(sols))
+    solutions = f'''<section class="section rd-sol-sec" id="kho-khan-giai-phap"><div class="wrap">
+<div class="intro-split"><div>{eyebrow(T("Khó khăn thường gặp & giải pháp", "Common challenges & solutions"))}<h2>{T("Gặp khó khăn? Luôn có hướng đi tiếp", "Hit a setback? There is a way forward")}</h2></div>
+<p class="lead">{T("Chúng tôi làm việc mỗi ngày với những tình huống du học sinh hay gặp nhất. Mục tiêu luôn là giúp bạn tiếp tục học tại Mỹ, hoàn thành bằng cấp và xây dựng sự nghiệp — bằng giải pháp đúng quy định, không hứa hẹn kết quả.", "We work with these situations every day. The goal is always to help you keep studying in the U.S., finish your degree and build your career — with compliant solutions and no promised outcomes.")}</p></div>
+<div class="rd-sol-grid">{_sc}</div>
+<div class="rd-promise"><div><strong>{T("Thông điệp của chúng tôi", "Our message")}</strong><p>{T("Một khó khăn không định nghĩa hành trình của bạn. Hiểu đúng quy định, hành động sớm và có người đồng hành — bạn có thể tiếp tục học, lấy bằng và phát triển nghề nghiệp tương lai. Mọi giải pháp đều nằm trong khuôn khổ pháp luật: duy trì tình trạng hợp lệ, học toàn thời gian và chỉ làm việc khi được phép.", "One setback doesn’t define your journey. Understand the rules, act early and have someone in your corner — you can keep studying, earn your degree and grow your career. Every solution stays within the law: maintain valid status, study full-time and work only when authorized.")}</p></div>{book_btn(lang)}</div>
+</div></section>'''
 
     steps_ = [
         ('1', T("Chọn chương trình & tìm trường", "Choose a program & find a school"),
@@ -116,7 +172,7 @@ def home(lang, latest_posts_html, featured_html=''):
     journey = f'''<section class="section rd-journey-sec" id="hanh-trinh"><div class="wrap">
 <div class="intro-split"><div>{eyebrow(T("Hành trình du học sinh", "The student journey"))}<h2>{T("Một đầu mối cho mọi chặng đường", "One point of contact for every stage")}</h2></div>
 <p class="lead">{T("Du học sinh không chỉ cần một trường học. Bạn cần người hiểu cả tình trạng visa, giấy phép đi làm và kế hoạch lâu dài của gia đình.", "Students need more than a school. You need someone who understands status, work authorization, and your family’s longer-term plans.")}</p></div>
-<ol class="rd-journey">''' + ''.join(
+<ol class="rd-journey rd-timeline">''' + ''.join(
         f'<li class="rd-step reveal"><span class="rd-step-n">{n}</span><div><h3>{e(t)}</h3><p>{e(d)}</p><a class="more" href="{u}">{e(l)} →</a></div></li>'
         for n, t, d, u, l in steps_) + '</ol></div></section>'
 
@@ -124,7 +180,7 @@ def home(lang, latest_posts_html, featured_html=''):
         ('img-8376', T("Tiếng Anh ESL", "English (ESL)"), T("Ví dụ: The English Island tại Georgia — Du Học Cùng Con là đơn vị ủy quyền hỗ trợ sinh viên Việt Nam.", "e.g. The English Island in Georgia — Du Hoc Cung Con is its authorized Vietnamese student support partner."), url('tei', lang)),
         ('georgia', T("Cao đẳng & cử nhân", "College & bachelor’s"), T("Chương trình cao đẳng và cử nhân tại trường đối tác và nhiều tiểu bang.", "Associate and bachelor’s programs at partner schools in many states."), url('programs', lang) + '#dai-hoc'),
         ('11', T("Sau đại học & MBA", "Graduate & MBA"), T("Thạc sĩ, MBA và các lộ trình sau đại học.", "Master’s, MBA, and other graduate pathways."), url('programs', lang) + '#sau-dai-hoc'),
-        ('nursing', T("Ngành nghề & y tế", "Career & healthcare"), T("Ví dụ: Nursing, Medical Assistant — xem bài viết chi tiết.", "e.g. Nursing, Medical Assistant — see our articles."), url('programs', lang) + '#nghe-nghiep'),
+        ('medical-assist-1', T("Ngành nghề & y tế", "Career & healthcare"), T("Ví dụ: Nursing, Medical Assistant — xem bài viết chi tiết.", "e.g. Nursing, Medical Assistant — see our articles."), url('programs', lang) + '#nghe-nghiep'),
         ('img-1842', T("Trung học (K-12)", "High school (K-12)"), T("Tìm hiểu trường trung học và chuyển tiếp lên college/university.", "Explore high schools and the path to college or university."), url('programs', lang) + '#trung-hoc'),
         ('dhcc-3', T("Du học cùng con", "Study with your child"), T("Phụ huynh theo học, con đồng hành và có thể học trường công khi đủ điều kiện.", "A parent studies; children accompany and may attend public school when eligible."), url('withchild', lang)),
     ]
@@ -138,6 +194,7 @@ def home(lang, latest_posts_html, featured_html=''):
 
     qs = [T("Visa và tình trạng F-1 khác nhau thế nào?", "How is an F-1 visa different from F-1 status?"),
           T("Bị “out of status” thì phải làm gì?", "What if I fall out of status?"),
+          T("Bị rớt môn có mất tình trạng F-1 không?", "Does failing a class end my F-1 status?"),
           T("Sinh viên F-1 được làm việc trong trường bao nhiêu giờ?", "How many hours can F-1 students work on campus?"),
           T("CPT, OPT và STEM OPT khác nhau ra sao?", "How do CPT, OPT, and STEM OPT differ?"),
           T("Giấy phép làm việc do khó khăn kinh tế là gì?", "What is the economic hardship work permit?"),
@@ -178,14 +235,14 @@ def home(lang, latest_posts_html, featured_html=''):
 <p class="center is-spaced"><a class="btn btn-outline" href="{NEWS_BASE[lang]}">{T("Xem tất cả bài viết", "All articles")}</a></p>
 </div></section>'''
 
-    body = hero + split + journey + prog_html + qa_teaser + featured_html + meet + tei + reviews + news + cta_band(lang,
+    body = hero + ticker + split + solutions + journey + prog_html + qa_teaser + featured_html + meet + tei + reviews + news + cta_band(lang,
         T("Bắt đầu bằng một cuộc trò chuyện", "Start with a conversation"),
         T("Đặt lịch hẹn để chúng tôi hiểu tình huống của bạn và hướng dẫn bước tiếp theo một cách trung thực.", "Book an appointment so we can understand your situation and point you to an honest next step."))
     return {
         'title': T('Du Học Cùng Con – Điểm đến tin cậy của Du Học Sinh Việt tại Mỹ | PN Immigration & Education Services',
                    'Du Hoc Cung Con – Trusted Support for Vietnamese Students in the U.S. | PN Immigration & Education Services'),
-        'desc': T('Du Học Cùng Con (Georgia) đồng hành cùng du học sinh Việt và phụ huynh: chọn trường, chuyển trường F-1, khôi phục F-1, giấy phép làm việc khi khó khăn tài chính, bảo lãnh và thẻ xanh (non-attorney).',
-                  'Du Hoc Cung Con (Georgia) supports Vietnamese students in the U.S. and their parents: school search, F-1 transfer, reinstatement, economic hardship work permits, family sponsorship (non-attorney).'),
+        'desc': T('Du Học Cùng Con | PN Immigration & Education Services – điểm tựa tin cậy của phụ huynh, du học sinh, gia đình Việt tại Mỹ; đăng ký tại Georgia, hỗ trợ 50 tiểu bang.',
+                  'Du Hoc Cung Con | PN Immigration & Education Services – a trusted anchor for Vietnamese parents, students and families in the U.S. Georgia-registered, all 50 states.'),
         'body': body, 'og': PICKS['founder']}
 
 
@@ -260,6 +317,12 @@ def hardship(lang):
 {art_links(lang, ["economic-hardship-work-permit-ead", "cac-loai-giay-phep-lam-viec-cho-du-hoc-sinh-f-1", "visa-f-1-co-duoc-di-lam-khong"])}
 </div>''')
     items = hardship_faqs(lang)
+    alts = [(T("Chưa đủ một năm học?", "Not yet one full academic year?"), T("Hỏi trường về việc làm trong trường (tối đa 20 giờ/tuần khi đang học), học bổng khẩn cấp hoặc kế hoạch đóng học phí theo đợt. Ghi chép đầy đủ biến cố để dùng khi đủ điều kiện.", "Ask your school about on-campus work (up to 20 hours/week in session), emergency aid or a tuition payment plan. Document the hardship carefully for when you become eligible.")),
+            (T("Điểm số đang bị ảnh hưởng?", "Grades slipping under the stress?"), T("Khó khăn tài chính thường kéo theo áp lực học tập. Gặp DSO sớm để giữ đủ tín chỉ hoặc hỏi về giảm tải môn học có phép — giữ tình trạng tốt cũng là điều kiện để xin giấy phép này.", "Money trouble often brings academic pressure. See your DSO early to stay full-time or ask about an authorized reduced load — good standing is also a requirement for this permit.")),
+            (T("Đơn bị từ chối?", "Application denied?"), T("Không có kháng cáo, nhưng hành trình chưa kết thúc: cùng DSO rà soát lại hoàn cảnh, nguồn tài chính khác và các lựa chọn hợp lệ để tiếp tục học.", "There is no appeal, but your journey isn’t over: review your situation, other funding and the lawful options to keep studying with your DSO."))]
+    body += sec(f'''<div class="center">{eyebrow(T("Luôn có hướng đi tiếp", "There is always a next step"))}<h2>{T("Nếu chưa đủ điều kiện hoặc bị từ chối", "If you aren’t eligible yet, or were denied")}</h2></div>
+<div class="rd-alt-grid">{"".join(f'<article class="rd-alt"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in alts)}</div>
+<p class="center is-spaced">{book_btn(lang)}</p>''')
     body += sec(faq_block(lang, items), 'alt') + cta_band(lang)
     return {'title': T('Giấy phép làm việc khó khăn tài chính F-1 (I-765 (c)(3)(iii)) | Du Học Cùng Con',
                        'F-1 Severe Economic Hardship Work Permit (I-765 (c)(3)(iii)) | Du Hoc Cung Con'),
@@ -289,7 +352,7 @@ def programs(lang):
            'Master’s, MBA, and doctoral programs — also a common path for parents who want to study with their children.'),
          [('withchild', T('Du học cùng con', 'Study with your child'))],
          ['mba-tai-my-day-1-cpt', 'cha-me-hoc-thac-si-con-hoc-truong-cong-lap-den-lop-12']),
-        ('nghe-nghiep', 'nursing', T('Ngành nghề & y tế', 'Career & healthcare programs'),
+        ('nghe-nghiep', 'medical-assist-1', T('Ngành nghề & y tế', 'Career & healthcare programs'),
          T('Các chương trình định hướng nghề nghiệp như Nursing hoặc Medical Assistant — chi tiết và điều kiện xem trong bài viết.',
            'Career-focused programs such as Nursing or Medical Assistant — see the articles for details and requirements.'),
          [], ['hoc-nganh-nursing-tai-my', 'chuong-trinh-medical-assistant-tai-my']),
@@ -324,8 +387,8 @@ def qa_groups(lang):
          T('I-20 là giấy do trường được SEVP chứng nhận cấp, ghi chương trình học và thời gian dự kiến. SEVIS là hệ thống dữ liệu liên bang nơi DSO của trường cập nhật tình trạng của bạn. Giữ I-20 hợp lệ và thông tin SEVIS chính xác là nền tảng để duy trì tình trạng.',
            'The I-20 is issued by an SEVP-certified school and shows your program and expected dates. SEVIS is the federal database where your school’s DSO updates your record. A valid I-20 and accurate SEVIS data are the foundation of maintaining status.')),
         (T('Thế nào là duy trì tình trạng F-1?', 'What does maintaining F-1 status involve?'),
-         T('Nói chung: học toàn thời gian tại trường trên I-20, chỉ làm việc khi được phép, cập nhật địa chỉ, và gia hạn/điều chỉnh I-20 đúng hạn qua DSO. Quy định của DHS áp dụng từ 2026 còn đặt thời hạn lưu trú cố định theo chương trình (tối đa 4 năm, chương trình ngôn ngữ tối đa 24 tháng), nên cần theo dõi ngày kết thúc kỹ hơn.',
-           'Generally: study full-time at the school on your I-20, work only when authorized, report address changes, and extend or update your I-20 on time through your DSO. DHS rules in effect in 2026 also set a fixed admission period tied to the program (up to 4 years, language programs up to 24 months), so end dates need closer attention.')),
+         T('Nói chung: học toàn thời gian tại trường trên I-20, chỉ làm việc khi được phép, cập nhật địa chỉ trong thời hạn quy định, và gia hạn hoặc điều chỉnh I-20 đúng hạn qua DSO trước ngày kết thúc chương trình. Khi có thay đổi (đổi ngành, giảm tín chỉ, nghỉ học), hãy hỏi DSO trước khi làm.',
+           'Generally: study full-time at the school on your I-20, work only when authorized, report address changes on time, and extend or update your I-20 through your DSO before the program end date. Before any change (major, reduced load, a break), ask your DSO first.')),
         (T('Bị “out of status” (SEVIS bị chấm dứt) thì làm gì?', 'What if I fall out of status (SEVIS terminated)?'),
          T('Hai hướng phổ biến là xin khôi phục tình trạng (reinstatement) với USCIS bằng Form I-539, hoặc rời Mỹ và quay lại với I-20 mới. Liên hệ DSO và đặt lịch hẹn sớm, vì thời gian rất quan trọng.',
            'Two common routes are requesting reinstatement from USCIS on Form I-539, or leaving the U.S. and re-entering with a new I-20. Talk to your DSO and book an appointment early — timing matters.')),
@@ -333,8 +396,8 @@ def qa_groups(lang):
          T('Theo 8 CFR 214.2(f)(16): nộp I-539 kèm I-20 có đề xuất của DSO; thường không quá 5 tháng kể từ khi mất tình trạng (trừ hoàn cảnh đặc biệt); không vi phạm nhiều lần hay cố ý; không làm việc trái phép; đang hoặc sẽ học toàn thời gian; và chứng minh vi phạm do hoàn cảnh ngoài tầm kiểm soát (hoặc lý do khác theo quy định). USCIS quyết định.',
            'Under 8 CFR 214.2(f)(16): file I-539 with a DSO-recommended I-20; generally within 5 months of falling out of status (unless exceptional circumstances); no repeated or willful violations; no unauthorized employment; pursuing or about to pursue a full course of study; and a detailed showing that the violation resulted from circumstances beyond your control (or another ground in the rule). USCIS decides.')),
         (T('Chuyển trường F-1 có còn dễ như trước?', 'Is an F-1 transfer still as simple as before?'),
-         T('Chuyển trường vẫn thực hiện qua việc trường cũ “release” hồ sơ SEVIS cho trường mới. Tuy nhiên quy định DHS hiện hành bổ sung điều kiện, ví dụ thường phải hoàn thành năm học đầu tại trường cấp I-20 ban đầu và hạn chế chuyển trường ở bậc sau đại học, trừ ngoại lệ do SEVP cho phép. Hãy kiểm tra trước khi quyết định.',
-           'A transfer still works by the current school releasing your SEVIS record to the new school. However, current DHS rules add conditions — for example, generally completing the first academic year at the school that issued your initial I-20, and limits on transfers at the graduate level unless SEVP grants an exception. Check before you decide.')),
+         T('Chuyển trường F-1 thực hiện qua việc trường hiện tại “release” hồ sơ SEVIS cho trường mới vào ngày release đã thống nhất; sau đó trường mới cấp I-20 chuyển trường. Bạn cần đang duy trì tình trạng và bắt đầu học ở trường mới trong thời hạn quy định (thường trong vòng 5 tháng). Kiểm tra lịch khai giảng và ngày release trước khi quyết định.',
+           'An F-1 transfer works by your current school releasing your SEVIS record to the new school on an agreed release date; the new school then issues a transfer I-20. You must be maintaining status and start classes at the new school within the required window (generally within 5 months). Check start dates and the release date before you decide.')),
     ]
     work = [
         (T('Sinh viên F-1 được làm việc trong trường (on-campus) bao nhiêu giờ?', 'How much can F-1 students work on campus?'),
@@ -376,7 +439,30 @@ def qa_groups(lang):
          T('Chúng tôi hỗ trợ chuẩn bị hồ sơ hành chính (I-130, I-485, N-400, dịch thuật). Chúng tôi không phải công ty luật, không đại diện pháp lý và không bảo đảm kết quả.',
            'We help prepare the administrative paperwork (I-130, I-485, N-400, translations). We are not a law firm, do not provide legal representation, and do not guarantee results.')),
     ]
+    solve = [
+        (T('Visa F-1 trong hộ chiếu đã hết hạn nhưng tôi vẫn đang học — có sao không?', 'My F-1 visa stamp expired but I’m still studying — is that a problem?'),
+         T('Thường là không. Visa chỉ dùng để xin nhập cảnh; tình trạng F-1 của bạn phụ thuộc vào việc duy trì học tập theo quy định, I-20 còn hiệu lực, hồ sơ SEVIS Active và I-94 hợp lệ. Visa hết hạn khi đang ở Mỹ là bình thường. Nếu bạn ra khỏi Mỹ, thường cần xin visa F-1 mới tại lãnh sự trước khi quay lại.',
+           'Usually not. The visa is only for requesting entry; your F-1 status depends on maintaining your studies, a valid I-20, an Active SEVIS record and a valid I-94. A visa expiring while you are in the U.S. is normal. If you travel abroad, you usually need a new F-1 visa from a consulate before returning.')),
+        (T('Chương trình học sắp hết hạn trên I-20 nhưng tôi chưa học xong?', 'My I-20 end date is near but I haven’t finished?'),
+         T('Hãy gặp DSO trước ngày kết thúc trên I-20 để xin gia hạn chương trình (program extension) nếu có lý do học tập hoặc y tế hợp lệ. Để quá hạn có thể làm bạn mất tình trạng.',
+           'See your DSO before the I-20 end date about a program extension if you have a valid academic or medical reason. Letting it lapse can cost you your status.')),
+        (T('Bị rớt môn hoặc bị academic probation có làm mất tình trạng F-1 không?', 'Does failing a class or academic probation end my F-1 status?'),
+         T('Rớt môn tự nó không làm mất tình trạng nếu bạn vẫn đăng ký đủ tín chỉ toàn thời gian. Tuy nhiên academic probation, đình chỉ (suspension) hoặc bị cho thôi học có thể khiến trường chấm dứt hồ sơ SEVIS. Hãy gặp academic advisor và DSO sớm để có kế hoạch: học lại, giảm tải môn học có phép, hoặc xem xét chuyển sang chương trình phù hợp hơn.',
+           'Failing a class by itself doesn’t end status if you remain enrolled full-time. Academic probation, suspension or dismissal, however, can lead your school to terminate your SEVIS record. See your advisor and DSO early to plan a retake, an authorized reduced load, or a better-fit program.')),
+        (T('Reduced Course Load (RCL) là gì?', 'What is a Reduced Course Load (RCL)?'),
+         T('Theo 8 CFR 214.2(f)(6)(iii), DSO có thể cho phép học dưới mức toàn thời gian vì khó khăn học tập ban đầu (tiếng Anh hoặc kỹ năng đọc, chưa quen phương pháp học tại Mỹ, xếp lớp không phù hợp) — tối thiểu 6 tín chỉ, chỉ một lần mỗi bậc học, và phải học lại toàn thời gian ở kỳ kế tiếp. Ngoài ra có RCL vì lý do y tế (tổng cộng tối đa 12 tháng). Tự ý giảm tín chỉ khi chưa được DSO cho phép là vi phạm tình trạng.',
+           'Under 8 CFR 214.2(f)(6)(iii), your DSO may authorize less than a full course load for initial academic difficulty (English or reading, unfamiliarity with U.S. teaching methods, improper course placement) — at least 6 credits, once per program level, returning to full-time the next term. There is also a medical RCL (up to 12 months in total). Dropping below full-time without DSO approval is a status violation.')),
+        (T('Làm sao để chuyển trường kịp thời và đúng quy định?', 'How do I transfer schools promptly and lawfully?'),
+         T('Đi đúng thứ tự: nhận thư nhập học của trường mới → báo DSO trường hiện tại để đặt ngày release SEVIS → nhận I-20 chuyển trường → bắt đầu học ở trường mới trong thời hạn quy định (thường trong vòng 5 tháng). Bạn cần đang duy trì tình trạng; chuẩn bị sớm giúp tránh chậm trễ.',
+           'Follow the order: get admitted to the new school → ask your current DSO to set the SEVIS release date → receive the transfer I-20 → start classes within the required window (generally within 5 months). You must be maintaining status; preparing early helps avoid delays.')),
+        (T('Gia đình đột ngột gặp khó khăn tài chính — tôi có phải bỏ học?', 'My family suddenly can’t afford tuition — do I have to quit?'),
+         T('Không nhất thiết. Hỏi trường về học bổng, kế hoạch đóng học phí và việc làm trong trường (tối đa 20 giờ/tuần khi đang học). Nếu đã học đủ một năm học và biến cố nằm ngoài tầm kiểm soát, DSO có thể đề xuất để bạn nộp I-765 diện (c)(3)(iii). USCIS quyết định và không có kháng cáo khi bị từ chối.',
+           'Not necessarily. Ask your school about aid, payment plans and on-campus work (up to 20 hours/week in session). After one full academic year, if the hardship was beyond your control, your DSO may recommend you for an I-765 under (c)(3)(iii). USCIS decides and there is no appeal if denied.')),
+    ]
     return [
+        ('kho-khan-giai-phap', T('Khó khăn thường gặp & giải pháp', 'Common challenges & solutions'), solve,
+         [('eCFR – 8 CFR 214.2(f)', ECFR_F), ('Study in the States (DHS/ICE)', SITS), ('USCIS – Form I-539', USCIS_I539)],
+         [('reinstatement', T('Khôi phục F-1', 'F-1 reinstatement')), ('transfer', T('Chuyển trường F-1', 'F-1 transfer')), ('hardship', T('Giấy phép làm việc', 'Work permit'))]),
         ('tinh-trang-f1', T('Tình trạng F-1 & visa', 'F-1 status & visas'), status,
          [('Study in the States (DHS/ICE)', SITS), ('eCFR – 8 CFR 214.2(f)', ECFR_F), ('USCIS – Form I-539', USCIS_I539)],
          [('transfer', T('Chuyển trường F-1', 'F-1 transfer')), ('reinstatement', T('Khôi phục F-1', 'F-1 reinstatement'))]),
@@ -392,7 +478,7 @@ def qa_groups(lang):
 def qa(lang):
     T = _T(lang)
     groups = qa_groups(lang)
-    body = hero(lang, T('Hỏi đáp cho du học sinh & phụ huynh: visa, giấy phép đi làm, thẻ xanh', 'Q&A for students & parents: status, work permits, green cards'),
+    body = hero(lang, T('Hỏi đáp cho du học sinh & phụ huynh: visa, tình trạng F-1, giấy phép đi làm, thẻ xanh', 'Q&A for students & parents: visas, F-1 status, work permits, green cards'),
                 e(geo_line(lang)), [(T('Hỏi đáp', 'Q&A'), None)])
     nav = ''.join(f'<a href="#{gid}">{e(t)}</a>' for gid, t, *_ in groups)
     body += sec(f'''<div class="prose"><p>{T("Trang này tổng hợp câu hỏi phụ huynh ở Việt Nam và du học sinh tại Mỹ hay hỏi nhất. Câu trả lời mang tính thông tin chung, dẫn nguồn USCIS, Study in the States và quy định liên bang — không phải ý kiến pháp lý và không bảo đảm kết quả. Mỗi hồ sơ khác nhau; hãy đặt lịch hẹn để được hướng dẫn cụ thể.",

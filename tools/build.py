@@ -109,7 +109,7 @@ def header(lang, path, alt_path, section):
         cur = ' aria-current="page"' if current else ''
         if pid in SUB[lang]:
             sub = ''.join(f'<li><a href="{url(s, lang)}">{e(l)}</a></li>' for s, l in SUB[lang][pid] if lang in PAGES.get(s, {}))
-            items.append(f'<li class="has-sub"><a href="{href}"{cur}>{label} ▾</a><ul class="sub">{sub}</ul></li>')
+            items.append(f'<li class="has-sub"><a href="{href}"{cur}>{label}<span class="caret" aria-hidden="true"></span></a><ul class="sub">{sub}</ul></li>')
         else:
             items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
     other = 'en' if vi else 'vi'
@@ -125,11 +125,12 @@ def header(lang, path, alt_path, section):
 <a href="tel:{C["office_tel"]}">{icon("phone")} Office {C["office"]}</a>
 <a href="{C["wa_link_office"]}" target="_blank" rel="noopener">{icon("wa")} WhatsApp</a>
 <a href="{C["zalo_link"]}" target="_blank" rel="noopener" data-copy="{C["msg1"]}" data-copy-msg="{"Đã sao chép số Zalo " if vi else "Zalo number copied: "}{C["msg1"]}">{icon("zalo")} Zalo</a>
-<a href="mailto:{C["email"]}">{icon("mail")} {C["email"]}</a></div></div>
+<a href="mailto:{C["email"]}">{icon("mail")} {C["email"]}</a>
+<div class="lang lang-top" role="group" aria-label="Language">{lang_sw}</div></div></div>
 <header class="site-header"><div class="wrap">
-<a class="brand" href="{url("home", lang)}" aria-label="{brand_alt()}"><img src="/assets/img/logo.webp" width="417" height="139" alt="{brand_alt()}"></a>
+<a class="brand" href="{url("home", lang)}" aria-label="{brand_alt()}"><img src="/assets/img/logo-hd-300.webp" srcset="/assets/img/logo-hd-300.webp 300w, /assets/img/logo-hd-600.webp 600w, /assets/img/logo-hd-900.webp 900w" sizes="(min-width: 1400px) 260px, (min-width: 900px) 230px, 190px" width="300" height="78" alt="{brand_alt()}" fetchpriority="high"></a>
 <nav class="nav" id="nav" aria-label="{"Điều hướng chính" if vi else "Main navigation"}"><ul>{"".join(items)}</ul></nav>
-<div class="lang" role="group" aria-label="Language">{lang_sw}</div>
+<div class="lang lang-m" role="group" aria-label="Language">{lang_sw}</div>
 <a class="btn btn-primary hdr-cta" href="{cta_href(lang)}">{cta_label(lang)}</a>
 <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
 </div></header>'''
@@ -171,7 +172,7 @@ def footer(lang):
 </form></div>'''
     mid = 'SMS / Zalo / Viber / WhatsApp'
     band = f'''<div class="foot-band">
-<a class="foot-badge" href="{url("home", lang)}" aria-label="{brand_alt()}"><img src="/assets/img/logo.webp" width="417" height="139" alt="{brand_alt()}" loading="lazy"></a>
+<a class="foot-badge" href="{url("home", lang)}" aria-label="{brand_alt()}"><img src="/assets/img/logo-hd-300.webp" srcset="/assets/img/logo-hd-300.webp 300w, /assets/img/logo-hd-600.webp 600w" sizes="220px" width="300" height="78" alt="{brand_alt()}" loading="lazy"></a>
 <div class="foot-band-info">
 <div>{icon("building")}<span>{C["addr1"]}<br>{C["addr2"]}</span></div>
 <div>{icon("phone")}<span>Office {office_link()}<br>
@@ -184,6 +185,7 @@ def footer(lang):
 </div></div>'''
     legal = f'''<div class="legal-block">
 <p class="disclaimer">{DISCLAIMER[lang]}</p>
+<p class="disclaimer compliance">{COMPLIANCE[lang]}</p>
 <p><strong>{e(C["company"])}</strong> — {T(lang, "đăng ký hoạt động tại Georgia (hỗ trợ trên toàn nước Mỹ)", "Registered in Georgia, serving clients nationwide")}. Email: <a href="mailto:{C["email"]}">{C["email"]}</a>. Office: {office_link()}.</p>
 </div>'''
     return f'''<footer class="site-footer">
@@ -246,6 +248,7 @@ def render(path, lang, page, alt_path=None, section=None, extra_head=''):
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0B2A6B">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bvp-400-{"vietnamese" if lang == "vi" else "latin"}.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/assets/css/site.css?v={CSS_V}">{extra}
 <script src="/assets/js/site.js?v={JS_V}" defer></script></head>
 <body id="top">{header(lang, path, alt_path, section)}

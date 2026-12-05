@@ -174,6 +174,11 @@ DISCLAIMER = {
  'vi': 'PN Immigration & Education Services LLC cung cấp dịch vụ hỗ trợ chuẩn bị hồ sơ di trú và tư vấn giáo dục. Chúng tôi không phải là công ty luật, không cung cấp tư vấn pháp lý và không đại diện pháp lý cho khách hàng. Quyết định xét duyệt cuối cùng thuộc thẩm quyền duy nhất của các cơ quan chính phủ Hoa Kỳ có thẩm quyền (USCIS, NVC, Lãnh sự quán Hoa Kỳ).',
  'en': 'PN Immigration & Education Services LLC provides immigration document preparation support and education consulting. We are not a law firm, do not provide legal advice, and do not provide legal representation. Final decisions rest solely with the competent U.S. government agencies (USCIS, NVC, U.S. Consulates).',
 }
+COMPLIANCE = {
+ 'vi': 'Cam kết tuân thủ: Du Học Cùng Con không khuyến khích bất kỳ hành vi lách luật nào. Đương đơn có trách nhiệm sử dụng đúng mục đích và tuân thủ các điều kiện của visa và tình trạng được cấp — với du học sinh F-1 là học tập toàn thời gian và chỉ làm việc khi được phép. Mọi hồ sơ phải trung thực, đúng quy định của USCIS và SEVP.',
+ 'en': 'Compliance commitment: Du Hoc Cung Con does not encourage any attempt to get around the rules. Applicants are responsible for using their visa and status for its intended purpose and following its conditions — for F-1 students, that means studying full-time and working only when authorized. Every filing must be truthful and comply with USCIS and SEVP requirements.',
+}
+
 def T(lang, a, b):
     return a if lang == 'vi' else b
 
