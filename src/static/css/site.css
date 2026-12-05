@@ -730,12 +730,12 @@ body{background:#fff}
 @keyframes rdFloat{50%{transform:translateY(-8px)}}
 
 /* ticker */
-.rd-ticker{background:var(--navy);color:#fff;overflow:hidden;border-block:1px solid rgba(255,255,255,.08)}
+.rd-ticker{background:#fff;color:#002868;overflow:hidden;border-block:1px solid var(--line)}
 .rd-ticker-track{display:flex;width:max-content;animation:rdMarquee 38s linear infinite}
 .rd-ticker:hover .rd-ticker-track{animation-play-state:paused}
 .rd-ticker ul{display:flex;list-style:none;margin:0;padding:0}
 .rd-ticker li{padding:14px 26px;font-weight:600;font-size:.95rem;white-space:nowrap;display:flex;align-items:center;gap:26px}
-.rd-ticker li::after{content:"✦";color:var(--gold);font-size:.8em}
+.rd-ticker li::after{content:"✦";color:var(--red);font-size:.8em}
 @keyframes rdMarquee{to{transform:translateX(-50%)}}
 
 /* solutions */

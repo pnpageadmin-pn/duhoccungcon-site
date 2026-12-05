@@ -36,6 +36,9 @@ OUT="$BUILD_DIR" python3 tools/build.py
 echo "Link check..."
 OUT="$BUILD_DIR" python3 tools/check_links.py
 
+echo "SEO / OG image check..."
+OUT="$BUILD_DIR" python3 tools/validate_seo.py
+
 echo "Production verification..."
 fail() { echo "VERIFY FAILED: $*" >&2; exit 1; }
 test -f "$BUILD_DIR/index.html" || fail "no index.html"

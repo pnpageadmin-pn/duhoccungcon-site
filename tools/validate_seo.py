@@ -3,6 +3,7 @@
 import os, re, json, sys, html as H
 from pathlib import Path
 from collections import defaultdict
+from urllib.parse import urlparse, unquote
 OUT = Path(os.environ.get('OUT') or Path(__file__).resolve().parent.parent / 'docs')
 titles, descs = defaultdict(list), defaultdict(list)
 issues = defaultdict(list)
@@ -25,7 +26,44 @@ for f in sorted(OUT.rglob('*.html')):
         elif len(desc) > 165: issues['desc>165'].append(f'{rel} ({len(desc)})')
         if '<link rel="canonical"' not in t: issues['no canonical'].append(rel)
         if 'hreflang="x-default"' not in t: issues['no hreflang x-default'].append(rel)
-        if 'twitter:image' not in t or 'og:image' not in t: issues['no og/twitter image'].append(rel)
+    # Every built page (including 404) must have a valid, existing JPG/PNG og:image.
+    def _meta(prop):
+        m = re.search(r'<meta[^>]*(?:property|name)="%s"[^>]*content="([^"]*)"' % re.escape(prop), t)
+        if not m:
+            m = re.search(r'<meta[^>]*content="([^"]*)"[^>]*(?:property|name)="%s"' % re.escape(prop), t)
+        return m.group(1) if m else ''
+    og = _meta('og:image')
+    tw = _meta('twitter:image')
+    card = _meta('twitter:card')
+    if not og or not tw:
+        issues['no og/twitter image'].append(rel)
+    else:
+        if not _meta('og:image:secure_url'):
+            issues['og:image missing secure_url'].append(rel)
+        if not _meta('og:image:width') or not _meta('og:image:height'):
+            issues['og:image missing width/height'].append(rel)
+        if not _meta('og:image:type'):
+            issues['og:image missing type'].append(rel)
+        if not _meta('og:image:alt'):
+            issues['og:image missing alt'].append(rel)
+        if card != 'summary_large_image':
+            issues['twitter:card not summary_large_image'].append(f'{rel} ({card!r})')
+        if tw != og:
+            issues['twitter:image != og:image'].append(rel)
+        for label, url in (('og:image', og), ('twitter:image', tw), ('og:image:secure_url', _meta('og:image:secure_url') or og)):
+            if not url:
+                continue
+            if not url.startswith('https://'):
+                issues['og/twitter image not absolute https'].append(f'{rel}: {label}={url}')
+                continue
+            parsed = urlparse(url)
+            path = unquote(parsed.path).lstrip('/')
+            ext = Path(path).suffix.lower()
+            if ext not in ('.jpg', '.jpeg', '.png'):
+                issues['og/twitter image not jpg/png'].append(f'{rel}: {label}={url}')
+            local = OUT / path
+            if not local.is_file():
+                issues['og/twitter image file missing'].append(f'{rel}: {label} -> {path}')
     h1 = len(re.findall(r'<h1[\s>]', t))
     if h1 != 1: issues['h1 != 1'].append(f'{rel} ({h1})')
     for im in re.findall(r'<img\b[^>]*>', t):
@@ -51,3 +89,8 @@ print(f'pages checked: {pages}')
 for k in sorted(issues):
     print(f'\n## {k}: {len(issues[k])}')
     for x in issues[k][:40]: print('  ', x)
+# Fail the build only on share-preview / image issues; other SEO notes stay warnings.
+fatal = [k for k in issues if k.startswith('og') or k.startswith('twitter') or k == 'no og/twitter image']
+if fatal:
+    print('FATAL:', ', '.join(f'{k} ({len(issues[k])})' for k in fatal), file=sys.stderr)
+    sys.exit(1)

@@ -78,12 +78,89 @@ def prepare_assets():
     js = (SRC / 'static/js/site.js').read_text()
     (OUT / 'assets/css/site.css').write_text(css); (OUT / 'assets/js/site.js').write_text(js)
     for f in (SRC / 'static/icons').iterdir(): shutil.copy(f, OUT / ('favicon.ico' if f.name == 'favicon.ico' else 'assets/' + f.name))
+    from make_brand_images import write_brand_images
+    write_brand_images(
+        logo_path=SRC / 'brand/pn-round-logo.jpg',
+        og_path=OUT / 'assets/og-default.jpg',
+        icon512=OUT / 'assets/icon-512.png',
+        apple=OUT / 'assets/apple-touch-icon.png',
+        fav32=OUT / 'assets/favicon-32.png',
+        favico=OUT / 'favicon.ico',
+    )
     if WRITE_CNAME:
         (OUT / 'CNAME').write_text(CNAME + '\n')
     if BASE_PATH or WRITE_CNAME:
         (OUT / '.nojekyll').write_text('')
     h = lambda s: hashlib.sha1(s.encode()).hexdigest()[:8]
     return h(css), h(js)
+
+def file_ver(path: Path) -> str:
+    return hashlib.sha1(path.read_bytes()).hexdigest()[:8]
+
+def asset_url(rel: str) -> str:
+    """Absolute URL with content-hash cache bust. rel is e.g. assets/og-default.jpg."""
+    return f'{BASE_URL}/{rel}?v={file_ver(OUT / rel)}'
+
+def root_asset(rel: str) -> str:
+    return f'/{rel}?v={file_ver(OUT / rel)}'
+
+def _to_rgb(im):
+    from PIL import Image
+    if im.mode == 'RGB':
+        return im
+    if im.mode in ('RGBA', 'LA') or (im.mode == 'P' and 'transparency' in im.info):
+        bg = Image.new('RGB', im.size, 'white')
+        rgba = im.convert('RGBA')
+        bg.paste(rgba, mask=rgba.split()[-1])
+        return bg
+    return im.convert('RGB')
+
+_OG_CACHE = {}
+
+def ensure_og_jpeg(iid):
+    """Return (relpath, width, height, mime) for a JPG/PNG OG image, converting WebP heroes if needed."""
+    if iid in _OG_CACHE:
+        return _OG_CACHE[iid]
+    from PIL import Image
+    meta = IMAGES[iid]
+    src_name = meta['variants'][-1][1]
+    src_path = OUT / 'assets/img' / src_name
+    if not src_path.is_file():
+        src_path = SRC / 'static/img' / src_name
+    ext = Path(src_name).suffix.lower()
+    if ext in ('.jpg', '.jpeg', '.png'):
+        with Image.open(src_path) as im:
+            w, h = im.size
+        mime = 'image/png' if ext == '.png' else 'image/jpeg'
+        rec = (f'assets/img/{src_name}', w, h, mime)
+        _OG_CACHE[iid] = rec
+        return rec
+    with Image.open(src_path) as im:
+        rgb = _to_rgb(im)
+        w, h = rgb.size
+        if w > 1200:
+            h = max(1, round(h * 1200 / w))
+            w = 1200
+            rgb = rgb.resize((w, h), Image.Resampling.LANCZOS)
+        out_name = f'{iid}-og.jpg'
+        dest = OUT / 'assets/img' / out_name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        rgb.save(dest, 'JPEG', quality=85, optimize=True, progressive=True)
+    rec = (f'assets/img/{out_name}', w, h, 'image/jpeg')
+    _OG_CACHE[iid] = rec
+    return rec
+
+def og_spec(iid=None):
+    if iid and iid in IMAGES:
+        rel, w, h, mime = ensure_og_jpeg(iid)
+        alt = IMAGES[iid].get('alt') or brand_alt()
+    else:
+        rel, w, h, mime = 'assets/og-default.jpg', 1200, 630, 'image/jpeg'
+        alt = brand_alt()
+    return asset_url(rel), w, h, mime, alt
+
+def logo_jsonld():
+    return {'@type': 'ImageObject', 'url': asset_url('assets/icon-512.png'), 'width': 512, 'height': 512}
 
 # ------------------------------------------------------------------ layout
 FAMILY_IDS = {'family', 'n400', 'i94', 'translation', 'i130'}
@@ -230,7 +307,7 @@ def org_jsonld():
         'legalName': C['company'],
         'alternateName': ['Du Học Cùng Con', 'Du Hoc Cung Con', 'PN Immigration & Education Services'],
         'url': BASE_URL + '/',
-        'logo': BASE_URL + '/assets/icon-512.png',
+        'logo': logo_jsonld(),
         'image': BASE_URL + '/assets/img/logo.webp',
         'telephone': C['office_tel'],
         'email': C['email'],
@@ -310,8 +387,7 @@ def render(path, lang, page, alt_path=None, section=None, extra_head=''):
     h1m = re.search(r'<h1[^>]*>(.*?)</h1>', page['body'], flags=re.S)
     alt_fallback = H.unescape(re.sub(r'<[^>]+>', '', h1m.group(1))).strip() if h1m else title
     page = dict(page, body=page['body'].replace(' alt=""', f' alt="{e(alt_fallback)}"'))
-    og = page.get('og')
-    og_url = BASE_URL + (img_src(IMAGES[og]['variants'][-1][1]) if og else '/assets/og-default.jpg')
+    og_url, og_w, og_h, og_mime, og_alt = og_spec(page.get('og'))
     alts = ''
     if alt_path:
         v, en = (path, alt_path) if lang == 'vi' else (alt_path, path)
@@ -321,16 +397,17 @@ def render(path, lang, page, alt_path=None, section=None, extra_head=''):
     noindex = True if NOINDEX_ALL else page.get('noindex')
     robots = '<meta name="robots" content="noindex, nofollow">' if noindex else ''
     extra = extra_head + (page.get('ld') or '') + breadcrumb_jsonld(page['body'], path)
-    og_alt = (IMAGES[og].get('alt') if og else '') or brand_alt()
     doc = f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}
 <link rel="canonical" href="{BASE_URL}{path}">{alts}
 <meta property="og:type" content="{page.get("og_type", "website")}"><meta property="og:site_name" content="Du Học Cùng Con"><meta property="og:locale" content="{"vi_VN" if lang == "vi" else "en_US"}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE_URL}{path}"><meta property="og:image" content="{og_url}">
+<meta property="og:image:secure_url" content="{og_url}">
+<meta property="og:image:type" content="{og_mime}"><meta property="og:image:width" content="{og_w}"><meta property="og:image:height" content="{og_h}">
 <meta property="og:image:alt" content="{e(og_alt)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{og_url}"><meta name="theme-color" content="#002868">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{og_url}"><meta name="twitter:image:alt" content="{e(og_alt)}"><meta name="theme-color" content="#002868">
+<link rel="icon" href="{root_asset("favicon.ico")}" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="{root_asset("assets/favicon-32.png")}"><link rel="apple-touch-icon" href="{root_asset("assets/apple-touch-icon.png")}">
 <link rel="preload" href="/assets/fonts/bvp-400-{"vietnamese" if lang == "vi" else "latin"}.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="/assets/css/site.css?v={CSS_V}">{extra}
@@ -657,11 +734,12 @@ def article_page(a, lang, arts):
     ld = {'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': a['title'][:110], 'description': a['description'], 'inLanguage': lang,
           'mainEntityOfPage': {'@type': 'WebPage', '@id': BASE_URL + a['url']}, 'url': BASE_URL + a['url'], 'articleSection': cat,
           'author': {'@type': 'Organization', 'name': 'Du Học Cùng Con', 'legalName': C['company'], 'url': BASE_URL + '/'},
-          'publisher': {'@type': 'Organization', 'name': 'Du Học Cùng Con', 'legalName': C['company'], 'url': BASE_URL + '/', 'logo': {'@type': 'ImageObject', 'url': BASE_URL + '/assets/icon-512.png'}}}
+          'publisher': {'@type': 'Organization', 'name': 'Du Học Cùng Con', 'legalName': C['company'], 'url': BASE_URL + '/', 'logo': logo_jsonld()}}
     if a['date']: ld['datePublished'] = a['date']; ld['dateModified'] = a.get('modified') or a['date']
-    if a.get('cover') and a['cover'] in IMAGES:
-        ld['image'] = BASE_URL + img_src(IMAGES[a['cover']]['variants'][-1][1])
-    return {'title': f'{a["title"]} | {"Du Học Cùng Con" if vi else "Du Hoc Cung Con"}', 'desc': a['description'], 'body': body, 'og': a.get('cover') if a.get('cover') in IMAGES else None,
+    cover_id = a['cover'] if a.get('cover') in IMAGES else None
+    img_url, img_w, img_h, img_mime, _alt = og_spec(cover_id)
+    ld['image'] = {'@type': 'ImageObject', 'url': img_url, 'width': img_w, 'height': img_h}
+    return {'title': f'{a["title"]} | {"Du Học Cùng Con" if vi else "Du Hoc Cung Con"}', 'desc': a['description'], 'body': body, 'og': cover_id,
             'og_type': 'article', 'lastmod': a.get('modified') or a.get('date'), 'ld': '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' + faq_ld(faqs)}
 
 def _news_head(lang, title, lead, crumbs):
