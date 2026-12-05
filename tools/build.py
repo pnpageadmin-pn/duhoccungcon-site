@@ -19,7 +19,7 @@ from xml.sax.saxutils import escape as xesc
 sys.path.insert(0, str(Path(__file__).parent))
 from lib import *
 from routes import PAGES, NEWS_BASE, OLD_PAGES, PORTED, NEWS_CATS, NEWS_CAT_ORDER, ARTICLE_CATS, ARTICLE_SERVICE, FEATURED_CASES, FEATURED_SUMMARIES, HTACCESS_ONLY_REDIRECTS
-import pages_main, pages_services, pages_students, pages_contact, pages_family
+import pages_main, pages_services, pages_students, pages_contact, pages_family, pages_redesign
 from pages_base import hero, sec
 
 CNAME = 'duhoccungcon.us'
@@ -73,20 +73,23 @@ def prepare_assets():
 
 # ------------------------------------------------------------------ layout
 FAMILY_IDS = {'family', 'n400', 'i94', 'translation', 'i130'}
-STUDENT_IDS = {'student', 'transfer', 'reinstatement', 'withchild', 'partners'}
+STUDENT_IDS = {'student', 'transfer', 'reinstatement', 'hardship'}
+PROGRAM_IDS = {'programs', 'partners', 'tei', 'withchild'}
 
 NAV = {
- 'vi': [('about', 'Giới thiệu'), ('family', 'Bảo lãnh thân nhân'), ('student', 'Hỗ Trợ Du Học Sinh'), ('tei', 'The English Island'), ('reviews', 'Đánh giá'), ('news', 'Tin tức'), ('contact', 'Liên hệ')],
- 'en': [('about', 'About'), ('family', 'Family Sponsorship'), ('student', 'Student Services'), ('tei', 'The English Island'), ('reviews', 'Reviews'), ('news', 'News'), ('contact', 'Contact')],
+ 'vi': [('about', 'Giới thiệu'), ('programs', 'Chương trình học'), ('student', 'Hỗ Trợ Du Học Sinh'), ('family', 'Bảo lãnh & Thẻ xanh'), ('qa', 'Hỏi đáp'), ('news', 'Tin tức'), ('contact', 'Liên hệ')],
+ 'en': [('about', 'About'), ('programs', 'Programs'), ('student', 'Student Services'), ('family', 'Sponsorship & Green Card'), ('qa', 'Q&A'), ('news', 'News'), ('contact', 'Contact')],
 }
 SUB = {
  'vi': {
+    'programs': [('programs', 'Tất cả chương trình học'), ('tei', 'The English Island (ESL)'), ('partners', 'Trường đối tác'), ('withchild', 'Du học cùng con')],
+    'student': [('student', 'Tổng quan hỗ trợ du học sinh'), ('transfer', 'Chuyển trường F-1'), ('reinstatement', 'Khôi phục tình trạng F-1'), ('hardship', 'Giấy phép làm việc khó khăn tài chính')],
     'family': [('family', 'Tổng quan bảo lãnh thân nhân'), ('i130', 'Đơn I-130 (Bảo lãnh người thân)'), ('n400', 'Thi quốc tịch (N-400)'), ('i94', 'Gia hạn I-94'), ('translation', 'Dịch thuật giấy tờ')],
-    'student': [('student', 'Tổng quan hỗ trợ du học sinh'), ('transfer', 'Chuyển trường F-1'), ('reinstatement', 'Khôi phục tình trạng F-1'), ('withchild', 'Du học cùng con'), ('partners', 'Trường đối tác')],
  },
  'en': {
+    'programs': [('programs', 'All programs'), ('tei', 'The English Island (ESL)'), ('partners', 'Partner schools'), ('withchild', 'Study with your child')],
+    'student': [('student', 'Student services overview'), ('transfer', 'F-1 school transfer'), ('reinstatement', 'F-1 reinstatement'), ('hardship', 'Economic hardship work permit')],
     'family': [('family', 'Family sponsorship overview'), ('i130', 'Petition for Alien Relative (I-130)'), ('n400', 'Naturalization (N-400)'), ('i94', 'I-94 extension'), ('translation', 'Document translation')],
-    'student': [('student', 'Student services overview'), ('transfer', 'F-1 school transfer'), ('reinstatement', 'F-1 reinstatement'), ('withchild', 'Study with your child'), ('partners', 'Partner schools')],
  },
 }
 
@@ -99,6 +102,8 @@ def header(lang, path, alt_path, section):
             current = section in FAMILY_IDS
         elif pid == 'student':
             current = section in STUDENT_IDS
+        elif pid == 'programs':
+            current = section in PROGRAM_IDS
         else:
             current = section == pid
         cur = ' aria-current="page"' if current else ''
@@ -136,10 +141,10 @@ def footer(lang):
     vi = lang == 'vi'
     info = [
         (url('about', lang), T(lang, 'Giới thiệu', 'About us')),
+        (url('qa', lang), T(lang, 'Hỏi đáp', 'Q&A')),
         (url('reviews', lang), T(lang, 'Đánh giá', 'Reviews')),
-        (url('partners', lang), T(lang, 'Trường đối tác', 'Partner schools')),
+        (NEWS_BASE[lang], T(lang, 'Tin tức', 'News')),
         (url('contact', lang), T(lang, 'Liên hệ', 'Contact')),
-        (url('tei', lang), 'The English Island'),
     ]
     fam = []
     for pid, label in SUB[lang]['family']:
@@ -149,8 +154,7 @@ def footer(lang):
     for pid, label in SUB[lang]['student']:
         if lang in PAGES.get(pid, {}):
             stu.append((url(pid, lang), label))
-    news = [(PAGES[NEWS_CATS[c]['id']][lang], NEWS_CATS[c][lang]) for c in NEWS_CAT_ORDER]
-    news.insert(0, (NEWS_BASE[lang], T(lang, 'Tất cả tin tức', 'All news')))
+    progs = [(url(pid, lang), label) for pid, label in SUB[lang]['programs'] if lang in PAGES.get(pid, {})]
     thanks = T(lang, 'Cảm ơn bạn đã đăng ký bản tin Du Học Cùng Con.', 'Thank you for subscribing to the Du Hoc Cung Con newsletter.')
     nl_title = T(lang, 'Nhận bản tin Du Học Cùng Con', 'Get the Du Hoc Cung Con newsletter')
     nl_btn = T(lang, 'Đăng ký', 'Subscribe')
@@ -188,9 +192,9 @@ def footer(lang):
 <p class="foot-tagline">{T(lang, "Đồng hành hôm nay – Kiến tạo tương lai", "Together today – Building tomorrow")}</p>
 <div class="foot-cols">
 {_foot_col(T(lang, "Thông tin", "Information"), info)}
-{_foot_col(T(lang, "Bảo lãnh thân nhân", "Family sponsorship"), fam)}
+{_foot_col(T(lang, "Chương trình học", "Programs"), progs)}
 {_foot_col(T(lang, "Hỗ trợ du học sinh", "Student services"), stu)}
-{_foot_col(T(lang, "Tin tức", "News"), news)}
+{_foot_col(T(lang, "Bảo lãnh & Thẻ xanh", "Sponsorship & Green Card"), fam)}
 {newsletter}
 </div>
 {legal}
@@ -597,6 +601,8 @@ def _section_for(pid):
         return 'family'
     if pid in STUDENT_IDS:
         return 'student'
+    if pid in PROGRAM_IDS:
+        return 'programs'
     return pid
 
 def main():
@@ -608,10 +614,10 @@ def main():
     for lang in ('vi', 'en'):
         latest = ''.join(post_card(a, lang) for a in arts[lang][:3])
         featured = featured_cases_html(lang, arts)
-        hp = pages_main.home(lang, latest, featured)
+        hp = pages_redesign.home(lang, latest, featured)
         render(PAGES['home'][lang], lang, hp, alt('home', lang), 'home', extra_head=org_jsonld())
         simple = {'about': pages_main.about, 'services': pages_services.services, 'family': pages_family.family,
-                  'i130': pages_family.i130, 'n400': pages_family.n400, 'i94': pages_family.i94, 'translation': pages_family.translation,
+                  'i130': pages_family.i130, 'hardship': pages_redesign.hardship, 'programs': pages_redesign.programs, 'qa': pages_redesign.qa, 'n400': pages_family.n400, 'i94': pages_family.i94, 'translation': pages_family.translation,
                   'student': pages_students.student, 'transfer': pages_students.transfer, 'withchild': pages_students.withchild,
                   'tei': pages_students.tei, 'reviews': pages_students.reviews, 'thanks': pages_contact.thanks,
                   'privacy': pages_contact.privacy, 'terms': pages_contact.terms, 'partners': pages_students.partners}

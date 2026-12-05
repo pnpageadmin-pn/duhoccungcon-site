@@ -21,6 +21,8 @@ SERVICES = [
   'School Transfer & SEVIS', 'Online SEVIS transfer support so F-1 students can change schools on time and stay in status.'),
  ('reinstatement', '🛡️', 'edu', 'Khôi phục tình trạng F-1', 'Chuẩn bị hồ sơ I-539 xin khôi phục tình trạng F-1 khi SEVIS bị chấm dứt.',
   'F-1 Reinstatement', 'Form I-539 packet preparation for students whose SEVIS record was terminated.'),
+ ('hardship', '💼', 'edu', 'Giấy phép làm việc khi khó khăn tài chính', 'Form I-765 diện (c)(3)(iii) cho sinh viên F-1 gặp biến cố tài chính ngoài tầm kiểm soát.',
+  'Economic hardship work permit', 'Form I-765 category (c)(3)(iii) for F-1 students facing unforeseen financial hardship.'),
  ('i130', '📄', 'imm', 'Đơn I-130 (Bảo lãnh người thân)', 'Chuẩn bị Form I-130 cho vợ/chồng, cha mẹ, con cái hoặc anh chị em, tùy điều kiện của người bảo lãnh.',
   'Petition for Alien Relative (I-130)', 'Form I-130 preparation for a spouse, parent, child, or sibling, depending on the petitioner’s eligibility.'),
  ('n400', '🇺🇸', 'imm', 'Thi quốc tịch (N-400)', 'Điền đơn N-400 và tài liệu ôn 100 câu hỏi lịch sử & công dân Mỹ.',
