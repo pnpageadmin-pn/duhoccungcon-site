@@ -184,18 +184,18 @@ def partners(lang):
              line=T('Học viện Anh ngữ tại Georgia; Du Học Cùng Con là đơn vị ủy quyền hỗ trợ sinh viên Việt Nam (Atlanta & Norcross). Cơ sở Norcross là cơ sở mới – sắp hoạt động.',
                     'An English-language institute in Georgia; Du Hoc Cung Con is the authorized Vietnamese student support partner (Atlanta & Norcross). The Norcross campus is new and opening soon.'),
              logo='logo-tei', href=url('tei', lang), img='tei-lobby'),
-        dict(name='Wichita State University', place=T('Hoa Kỳ', 'United States'), typ=T('Đại học', 'University'),
+        dict(name='Wichita State University', place=T('Kansas, Hoa Kỳ', 'Kansas, USA'), typ=T('Đại học', 'University'),
              line=T('Đối tác tuyển sinh đại học; chúng tôi lưu chứng nhận ủy quyền của nhà trường.',
                     'A university recruitment partner; we hold the school’s authorization certificate.'),
-             logo='logo-wichita', href=None, img=None, cert='cert-wichita'),
+             logo='logo-wichita', href='https://www.wichita.edu/', ext=True, img=None, cert='cert-wichita'),
         dict(name='Troy University', place=T('Alabama, Hoa Kỳ', 'Alabama, USA'), typ=T('Đại học', 'University'),
              line=T('Đối tác tuyển sinh đại học tại Alabama (“Alabama’s International University” theo giới thiệu của trường).',
                     'A university recruitment partner in Alabama (“Alabama’s International University,” in the school’s own description).'),
-             logo='logo-troy', href=None, img=None),
+             logo='logo-troy', href='https://www.troy.edu/', ext=True, img=None),
         dict(name='UCEDA International', place=T('Nhiều tiểu bang (ngôn ngữ)', 'Multiple U.S. states (language school)'), typ=T('ESL / nghề nghiệp', 'ESL / career'),
              line=T('Trường ngôn ngữ với nhiều cơ sở; học phí từng cơ sở được nêu trong bảng tham khảo bên dưới.',
                     'A language school with multiple campuses; campus tuition is listed in the reference table below.'),
-             logo=None, href=None, img='uceda', cert='cert-uceda'),
+             logo=None, href='https://uceda.edu/', ext=True, img='uceda', cert='cert-uceda'),
     ]
     cards = []
     for sc in schools:
@@ -209,8 +209,9 @@ def partners(lang):
         cls = 'school-card featured reveal' if sc.get('featured') else 'school-card reveal'
         inner = f'<div class="media">{media}</div><div class="body"><h3>{e(sc["name"])}</h3><p class="meta">{e(sc["place"])} · {e(sc["typ"])}</p><p>{e(sc["line"])}</p>'
         if sc.get('href'):
-            inner += f'<span class="more">{T("Xem trang trường →", "View school page →")}</span>'
-            cards.append(f'<a class="{cls}" href="{sc["href"]}">{inner}</div></a>')
+            inner += f'<span class="more">{T("Xem trang web của trường →", "Visit school website →")}</span>'
+            tgt = ' target="_blank" rel="noopener"' if sc.get('ext') else ''
+            cards.append(f'<a class="{cls}" href="{sc["href"]}"{tgt}>{inner}</div></a>')
         else:
             cards.append(f'<div class="{cls}">{inner}</div></div>')
     tuition_note = T('Học phí mang tính tham khảo, có thể thay đổi tùy trường và chương trình.', 'Tuition is approximate and may change by school and program.')
@@ -220,7 +221,7 @@ def partners(lang):
     rows = [
         ['The English Island — Atlanta', 'Georgia', 'ESL', na],
         ['The English Island — Norcross ' + T('(cơ sở mới – sắp hoạt động)', '(new campus – opening soon)'), 'Georgia', 'ESL', na],
-        ['Wichita State University', T('Hoa Kỳ', 'United States'), T('Đại học', 'University'), na],
+        ['Wichita State University', 'Kansas', T('Đại học', 'University'), na],
         ['Troy University', 'Alabama', T('Đại học', 'University'), na],
         ['UCEDA — Irvine', 'California', 'ESL', T('Khoảng $4,200/năm (khoảng $385/tháng)', 'About $4,200/year (about $385/month)')],
         ['UCEDA — Atlanta', 'Georgia', 'ESL', T('Khoảng $1,299/khoá 7 tuần', 'About $1,299 per 7-week term')],
