@@ -166,7 +166,7 @@ def home(lang, latest_posts_html, featured_html=''):
          T("Đơn I-765 diện (c)(3)(iii) cho sinh viên F-1 gặp biến cố tài chính ngoài tầm kiểm soát, sau khi DSO đề xuất. USCIS quyết định.", "Form I-765 category (c)(3)(iii) for F-1 students hit by unforeseen financial hardship, after a DSO recommendation. USCIS decides."),
          url('hardship', lang), T("Giấy phép làm việc", "Work permit")),
         ('5', T("Bảo lãnh & thẻ xanh khi có nhu cầu", "Family sponsorship & green card, when needed"),
-         T("Khi gia đình có nhu cầu trong tương lai: I-130, điều chỉnh tình trạng I-485, nhập quốc tịch N-400 — hỗ trợ chuẩn bị hồ sơ (non-attorney).", "When your family needs it later: I-130, adjustment of status (I-485), naturalization (N-400) — document preparation (non-attorney)."),
+         T("Khi gia đình có nhu cầu trong tương lai: I-130, điều chỉnh tình trạng I-485, nhập quốc tịch N-400 — hỗ trợ chuẩn bị hồ sơ.", "When your family needs it later: I-130, adjustment of status (I-485), naturalization (N-400) — document preparation."),
          url('family', lang), T("Bảo lãnh thân nhân", "Family sponsorship")),
     ]
     journey = f'''<section class="section rd-journey-sec" id="hanh-trinh"><div class="wrap">

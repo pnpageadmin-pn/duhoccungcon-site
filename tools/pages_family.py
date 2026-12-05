@@ -126,8 +126,8 @@ def family(lang):
     return finish_service(lang, 'family', body,
         T('Bảo lãnh thân nhân tại Mỹ – Chuẩn bị hồ sơ I-130, I-485, N-400 | Du Học Cùng Con',
           'Family Sponsorship – I-130, I-485, N-400 Form Preparation | Du Hoc Cung Con'),
-        T('Du Học Cùng Con tại Georgia hỗ trợ chuẩn bị hồ sơ bảo lãnh thân nhân (non-attorney) trên toàn nước Mỹ: I-130, I-485, DS-260, N-400. Đặt lịch hẹn để mở hồ sơ.',
-          'Du Hoc Cung Con in Georgia helps prepare family sponsorship filings (non-attorney) nationwide: I-130, I-485, DS-260, N-400. Book an appointment to open a file.'))
+        T('Du Học Cùng Con tại Georgia hỗ trợ chuẩn bị hồ sơ bảo lãnh thân nhân trên toàn nước Mỹ: I-130, I-485, DS-260, N-400. Đặt lịch hẹn để mở hồ sơ.',
+          'Du Hoc Cung Con in Georgia helps prepare family sponsorship filings nationwide: I-130, I-485, DS-260, N-400. Book an appointment to open a file.'))
 
 
 def i130(lang):
@@ -171,8 +171,8 @@ def i130(lang):
     return finish_service(lang, 'i130', body,
         T('Đơn I-130 (Bảo lãnh người thân) – Chuẩn bị hồ sơ | Du Học Cùng Con',
           'Form I-130 Petition for Alien Relative – Document Preparation | Du Hoc Cung Con'),
-        T('Du Học Cùng Con tại Georgia hỗ trợ chuẩn bị Form I-130 (non-attorney) cho vợ/chồng, cha mẹ, con cái hoặc anh chị em. Đặt lịch hẹn trên toàn nước Mỹ.',
-          'Du Hoc Cung Con in Georgia helps prepare Form I-130 (non-attorney) for a spouse, parent, child, or sibling. Book an appointment — we support clients nationwide.'))
+        T('Du Học Cùng Con tại Georgia hỗ trợ chuẩn bị Form I-130 cho vợ/chồng, cha mẹ, con cái hoặc anh chị em. Đặt lịch hẹn trên toàn nước Mỹ.',
+          'Du Hoc Cung Con in Georgia helps prepare Form I-130 for a spouse, parent, child, or sibling. Book an appointment — we support clients nationwide.'))
 
 
 def n400(lang):
@@ -217,8 +217,8 @@ def n400(lang):
     return finish_service(lang, 'n400', body,
         T('Thi quốc tịch Mỹ (N-400) – Chuẩn bị hồ sơ | Du Học Cùng Con',
           'U.S. Naturalization (Form N-400) – Document Preparation | Du Hoc Cung Con'),
-        T('Du Học Cùng Con tại Georgia hỗ trợ chuẩn bị đơn N-400 (non-attorney) và ôn 100 câu hỏi công dân. Đặt lịch hẹn — hỗ trợ trên toàn nước Mỹ.',
-          'Du Hoc Cung Con in Georgia helps prepare Form N-400 (non-attorney) and study for the 100 civics questions. Book an appointment — we support clients nationwide.'))
+        T('Du Học Cùng Con tại Georgia hỗ trợ chuẩn bị đơn N-400 và ôn 100 câu hỏi công dân. Đặt lịch hẹn — hỗ trợ trên toàn nước Mỹ.',
+          'Du Hoc Cung Con in Georgia helps prepare Form N-400 and study for the 100 civics questions. Book an appointment — we support clients nationwide.'))
 
 
 def i94(lang):
@@ -258,8 +258,8 @@ def i94(lang):
     return finish_service(lang, 'i94', body,
         T('Gia hạn I-94 tại Mỹ – Chuẩn bị đơn I-539 | Du Học Cùng Con',
           'I-94 Extension in the U.S. – Form I-539 Preparation | Du Hoc Cung Con'),
-        T('Du Học Cùng Con tại Georgia hỗ trợ kiểm tra I-94 và chuẩn bị Form I-539 gia hạn lưu trú (non-attorney). Đặt lịch hẹn — hỗ trợ trên toàn nước Mỹ.',
-          'Du Hoc Cung Con in Georgia helps review your I-94 and prepare Form I-539 to request an extension of stay (non-attorney). Book an appointment — nationwide support.'))
+        T('Du Học Cùng Con tại Georgia hỗ trợ kiểm tra I-94 và chuẩn bị Form I-539 gia hạn lưu trú. Đặt lịch hẹn — hỗ trợ trên toàn nước Mỹ.',
+          'Du Hoc Cung Con in Georgia helps review your I-94 and prepare Form I-539 to request an extension of stay. Book an appointment — nationwide support.'))
 
 
 def translation(lang):

@@ -122,7 +122,7 @@ def header(lang, path, alt_path, section):
     return f'''<a class="skip" href="#main">{"Bỏ qua đến nội dung" if vi else "Skip to content"}</a>
 {hint}
 <div class="topbar"><div class="wrap"><span class="tb-note">{"Đăng ký hoạt động tại Georgia · Hỗ trợ trên toàn nước Mỹ" if vi else "Registered in Georgia · Nationwide support"}</span>
-<a href="tel:{C["office_tel"]}">{icon("phone")} Office {C["office"]}</a>
+<a class="tel" href="tel:{C["office_tel"]}">{icon("phone")} Office {C["office"]}</a>
 <a href="{C["wa_link_office"]}" target="_blank" rel="noopener">{icon("wa")} WhatsApp</a>
 <a href="{C["zalo_link"]}" target="_blank" rel="noopener" data-copy="{C["msg1"]}" data-copy-msg="{"Đã sao chép số Zalo " if vi else "Zalo number copied: "}{C["msg1"]}">{icon("zalo")} Zalo</a>
 <a href="mailto:{C["email"]}">{icon("mail")} {C["email"]}</a>
@@ -177,7 +177,7 @@ def footer(lang):
 <div>{icon("building")}<span>{C["addr1"]}<br>{C["addr2"]}</span></div>
 <div>{icon("phone")}<span>Office {office_link()}<br>
 <span class="msg-line">{icon("sms")} {icon("zalo")} {icon("viber")} {icon("wa")} {mid}:
-<a href="tel:{C["msg1_tel"]}">{C["msg1"]}</a> · <a href="tel:{C["msg2_tel"]}">{C["msg2"]}</a></span></span></div>
+<a class="tel" href="tel:{C["msg1_tel"]}">{C["msg1"]}</a> · <a class="tel" href="tel:{C["msg2_tel"]}">{C["msg2"]}</a></span></span></div>
 </div>
 <div class="foot-social">
 <a href="{C["fb"]}" target="_blank" rel="noopener" aria-label="Facebook">{icon("fb")}</a>
@@ -186,7 +186,7 @@ def footer(lang):
     legal = f'''<div class="legal-block">
 <p class="disclaimer">{DISCLAIMER[lang]}</p>
 <p class="disclaimer compliance">{COMPLIANCE[lang]}</p>
-<p><strong>{e(C["company"])}</strong> — {T(lang, "đăng ký hoạt động tại Georgia (hỗ trợ trên toàn nước Mỹ)", "Registered in Georgia, serving clients nationwide")}. Email: <a href="mailto:{C["email"]}">{C["email"]}</a>. Office: {office_link()}.</p>
+<p><strong>{e(C["company"])}</strong> — {T(lang, "đăng ký hoạt động tại Georgia (hỗ trợ trên toàn nước Mỹ)", "Registered in Georgia, serving clients nationwide")}. Email: <a href="mailto:{C["email"]}">{C["email"]}</a>. Office: {office_link("tel")}.</p>
 </div>'''
     return f'''<footer class="site-footer">
 <div class="wrap">{band}
@@ -223,7 +223,7 @@ def org_jsonld():
         'address': {'@type': 'PostalAddress', 'streetAddress': C['addr1'], 'addressLocality': 'Atlanta', 'addressRegion': 'GA', 'postalCode': '30350', 'addressCountry': 'US'},
         'areaServed': 'US',
         'sameAs': [C['fb']],
-        'description': 'Immigration document preparation (non-attorney) and F-1 international student support. Registered in Georgia, serving clients nationwide.',
+        'description': 'Immigration document preparation and F-1 international student support. Registered in Georgia, serving clients nationwide.',
     }
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>'
 
@@ -245,7 +245,7 @@ def render(path, lang, page, alt_path=None, section=None, extra_head=''):
 <link rel="canonical" href="{BASE_URL}{path}">{alts}
 <meta property="og:type" content="{page.get("og_type", "website")}"><meta property="og:site_name" content="Du Học Cùng Con"><meta property="og:locale" content="{"vi_VN" if lang == "vi" else "en_US"}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE_URL}{path}"><meta property="og:image" content="{og_url}">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0B2A6B">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#002868">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/bvp-400-{"vietnamese" if lang == "vi" else "latin"}.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>

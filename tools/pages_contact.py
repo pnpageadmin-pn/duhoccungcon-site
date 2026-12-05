@@ -32,15 +32,23 @@ def contact(lang, base_url):
 <p class="form-note">{T("Biểu mẫu được gửi qua dịch vụ FormSubmit tới hộp thư info@duhoccungcon.com. Nếu biểu mẫu không gửi được, vui lòng bấm “Gửi qua email” hoặc gọi số Office.", "This form is delivered by FormSubmit to info@duhoccungcon.com. If it doesn’t go through, use “Send by email instead” or call our Office number.")}</p>
 </form>'''
     info = f'''<div class="card"><h3>{T("Liên hệ trực tiếp", "Contact us directly")}</h3><ul class="info-list">
-<li>{icon("phone")}<div><b>Office</b><a href="tel:{C["office_tel"]}">{C["office"]}</a></div></li>
+<li>{icon("phone")}<div><b>Office</b><a class="tel" href="tel:{C["office_tel"]}">{C["office"]}</a></div></li>
 <li>{icon("sms")}<div><b>SMS / Zalo / Viber / WhatsApp</b>
-<div class="msg-row">
-<a href="{C["sms_link"]}">{icon("sms")} {C["msg1"]}</a>
-<a href="{C["sms_link2"]}">{icon("sms")} {C["msg2"]}</a>
+<div class="msg-block">
+<div class="msg-item"><a class="tel" href="tel:{C["msg1_tel"]}">{C["msg1"]}</a>
+<div class="msg-pills">
+<a href="{C["sms_link"]}">{icon("sms")} SMS</a>
 <a href="{C["wa_link_office"]}" target="_blank" rel="noopener">{icon("wa")} WhatsApp</a>
-<a href="{C["wa_link"]}" target="_blank" rel="noopener">{icon("wa")}</a>
 <a href="{C["viber_link"]}">{icon("viber")} Viber</a>
 <a href="{C["zalo_link"]}" target="_blank" rel="noopener" data-copy="{C["msg1"]}" data-copy-msg="{T("Đã sao chép số Zalo ", "Zalo number copied: ")}{C["msg1"]}">{icon("zalo")} Zalo</a>
+</div></div>
+<div class="msg-item"><a class="tel" href="tel:{C["msg2_tel"]}">{C["msg2"]}</a>
+<div class="msg-pills">
+<a href="{C["sms_link2"]}">{icon("sms")} SMS</a>
+<a href="{C["wa_link"]}" target="_blank" rel="noopener">{icon("wa")} WhatsApp</a>
+<a href="{C["viber_link2"]}">{icon("viber")} Viber</a>
+<a href="{C["zalo_link2"]}" target="_blank" rel="noopener" data-copy="{C["msg2"]}" data-copy-msg="{T("Đã sao chép số Zalo ", "Zalo number copied: ")}{C["msg2"]}">{icon("zalo")} Zalo</a>
+</div></div>
 </div></div></li>
 <li id="zalo" hidden></li>
 <li>{icon("mail")}<div><b>Email</b><a href="mailto:{C["email"]}">{C["email"]}</a></div></li>

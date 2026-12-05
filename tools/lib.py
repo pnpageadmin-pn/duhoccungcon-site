@@ -187,8 +187,8 @@ def brand_alt():
 
 def geo_line(lang):
     if lang == 'vi':
-        return 'Du Học Cùng Con | PN Immigration & Education Services LLC – đăng ký hoạt động tại Georgia, chuyên chuẩn bị hồ sơ di trú (non-attorney) và hỗ trợ sinh viên quốc tế F-1 trên toàn nước Mỹ.'
-    return 'Du Hoc Cung Con | PN Immigration & Education Services LLC – registered in Georgia, specializing in immigration document preparation (non-attorney) and F-1 international student support nationwide.'
+        return 'Du Học Cùng Con | PN Immigration & Education Services LLC – đăng ký hoạt động tại Georgia, chuyên chuẩn bị hồ sơ di trú và hỗ trợ sinh viên quốc tế F-1 trên toàn nước Mỹ.'
+    return 'Du Hoc Cung Con | PN Immigration & Education Services LLC – registered in Georgia, specializing in immigration document preparation and F-1 international student support nationwide.'
 
 def geo_p(lang, cls='geo-line'):
     return f'<p class="{cls}">{e(geo_line(lang))}</p>'
