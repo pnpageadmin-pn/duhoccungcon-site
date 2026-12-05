@@ -3,6 +3,19 @@ from pages_base import *
 
 FORMSUBMIT = 'https://formsubmit.co/info@duhoccungcon.com'
 
+# 50 U.S. states + District of Columbia, English names, alphabetical (contact intake).
+US_STATES = [
+    'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado',
+    'Connecticut', 'Delaware', 'District of Columbia', 'Florida', 'Georgia',
+    'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky',
+    'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota',
+    'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire',
+    'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota',
+    'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island',
+    'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont',
+    'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming',
+]
+
 def contact(lang, base_url):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
     svc_opts = [T('Yêu cầu chung', 'General inquiry'), T('Bảo lãnh thân nhân / kết hôn', 'Family / marriage petition'), T('Thi quốc tịch (N-400)', 'Naturalization (N-400)'),
@@ -11,6 +24,16 @@ def contact(lang, base_url):
     thanks_url = base_url + url('thanks', lang)
     radios = ''.join(f'<label><input type="radio" name="contact_method" value="{v}"{" checked" if i == 0 else ""}> {v}</label>' for i, v in enumerate([T("Điện thoại", "Phone"), "Zalo", "WhatsApp", "Email"]))
     opts = ''.join(f'<option>{e(o)}</option>' for o in svc_opts)
+    live_opts = [
+        (T('Tôi đang ở Mỹ', 'I’m in the U.S.'), 'state'),
+        (T('Tôi đang ở Việt Nam', 'I’m in Vietnam'), ''),
+        (T('Tôi đang ở nước khác', 'I’m in another country'), 'country'),
+    ]
+    live_html = ''.join(
+        f'<option value="{e(lab)}"' + (f' data-show="{show}"' if show else '') + f'>{e(lab)}</option>'
+        for lab, show in live_opts
+    )
+    state_html = ''.join(f'<option value="{e(s)}">{e(s)}</option>' for s in US_STATES)
     form = f'''<form id="intake" class="form" action="{FORMSUBMIT}" method="POST" accept-charset="UTF-8">
 <h2 class="form-title">{cta_label(lang)}</h2>
 <p class="muted small">{T("Để lại thông tin, đội ngũ Du Học Cùng Con sẽ liên hệ để trao đổi và hướng dẫn lộ trình chi tiết cho bạn.", "Leave your details and our team will contact you to discuss your situation and next steps.")}</p>
@@ -21,15 +44,32 @@ def contact(lang, base_url):
 <div class="row two"><div class="field"><label for="f-name">{T("Họ và tên", "Full name")} <span class="req">*</span></label><input id="f-name" name="name" required autocomplete="name"></div>
 <div class="field"><label for="f-phone">{T("Số điện thoại", "Phone")} <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+1 …"></div></div>
 <div class="row two"><div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
-<div class="field"><label for="f-location">{T("Bạn đang sinh sống ở đâu?", "Where do you currently live?")}</label><input id="f-location" name="location" placeholder="{T("VD: Atlanta, GA / TP.HCM", "e.g. Atlanta, GA")}"></div></div>
+<div class="field"><label for="f-location">{T("Bạn đang sinh sống ở đâu?", "Where do you live?")} <span class="req">*</span></label>
+<select id="f-location" name="Noi_song" required data-live-where>
+<option value="" disabled selected>{T("— Chọn —", "— Select —")}</option>
+{live_html}
+</select></div></div>
+<div class="field is-conditional" id="field-state">
+<label for="f-state">{T("Bang (tiểu bang)", "State")} <span class="req">*</span></label>
+<select id="f-state" name="Bang" required autocomplete="address-level1">
+<option value="" disabled selected>{T("— Chọn bang —", "— Select a state —")}</option>
+<option value="N/A">{T("N/A — không ở Mỹ", "N/A — not in the U.S.")}</option>
+{state_html}
+</select>
+<p class="field-hint noscript-hint">{T("Chọn “N/A — không ở Mỹ” nếu bạn không sống tại Hoa Kỳ.", "Choose “N/A — not in the U.S.” if you do not live in the United States.")}</p>
+</div>
+<div class="field is-conditional" id="field-country">
+<label for="f-country">{T("Tên quốc gia", "Country")} <span class="req">*</span></label>
+<input id="f-country" name="Quoc_gia" type="text" autocomplete="country-name">
+<p class="field-hint noscript-hint">{T("Chỉ điền nếu bạn đang ở nước khác (không phải Mỹ hoặc Việt Nam).", "Fill in only if you live in a country other than the U.S. or Vietnam.")}</p>
+</div>
 <div class="field"><label for="f-service">{T("Dịch vụ quan tâm", "Service of interest")} <span class="req">*</span></label><select id="f-service" name="service" required><option value="">{T("— Chọn dịch vụ —", "— Select a service —")}</option>{opts}</select></div>
 <fieldset class="field"><legend data-for="contact_method">{T("Cách liên hệ mong muốn", "Preferred contact method")}</legend><div class="radios">{radios}</div></fieldset>
 <div class="field"><label for="f-message">{T("Nội dung cần hỗ trợ", "How can we help?")}</label><textarea id="f-message" name="message" placeholder="{T("Tình trạng hiện tại, mục tiêu, thời hạn cần lưu ý…", "Your current status, goals, any deadlines…")}"></textarea></div>
 <label class="consent"><input type="checkbox" name="sms_consent" value="yes"> <span>{T("Tôi đồng ý nhận tin nhắn SMS từ PN Immigration & Education Services LLC liên quan đến yêu cầu đặt lịch hẹn, lịch hẹn và cập nhật dịch vụ. Có thể áp dụng phí tin nhắn; trả lời STOP để hủy.", "I agree to receive SMS messages from PN Immigration & Education Services LLC about my inquiry, appointments, and service updates. Message rates may apply; reply STOP to opt out.")}</span></label>
 <label class="consent"><input type="checkbox" name="privacy_ack" value="yes" required> <span>{T("Tôi đã đọc", "I have read the")} <a href="{url("privacy", lang)}">{T("Chính sách bảo mật", "Privacy Policy")}</a> {T("và hiểu rằng PN Immigration & Education Services LLC không phải là công ty luật.", "and understand that PN Immigration & Education Services LLC is not a law firm.")} <span class="req">*</span></span></label>
-<div class="btn-row"><button class="btn btn-primary" type="submit" data-label="{T("Gửi yêu cầu", "Send request")}" data-sending="{T("Đang gửi…", "Sending…")}">{T("Gửi yêu cầu", "Send request")}</button>
-<a class="btn btn-outline" id="mailto-fallback" data-subject="{T("Yêu cầu đặt lịch hẹn", "Appointment request")}" href="mailto:{C["email"]}">{icon("mail")} {T("Gửi qua email", "Send by email instead")}</a></div>
-<p class="form-note">{T("Biểu mẫu được gửi qua dịch vụ FormSubmit tới hộp thư info@duhoccungcon.com. Nếu biểu mẫu không gửi được, vui lòng bấm “Gửi qua email” hoặc gọi số Office.", "This form is delivered by FormSubmit to info@duhoccungcon.com. If it doesn’t go through, use “Send by email instead” or call our Office number.")}</p>
+<div class="btn-row"><button class="btn btn-primary" type="submit" data-label="{T("Gửi yêu cầu", "Send request")}" data-sending="{T("Đang gửi…", "Sending…")}">{T("Gửi yêu cầu", "Send request")}</button></div>
+<p class="form-note">{T("Biểu mẫu được gửi qua dịch vụ FormSubmit tới hộp thư info@duhoccungcon.com. Nếu biểu mẫu không gửi được, vui lòng gọi số Office +1 (470) 915-1674 hoặc gửi email tới info@duhoccungcon.com.", "This form is delivered by FormSubmit to info@duhoccungcon.com. If it doesn’t go through, please call our Office number +1 (470) 915-1674 or email info@duhoccungcon.com.")}</p>
 </form>'''
     info = f'''<div class="card"><h3>{T("Liên hệ trực tiếp", "Contact us directly")}</h3><ul class="info-list">
 <li>{icon("phone")}<div><b>Office</b><a class="tel" href="tel:{C["office_tel"]}">{C["office"]}</a></div></li>

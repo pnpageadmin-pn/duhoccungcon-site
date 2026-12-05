@@ -76,7 +76,7 @@ DNS for .com (Hostinger zone): apex `A` and `www` point to the hosting website; 
 ## Contact form
 Posts to FormSubmit (`https://formsubmit.co/info@duhoccungcon.com`). The very first submission sends an activation email to
 info@duhoccungcon.com that must be confirmed once. After activation FormSubmit shows a random alias that can replace the email in
-`tools/pages_contact.py` (`FORMSUBMIT`) to hide the address from spammers. A "Send by email instead" mailto button is the fallback.
+`tools/pages_contact.py` (`FORMSUBMIT`) to hide the address from spammers.
 
 See `OWNER-NOTES.md` for items that need the owner's input before launch.
 

@@ -39,20 +39,38 @@
   // contact form
   var f=d.getElementById('intake');
   if(f){
+    var loc=f.querySelector('[data-live-where]');
+    var stateField=d.getElementById('field-state');
+    var state=d.getElementById('f-state');
+    var countryField=d.getElementById('field-country');
+    var country=d.getElementById('f-country');
+    function liveShown(){
+      var opt=loc && loc.selectedOptions && loc.selectedOptions[0];
+      return (opt && opt.getAttribute('data-show')) || '';
+    }
+    function syncLiveWhere(){
+      if(!loc||!state||!country) return;
+      var show=liveShown();
+      var inUS=show==='state', other=show==='country';
+      if(stateField) stateField.classList.toggle('is-open', inUS);
+      state.disabled=!inUS;
+      state.required=inUS;
+      var na=state.querySelector('option[value="N/A"]');
+      if(na){ na.hidden=inUS; na.disabled=inUS; }
+      if(!inUS){ state.selectedIndex=0; }
+      else if(state.value==='N/A'){ state.selectedIndex=0; }
+      if(countryField) countryField.classList.toggle('is-open', other);
+      country.disabled=!other;
+      country.required=other;
+      if(!other) country.value='';
+    }
+    if(loc){ loc.addEventListener('change', syncLiveWhere); syncLiveWhere(); }
     f.addEventListener('submit',function(e){
       var honey=f.querySelector('[name=_honey]');
       if(honey&&honey.value){e.preventDefault();return;}
       var sb=f.querySelector('[type=submit]');
       if(sb){sb.disabled=true;sb.textContent=sb.getAttribute('data-sending');setTimeout(function(){sb.disabled=false;sb.textContent=sb.getAttribute('data-label')},8000);}
     });
-    var mf=d.getElementById('mailto-fallback');
-    if(mf){mf.addEventListener('click',function(e){
-      e.preventDefault();
-      var get=function(n){var el=f.querySelector('[name="'+n+'"]');if(!el)return'';if(el.type==='radio'){var c=f.querySelector('[name="'+n+'"]:checked');return c?c.value:''}return el.value};
-      var fields=['name','phone','email','location','service','contact_method','message'];
-      var body=fields.map(function(n){var l=f.querySelector('[for="f-'+n+'"],[data-for="'+n+'"]');return (l?l.textContent.replace('*','').trim():n)+': '+get(n)}).join('\n');
-      location.href='mailto:info@duhoccungcon.com?subject='+encodeURIComponent(mf.getAttribute('data-subject')+' – '+get('name'))+'&body='+encodeURIComponent(body);
-    });}
   }
   // newsletter — FormSubmit ajax, inline thank-you
   d.querySelectorAll('form.newsletter-form').forEach(function(nf){

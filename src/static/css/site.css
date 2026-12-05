@@ -282,8 +282,13 @@ a.card:hover{transform:translateY(-2px);box-shadow:var(--shadow);color:inherit}
 .field label,.field legend{font-weight:600;font-size:.92rem;color:var(--navy)}
 .field .req{color:var(--red)}
 .field input,.field select,.field textarea{font:inherit;font-size:1rem;padding:.75em .85em;border:1px solid #cfc8ba;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.field select{-webkit-appearance:none;appearance:none;background-color:#fff;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path fill='%23002868' d='M1.1 1.2 6 6.1 10.9 1.2 12 2.3 6 8.3 0 2.3z'/></svg>");background-repeat:no-repeat;background-position:right .85em center;background-size:12px 8px;padding-right:2.2em}
 .field input:focus,.field select:focus,.field textarea:focus{outline:3px solid rgba(11,42,74,.18);border-color:var(--navy)}
 .field textarea{min-height:120px;resize:vertical}
+.field-hint{margin:0;font-size:.82rem;color:var(--muted);line-height:1.4}
+.js .noscript-hint{display:none}
+.js .field.is-conditional{display:none}
+.js .field.is-conditional.is-open{display:flex}
 fieldset.field{border:0;padding:0;margin:0 0 14px}
 .radios{display:flex;flex-wrap:wrap;gap:8px}
 .radios label{font-weight:500;color:var(--ink);display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.4em .9em;cursor:pointer;font-size:.92rem}
