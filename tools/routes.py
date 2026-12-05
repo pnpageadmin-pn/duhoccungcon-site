@@ -91,6 +91,7 @@ ARTICLE_CATS = {
     'bang-lai-xe-va-bao-hiem-xe-o-my': 'student',
     'tai-khoan-ngan-hang-va-diem-tin-dung-o-my': 'student',
     'bao-hiem-cho-khach-du-lich-du-hoc-sinh-dinh-cu': 'student',
+    'thuong-vien-bac-bo-quy-dinh-4-nam-luu-tru': 'student',
 }
 
 # Article -> matching service page (for in-article CTA)
@@ -113,6 +114,7 @@ ARTICLE_SERVICE = {
     'visa-f-1-co-duoc-di-lam-khong': 'student',
     'economic-hardship-work-permit-ead': 'student',
     'cac-loai-giay-phep-lam-viec-cho-du-hoc-sinh-f-1': 'student',
+    'thuong-vien-bac-bo-quy-dinh-4-nam-luu-tru': 'student',
 }
 
 FEATURED_CASES = [

@@ -47,6 +47,13 @@ def _resolve_out():
 
 OUT = _resolve_out()
 SRC = ROOT / 'src'
+LOGO_V = hashlib.sha1((SRC / 'static/img/logo.svg').read_bytes()).hexdigest()[:8]
+
+def brand_logo(lazy=False):
+    load = 'loading="lazy" decoding="async"' if lazy else 'fetchpriority="high" decoding="async"'
+    return (f'<img src="/assets/img/logo.svg?v={LOGO_V}" width="417" height="139" '
+            f'alt="{brand_alt()}" {load}>')
+
 CAT = {'case': ('Câu chuyện hồ sơ', 'Case stories'), 'study': ('Du học', 'Study in the U.S.'), 'immigration': ('Di trú', 'Immigration'),
        'news': ('Tin tức', 'News'), 'life': ('Cuộc sống tại Mỹ', 'Life in the U.S.')}
 
@@ -128,7 +135,7 @@ def header(lang, path, alt_path, section):
 <a href="mailto:{C["email"]}">{icon("mail")} {C["email"]}</a>
 <div class="lang lang-top" role="group" aria-label="Language">{lang_sw}</div></div></div>
 <header class="site-header"><div class="wrap">
-<a class="brand" href="{url("home", lang)}" aria-label="{brand_alt()}"><img src="/assets/img/logo-hd-300.webp" srcset="/assets/img/logo-hd-300.webp 300w, /assets/img/logo-hd-600.webp 600w, /assets/img/logo-hd-900.webp 900w" sizes="(min-width: 1400px) 260px, (min-width: 900px) 230px, 190px" width="300" height="78" alt="{brand_alt()}" fetchpriority="high"></a>
+<a class="brand" href="{url("home", lang)}" aria-label="{brand_alt()}">{brand_logo()}</a>
 <nav class="nav" id="nav" aria-label="{"Điều hướng chính" if vi else "Main navigation"}"><ul>{"".join(items)}</ul></nav>
 <div class="lang lang-m" role="group" aria-label="Language">{lang_sw}</div>
 <a class="btn btn-primary hdr-cta" href="{cta_href(lang)}">{cta_label(lang)}</a>
@@ -172,7 +179,7 @@ def footer(lang):
 </form></div>'''
     mid = 'SMS / Zalo / Viber / WhatsApp'
     band = f'''<div class="foot-band">
-<a class="foot-badge" href="{url("home", lang)}" aria-label="{brand_alt()}"><img src="/assets/img/logo-hd-300.webp" srcset="/assets/img/logo-hd-300.webp 300w, /assets/img/logo-hd-600.webp 600w" sizes="220px" width="300" height="78" alt="{brand_alt()}" loading="lazy"></a>
+<a class="foot-badge" href="{url("home", lang)}" aria-label="{brand_alt()}">{brand_logo(lazy=True)}</a>
 <div class="foot-band-info">
 <div>{icon("building")}<span>{C["addr1"]}<br>{C["addr2"]}</span></div>
 <div>{icon("phone")}<span>Office {office_link()}<br>
@@ -503,13 +510,17 @@ def article_page(a, lang, arts):
 <p>{T(lang, "Bạn cần hỗ trợ tương tự? Xem trang dịch vụ phù hợp hoặc đặt lịch hẹn với Du Học Cùng Con.", "Need similar support? See the matching service page or book an appointment with Du Hoc Cung Con.")}</p>
 <div class="btn-row"><a class="btn btn-outline" href="{url(spid, lang)}">{e(svc_label)} →</a>
 <a class="btn btn-primary" href="{cta_href(lang)}">{cta_label(lang)}</a></div></div>'''
-    body += cover + sec(f'<article class="prose">{rich(a["body"])}</article>{video_links(a["videos"], lang)}{cta}<p><a href="{NEWS_BASE[lang]}">← {"Tất cả bài viết" if vi else "All articles"}</a></p>', narrow=True) + rel + cta_band(lang)
+    faqs = a.get('faqs') or []
+    faq_html = faq_block(lang, faqs) if faqs else ''
+    body += cover + sec(f'<article class="prose">{rich(a["body"])}</article>{faq_html}{video_links(a["videos"], lang)}{cta}<p><a href="{NEWS_BASE[lang]}">← {"Tất cả bài viết" if vi else "All articles"}</a></p>', narrow=True) + rel + cta_band(lang)
     ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': a['title'], 'description': a['description'], 'inLanguage': lang,
           'author': {'@type': 'Organization', 'name': 'Du Học Cùng Con', 'legalName': C['company']},
           'publisher': {'@type': 'Organization', 'name': 'Du Học Cùng Con', 'legalName': C['company']}}
     if a['date']: ld['datePublished'] = a['date']
+    if a.get('cover') and a['cover'] in IMAGES:
+        ld['image'] = BASE_URL + '/assets/img/' + IMAGES[a['cover']]['variants'][-1][1]
     return {'title': f'{a["title"]} | {"Du Học Cùng Con" if vi else "Du Hoc Cung Con"}', 'desc': a['description'], 'body': body, 'og': a.get('cover') if a.get('cover') in IMAGES else None,
-            'og_type': 'article', 'ld': '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>'}
+            'og_type': 'article', 'ld': '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>' + faq_ld(faqs)}
 
 def _news_head(lang, title, lead, crumbs):
     return hero(lang, title, lead, crumbs)
@@ -634,7 +645,7 @@ def main():
             render(PAGES[pid][lang], lang, news_index(lang, arts, cat=c), alt(pid, lang), 'news')
         for a in arts[lang]:
             p = article_page(a, lang, arts)
-            render(a['url'], lang, p, a['alt'], 'news', extra_head=p['ld'])
+            render(a['url'], lang, p, a['alt'], 'news')
     for pid, lang, _ in PORTED:
         other = 'en' if lang == 'vi' else 'vi'
         a2 = PAGES[pid].get(other) if (pid, other) in PORTED_META else None

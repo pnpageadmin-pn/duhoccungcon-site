@@ -1626,5 +1626,21 @@
       ]
     ],
     "alt": "Văn phòng Du Học Cùng Con tại Georgia, Hoa Kỳ"
+  },
+  "news-ds-rule": {
+    "src": "news-ds-rule-1200.webp",
+    "w": 1200,
+    "h": 630,
+    "variants": [
+      [
+        640,
+        "news-ds-rule-640.webp"
+      ],
+      [
+        1200,
+        "news-ds-rule-1200.webp"
+      ]
+    ],
+    "alt": "Thượng viện Mỹ bác bỏ việc tiến hành S.J.Res.213, du học sinh vẫn lưu trú theo Duration of Status (D/S)"
   }
 }
