@@ -451,11 +451,17 @@ def _rewrite_copy(body):
         body = body.replace(a, b)
     # Office number replacements (do not touch TEI campus numbers 678-324 / 404-973)
     phone_pats = [
-        (r'\+1\s*\(678\)\s*696[-\s]*6868', '+1 (470) 915-1674'),
-        (r'\(678\)\s*696[-\s]*6868', '(470) 915-1674'),
-        (r'678[-\s]*696[-\s]*6868', '470-915-1674'),
-        (r'tel:\+?1?6786966868', 'tel:+14709151674'),
-        (r'16786966868', '14709151674'),
+        (r'\+1\s*\(678\)\s*696[-\s]*6868', '+1 (470) 760-6398'),
+        (r'\(678\)\s*696[-\s]*6868', '(470) 760-6398'),
+        (r'678[-\s]*696[-\s]*6868', '470-760-6398'),
+        (r'tel:\+?1?6786966868', 'tel:+14707606398'),
+        (r'16786966868', '14707606398'),
+        # Former office number (replaced Dec 2026)
+        (r'\+1\s*\(470\)\s*915[-\s]*1674', '+1 (470) 760-6398'),
+        (r'\(470\)\s*915[-\s]*1674', '(470) 760-6398'),
+        (r'470[-\s]*915[-\s]*1674', '470-760-6398'),
+        (r'tel:\+?1?4709151674', 'tel:+14707606398'),
+        (r'14709151674', '14707606398'),
     ]
     for pat, repl in phone_pats:
         body = re.sub(pat, repl, body)
@@ -469,7 +475,7 @@ def _rewrite_copy(body):
         r'84938553499',
     ]
     for pat in vn_pats:
-        body = re.sub(pat, '+1 (470) 915-1674', body)
+        body = re.sub(pat, '+1 (470) 760-6398', body)
     body = body.replace('cần thời thêm thời gian', 'cần thêm thời gian')
     body = re.sub(r'\bP2P\b', 'Du Học Cùng Con', body)
     # Brand: bare company name in running copy -> Du Học Cùng Con (keep LLC in legal phrases)

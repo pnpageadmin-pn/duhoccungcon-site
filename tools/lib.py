@@ -56,16 +56,16 @@ def prefix_html(html):
     return srcset_re.sub(srcset, html)
 
 C = {
-    'office': '+1 (470) 915-1674', 'office_tel': '+14709151674',
-    'hotline': '+1 (470) 915-1674', 'hotline_tel': '+14709151674',  # aliases so older callers still work
-    'msg1': '+1 (470) 915-1674', 'msg1_tel': '+14709151674',
+    'office': '+1 (470) 760-6398', 'office_tel': '+14707606398',
+    'hotline': '+1 (470) 760-6398', 'hotline_tel': '+14707606398',  # aliases so older callers still work
+    'msg1': '+1 (470) 760-6398', 'msg1_tel': '+14707606398',
     'msg2': '+1 (657) 263-6754', 'msg2_tel': '+16572636754',
     'wa': '+1 (657) 263-6754', 'wa_link': 'https://wa.me/16572636754', 'wa_tel': '+16572636754',
-    'wa_link_office': 'https://wa.me/14709151674',
-    'viber_link': 'viber://chat?number=%2B14709151674',
+    'wa_link_office': 'https://wa.me/14707606398',
+    'viber_link': 'viber://chat?number=%2B14707606398',
     'viber_link2': 'viber://chat?number=%2B16572636754',
-    'sms_link': 'sms:+14709151674', 'sms_link2': 'sms:+16572636754',
-    'zalo_link': 'https://zalo.me/14709151674', 'zalo_link2': 'https://zalo.me/16572636754',
+    'sms_link': 'sms:+14707606398', 'sms_link2': 'sms:+16572636754',
+    'zalo_link': 'https://zalo.me/14707606398', 'zalo_link2': 'https://zalo.me/16572636754',
     'email': 'info@duhoccungcon.com',
     'addr1': '8735 Dunwoody Place #12061', 'addr2': 'Atlanta, GA 30350, USA',
     'vn_office': 'Sophia Lawfirm Office, Indochina Park Tower, 04 Nguyen Dinh Chieu, Tan Dinh Ward, HCMC, Vietnam',

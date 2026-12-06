@@ -12,8 +12,8 @@ def edit(fname, pairs, field='body'):
 
 REM_VI = '<p><em>Lưu ý: trong suốt thời gian học, du học sinh cần duy trì tình trạng F-1 hợp lệ — học toàn thời gian và chỉ làm việc khi được phép. Mọi thủ tục đều phải trung thực và đúng quy định của USCIS và SEVP; không có kết quả nào được bảo đảm.</em></p>'
 REM_EN = '<p><em>Note: throughout your studies you must maintain valid F-1 status — study full-time and work only when authorized. Every step must be truthful and follow USCIS and SEVP rules; no outcome is guaranteed.</em></p>'
-OFFICIAL_VI = '☎️ Office: <strong>+1 (470) 915-1674</strong> | WhatsApp/ Zalo/ Viber: <strong>+1 (470) 915-1674</strong>, <strong>+1 (657) 263-6754</strong>'
-OFFICIAL_EN = '☎️ Office: <strong>+1 (470) 915-1674</strong> | WhatsApp / Zalo / Viber: <strong>+1 (470) 915-1674</strong>, <strong>+1 (657) 263-6754</strong>'
+OFFICIAL_VI = '☎️ Office: <strong>+1 (470) 760-6398</strong> | WhatsApp/ Zalo/ Viber: <strong>+1 (470) 760-6398</strong>, <strong>+1 (657) 263-6754</strong>'
+OFFICIAL_EN = '☎️ Office: <strong>+1 (470) 760-6398</strong> | WhatsApp / Zalo / Viber: <strong>+1 (470) 760-6398</strong>, <strong>+1 (657) 263-6754</strong>'
 
 # Nursing article: remove "immigration route" framing, VN phone
 edit('vi--hoc-nganh-nursing-tai-my.json', [('Học ngành Nursing tại Mỹ – Lộ trình nhanh, chi phí hợp lý, cơ hội định cư cao', 'Học ngành Nursing tại Mỹ – Lộ trình rõ ràng, chi phí hợp lý, nghề nghiệp ổn định')], 'title')
@@ -28,7 +28,7 @@ edit('vi--hoc-nganh-nursing-tai-my.json', [
  ('Cần chuẩn bị hồ sơ đúng ngay từ đầu để tăng tỷ lệ đậu', 'Cần chuẩn bị hồ sơ đầy đủ, trung thực ngay từ đầu'),
  ('👉 Vì vậy, việc đi qua đơn vị tư vấn có kinh nghiệm là rất quan trọng', '👉 Vì vậy, có người đồng hành am hiểu hồ sơ nhập học là rất hữu ích'),
  ('✔️ Tăng tỷ lệ vào chương trình Nursing<br>✔️ Hướng dẫn lộ trình định cư rõ ràng', '✔️ Hỗ trợ chuẩn bị hồ sơ nhập học đầy đủ<br>✔️ Giải thích rõ quy định F-1 và OPT trong và sau khi học'),
- ('📱 WhatsApp/Zalo/Viber: (657) 263-6754 | +84-093-855-3499', '📱 WhatsApp/Zalo/Viber: +1 (470) 915-1674 | +1 (657) 263-6754'),
+ ('📱 WhatsApp/Zalo/Viber: (657) 263-6754 | +84-093-855-3499', '📱 WhatsApp/Zalo/Viber: +1 (470) 760-6398 | +1 (657) 263-6754'),
 ])
 d = json.loads((A/'vi--hoc-nganh-nursing-tai-my.json').read_text())
 if 'Dễ xin việc & có cơ hội định cư' in d.get('description',''):
