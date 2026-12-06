@@ -84,6 +84,15 @@ FORMS = [  # existing Google Forms from the old Contact page
     ('🤝', 'Customer Service Careers', {'vi': 'Tuyển dụng chăm sóc khách hàng', 'en': 'Customer service job applications'}, 'https://forms.gle/E4yygtVvTYDUzJfs5'),
 ]
 
+def form_cards(lang):
+    """Google Form intake cards. URLs and labels live in FORMS — do not hardcode elsewhere."""
+    return ''.join(
+        f'<a class="form-card" href="{u}" target="_blank" rel="noopener">'
+        f'<span class="icon-badge" aria-hidden="true">{ic}</span>'
+        f'<span><b>{e(n)} ↗</b><span>{e(d[lang])}</span></span></a>'
+        for ic, n, d, u in FORMS
+    )
+
 def url(pid, lang):
     return PAGES[pid][lang] or PAGES[pid]['vi' if lang == 'en' else 'en']
 
@@ -335,7 +344,7 @@ def cta_band(lang, title=None, text=None):
     return (
         '<section class="section"><div class="wrap"><div class="cta-band">'
         f'<div><h2>{e(title)}</h2><p>{e(text)}</p><div class="btn-row"><a class="btn btn-primary" href="{cta_href(lang)}">{cta_label(lang)}</a>'
-        f'<a class="btn btn-ghost" href="{url("contact", lang)}#bieu-mau">{"Mở hồ sơ theo dịch vụ" if vi else "Open a case by service"}</a></div></div>'
+        f'<a class="btn btn-ghost" href="{url("forms", lang)}">{"Mở hồ sơ theo dịch vụ" if vi else "Open a case by service"}</a></div></div>'
         '<div class="contacts">'
         f'<a href="tel:{C["office_tel"]}">{icon("phone")}<span>{C["office"]}<small>Office</small></span></a>'
         f'<a href="{C["wa_link_office"]}" target="_blank" rel="noopener">{icon("wa")}<span>{C["msg1"]}<small>{mid}</small></span></a>'

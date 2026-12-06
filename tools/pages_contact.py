@@ -100,7 +100,6 @@ def contact(lang, base_url):
 <li><strong>{T("Tiếp nhận:", "Intake:")}</strong> {T("thông tin của bạn được chuyển tới đội ngũ PN.", "your details reach the PN team.")}</li>
 <li><strong>{T("Rà soát chuyên môn:", "Review:")}</strong> {T("đánh giá thông tin theo tiêu chuẩn USCIS hoặc quy định tuyển sinh của trường.", "your information is reviewed against USCIS standards or the admissions requirements of your target school.")}</li>
 <li><strong>{T("Liên hệ trực tiếp:", "Direct contact:")}</strong> {T("PN sẽ xếp lịch gọi điện hoặc gặp trực tuyến để trao đổi lộ trình chi tiết.", "PN schedules a call or online meeting to discuss your detailed roadmap.")}</li></ol></div>'''
-    cards = ''.join(f'<a class="form-card" href="{u}" target="_blank" rel="noopener"><span class="icon-badge" aria-hidden="true">{ic}</span><span><b>{e(n)} ↗</b><span>{e(d[lang])}</span></span></a>' for ic, n, d, u in FORMS)
     body = hero(lang, T('Liên hệ & đặt lịch hẹn', 'Contact us & book an appointment'),
                 T('Quý phụ huynh và các bạn sinh viên có thể liên hệ Du Học Cùng Con (PN Immigration &amp; Education Services LLC) bằng cách điền thông tin qua biểu mẫu bên dưới. Đội ngũ của chúng tôi luôn sẵn sàng lắng nghe, giải đáp thắc mắc và hỗ trợ kịp thời về thủ tục sinh viên quốc tế F-1, chuyển trường SEVIS cũng như chuẩn bị hồ sơ hành chính di trú tại Mỹ.',
                   'Parents and students can reach Du Hoc Cung Con (PN Immigration &amp; Education Services LLC) by filling out the form below. Our team is always ready to listen, answer your questions, and provide timely support with F-1 international student procedures, SEVIS school transfers, and U.S. immigration paperwork preparation.'),
@@ -109,13 +108,95 @@ def contact(lang, base_url):
     body += sec(f'<div class="contact-layout"><div id="tu-van" class="contact-main">{form}{steps}</div><aside class="contact-aside">{office_fig}{info}</aside></div>', id='dat-lich-hen')
     body += sec(f'''<h2>{T("Mở hồ sơ theo dịch vụ", "Open a case by service")}</h2>
 <p class="muted">{T("Chọn đúng biểu mẫu Google Form cho dịch vụ của bạn. Các câu hỏi chuyên sâu sẽ hiển thị để bạn điền thông tin chính xác; bạn sẽ nhận email tóm tắt nội dung đã gửi.", "Pick the Google Form for your service. Detailed questions will appear so you can provide accurate information, and you’ll receive an email summary of your answers.")}</p>
-<div class="forms-grid is-spaced">{cards}</div>''', 'alt', id='bieu-mau')
+<div class="forms-grid is-spaced">{form_cards(lang)}</div>''', 'alt', id='bieu-mau')
     body += sec(f'''<h2>{T("Chính sách liên lạc qua SMS & quyền riêng tư", "SMS communication & privacy")}</h2>
 <p>{T("PN Immigration & Education Services LLC có thể liên lạc với khách hàng qua tin nhắn SMS liên quan đến yêu cầu đặt lịch hẹn, lịch hẹn, dịch vụ đã yêu cầu, yêu cầu cung cấp tài liệu và cập nhật liên quan đến dịch vụ khi khách hàng điền form và cung cấp sự đồng ý phù hợp.", "PN Immigration & Education Services LLC may communicate with clients via SMS regarding appointment inquiries, appointment scheduling, requested services, document requests, and service-related updates once appropriate consent has been provided.")}</p>
 <p>{T("PN Immigration & Education Services không bán, cho thuê hoặc chia sẻ thông tin cá nhân của khách hàng, bao gồm số điện thoại, cho bất kỳ bên thứ ba nào vì mục đích tiếp thị.", "PN Immigration & Education Services does not sell, rent, or share clients’ personal information, including phone numbers, with any third parties for marketing purposes.")} <a href="{url("privacy", lang)}">{T("Xem Chính sách bảo mật", "Read our Privacy Policy")}</a></p>''', narrow=True)
     return {'title': T('Liên hệ Du Học Cùng Con | Đặt lịch hẹn', 'Contact Du Hoc Cung Con | Book an appointment'),
             'desc': T('Liên hệ Du Học Cùng Con | PN Immigration & Education Services: Office +1 (470) 915-1674, SMS/Zalo/Viber/WhatsApp +1 (470) 915-1674 và +1 (657) 263-6754, info@duhoccungcon.com.', 'Contact Du Hoc Cung Con | PN Immigration & Education Services: Office +1 (470) 915-1674, SMS/Zalo/Viber/WhatsApp +1 (470) 915-1674 and +1 (657) 263-6754, info@duhoccungcon.com.'),
             'body': body}
+
+def forms(lang):
+    vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
+    lead = T(
+        'Chọn đúng biểu mẫu Google Form cho dịch vụ của bạn. Các câu hỏi chuyên sâu sẽ hiển thị để bạn điền thông tin chính xác; bạn sẽ nhận email tóm tắt nội dung đã gửi.',
+        'Pick the Google Form for your service. Detailed questions will appear so you can provide accurate information, and you’ll receive an email summary of your answers.',
+    )
+    body = hero(
+        lang,
+        T('Biểu mẫu hồ sơ', 'Case intake forms'),
+        lead,
+        [(T('Liên hệ', 'Contact'), url('contact', lang)), (T('Biểu mẫu hồ sơ', 'Forms'), None)],
+        cls='is-compact',
+    )
+    label = T('Mở hồ sơ theo dịch vụ', 'Open a case by service')
+    body += sec(
+        f'<h2 class="visually-hidden">{e(label)}</h2>'
+        f'<div class="forms-grid" role="list" aria-label="{e(label)}">{form_cards(lang)}</div>',
+        'is-tight',
+        id='bieu-mau',
+    )
+
+    def _guide_line(name, subtitle):
+        sub = subtitle.rstrip('.')
+        return f'<li><b>{e(name)}</b> — {e(sub)}.</li>'
+
+    guide = '<ul class="form-guide">' + ''.join(_guide_line(n, d[lang]) for ic, n, d, u in FORMS) + '</ul>'
+    body += sec(
+        f'<h2>{T("Chọn biểu mẫu nào?", "Which form should I use?")}</h2>'
+        f'<p class="muted">{T("Mỗi biểu mẫu dành cho một nhu cầu cụ thể. Chọn đúng form để các câu hỏi khớp với hồ sơ của bạn.", "Each form is for a specific request. Choose the one that matches your situation so the questions fit your case.")}</p>'
+        f'{guide}',
+        'alt',
+        narrow=True,
+    )
+    body += sec(
+        f'<h2>{T("Sau khi gửi", "After you submit")}</h2>\n'
+        f'<p>{T("Đội ngũ Du Học Cùng Con rà soát thông tin bạn đã gửi và liên hệ lại với bạn qua email hoặc điện thoại.", "The Du Hoc Cung Con team reviews the information you submitted and will contact you by email or phone.")}</p>',
+        narrow=True,
+    )
+    mid = 'SMS / Zalo / Viber / WhatsApp'
+    body += sec(
+        f'<div class="forms-help">\n'
+        f'<h2>{T("Cần hỗ trợ điền form?", "Need help with a form?")}</h2>\n'
+        f'<p>{T("Nếu bạn cần hỗ trợ khi điền biểu mẫu, hãy nhắn tin hoặc gọi cho chúng tôi. Chúng tôi làm việc trực tuyến và hỗ trợ khách hàng trên toàn nước Mỹ.", "If you need help completing a form, message or call us. We work online and support clients across the United States.")}</p>\n'
+        f'<p>Office: <a class="tel" href="tel:{C["office_tel"]}">{C["office"]}</a><br>\n'
+        f'{mid}: <a class="tel" href="tel:{C["msg1_tel"]}">{C["msg1"]}</a> &middot; <a class="tel" href="tel:{C["msg2_tel"]}">{C["msg2"]}</a><br>\n'
+        f'Email: <a href="mailto:{C["email"]}">{C["email"]}</a></p>\n'
+        f'<div class="btn-row"><a class="btn btn-primary" href="{cta_href(lang)}">{cta_label(lang)}</a></div>\n'
+        f'<p class="muted small forms-note">{T("Thông tin bạn gửi chỉ được sử dụng để xử lý yêu cầu của bạn.", "The information you submit is used only to process your request.")} <a href="{url("privacy", lang)}">{T("Chính sách bảo mật", "Privacy Policy")}</a></p>\n'
+        f'</div>',
+        'alt',
+        narrow=True,
+    )
+    faqs = [
+        (
+            T('Tôi sẽ nhận được xác nhận sau khi gửi không?', 'Will I get a confirmation after I submit?'),
+            T('Có. Bạn sẽ nhận email tóm tắt nội dung đã gửi.', 'Yes. You’ll receive an email summary of what you submitted.'),
+        ),
+        (
+            T('Sau khi gửi biểu mẫu thì sao?', 'What happens after I submit the form?'),
+            T('Đội ngũ Du Học Cùng Con rà soát thông tin bạn đã gửi và liên hệ lại với bạn qua email hoặc điện thoại.', 'The Du Hoc Cung Con team reviews the information you submitted and will contact you by email or phone.'),
+        ),
+        (
+            T('Tôi có cần đến văn phòng không?', 'Do I need to come to the office?'),
+            T('Chúng tôi làm việc trực tuyến và hỗ trợ khách hàng trên toàn nước Mỹ (50 tiểu bang).', 'We work online and support clients nationwide across all 50 U.S. states.'),
+        ),
+        (
+            T('Làm sao để chọn đúng biểu mẫu?', 'How do I choose the right form?'),
+            T('Chọn biểu mẫu khớp với nhu cầu của bạn: nộp đơn I-20 (sinh viên đang ở Mỹ), bảo lãnh gia đình và kết hôn, chuyển trường và SEVIS, khôi phục visa và gia hạn I-20, giấy phép đi làm và SSN, hoặc tuyển dụng chăm sóc khách hàng.', 'Choose the form that matches your request: an I-20 application (for students in the U.S.), a family or marriage petition, a school and SEVIS transfer, restoring status and I-20 extension, a work permit and SSN, or a customer service job application.'),
+        ),
+    ]
+    body += sec(faq_block(lang, faqs), narrow=True)
+    return {
+        'title': T('Biểu mẫu hồ sơ trực tuyến | Du Học Cùng Con', 'Online intake forms | Du Hoc Cung Con'),
+        'desc': T(
+            'Chọn đúng Google Form cho I-20, bảo lãnh gia đình, chuyển trường, khôi phục F-1, giấy phép làm việc & SSN hoặc tuyển dụng. Bạn nhận email tóm tắt sau khi gửi.',
+            'Pick the Google Form for I-20, family petitions, school transfers, F-1 reinstatement, work permits & SSN, or careers. You get an email summary after you submit.',
+        ),
+        'body': body,
+        'ld': faq_ld(faqs),
+    }
+
 
 def thanks(lang):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)

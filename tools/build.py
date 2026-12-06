@@ -166,6 +166,7 @@ def logo_jsonld():
 FAMILY_IDS = {'family', 'n400', 'i94', 'translation', 'i130'}
 STUDENT_IDS = {'student', 'transfer', 'reinstatement', 'hardship'}
 PROGRAM_IDS = {'programs', 'partners', 'tei', 'withchild'}
+CONTACT_IDS = {'contact', 'forms'}
 
 NAV = {
  'vi': [('about', 'Giới thiệu'), ('programs', 'Chương trình học'), ('student', 'Hỗ Trợ Du Học Sinh'), ('family', 'Bảo lãnh & Thẻ xanh'), ('qa', 'Hỏi đáp'), ('news', 'Tin tức'), ('contact', 'Liên hệ')],
@@ -176,11 +177,13 @@ SUB = {
     'programs': [('programs', 'Tất cả chương trình học'), ('tei', 'The English Island (ESL)'), ('partners', 'Trường đối tác'), ('withchild', 'Du học cùng con')],
     'student': [('student', 'Tổng quan hỗ trợ du học sinh'), ('transfer', 'Chuyển trường F-1'), ('reinstatement', 'Khôi phục tình trạng F-1'), ('hardship', 'Giấy phép làm việc khó khăn tài chính')],
     'family': [('family', 'Tổng quan bảo lãnh thân nhân'), ('i130', 'Đơn I-130 (Bảo lãnh người thân)'), ('n400', 'Thi quốc tịch (N-400)'), ('i94', 'Gia hạn I-94'), ('translation', 'Dịch thuật giấy tờ')],
+    'contact': [('contact', 'Liên hệ & đặt lịch hẹn'), ('forms', 'Biểu mẫu hồ sơ')],
  },
  'en': {
     'programs': [('programs', 'All programs'), ('tei', 'The English Island (ESL)'), ('partners', 'Partner schools'), ('withchild', 'Study with your child')],
     'student': [('student', 'Student services overview'), ('transfer', 'F-1 school transfer'), ('reinstatement', 'F-1 reinstatement'), ('hardship', 'Economic hardship work permit')],
     'family': [('family', 'Family sponsorship overview'), ('i130', 'Petition for Alien Relative (I-130)'), ('n400', 'Naturalization (N-400)'), ('i94', 'I-94 extension'), ('translation', 'Document translation')],
+    'contact': [('contact', 'Contact & book an appointment'), ('forms', 'Forms')],
  },
 }
 
@@ -195,6 +198,8 @@ def header(lang, path, alt_path, section):
             current = section in STUDENT_IDS
         elif pid == 'programs':
             current = section in PROGRAM_IDS
+        elif pid == 'contact':
+            current = section in CONTACT_IDS
         else:
             current = section == pid
         cur = ' aria-current="page"' if current else ''
@@ -237,6 +242,7 @@ def footer(lang):
         (url('reviews', lang), T(lang, 'Đánh giá', 'Reviews')),
         (NEWS_BASE[lang], T(lang, 'Tin tức', 'News')),
         (url('contact', lang), T(lang, 'Liên hệ', 'Contact')),
+        (url('forms', lang), T(lang, 'Biểu mẫu hồ sơ', 'Forms')),
     ]
     fam = []
     for pid, label in SUB[lang]['family']:
@@ -860,10 +866,10 @@ def write_llms(arts):
     ]
     vi_pages = [('home', 'Trang chủ'), ('about', 'Giới thiệu'), ('student', 'Hỗ trợ du học sinh tại Mỹ'), ('transfer', 'Chuyển trường F-1 (SEVIS)'),
                 ('reinstatement', 'Khôi phục tình trạng F-1'), ('hardship', 'Giấy phép làm việc khi khó khăn tài chính'), ('family', 'Bảo lãnh thân nhân (các diện IR, F1–F4, ngày ưu tiên Visa Bulletin)'),
-                ('i130', 'Đơn I-130'), ('n400', 'Thi quốc tịch N-400'), ('i94', 'Gia hạn I-94'), ('translation', 'Dịch thuật giấy tờ'), ('qa', 'Hỏi đáp'), ('contact', 'Liên hệ & đặt lịch hẹn')]
+                ('i130', 'Đơn I-130'), ('n400', 'Thi quốc tịch N-400'), ('i94', 'Gia hạn I-94'), ('translation', 'Dịch thuật giấy tờ'), ('qa', 'Hỏi đáp'), ('contact', 'Liên hệ & đặt lịch hẹn'), ('forms', 'Biểu mẫu hồ sơ')]
     en_pages = [('home', 'Home'), ('about', 'About'), ('student', 'Student services in the U.S.'), ('transfer', 'F-1 school transfer (SEVIS)'),
                 ('reinstatement', 'F-1 reinstatement'), ('hardship', 'Economic hardship work permit'), ('family', 'Family sponsorship (IR, F1–F4, Visa Bulletin priority dates)'),
-                ('i130', 'Form I-130'), ('n400', 'Naturalization N-400'), ('i94', 'I-94 extension'), ('translation', 'Document translation'), ('qa', 'Q&A'), ('contact', 'Contact & book an appointment')]
+                ('i130', 'Form I-130'), ('n400', 'Naturalization N-400'), ('i94', 'I-94 extension'), ('translation', 'Document translation'), ('qa', 'Q&A'), ('contact', 'Contact & book an appointment'), ('forms', 'Intake forms')]
     lines += [f'- [{n}]({L(pid, "vi")})' for pid, n in vi_pages if PAGES.get(pid, {}).get('vi')]
     lines += ['', '## Main pages (English)']
     lines += [f'- [{n}]({L(pid, "en")})' for pid, n in en_pages if PAGES.get(pid, {}).get('en')]
@@ -880,6 +886,8 @@ def _section_for(pid):
         return 'student'
     if pid in PROGRAM_IDS:
         return 'programs'
+    if pid in CONTACT_IDS:
+        return 'contact'
     return pid
 
 def main():
@@ -897,7 +905,7 @@ def main():
                   'i130': pages_family.i130, 'hardship': pages_redesign.hardship, 'programs': pages_redesign.programs, 'qa': pages_redesign.qa, 'n400': pages_family.n400, 'i94': pages_family.i94, 'translation': pages_family.translation,
                   'student': pages_students.student, 'transfer': pages_students.transfer, 'withchild': pages_students.withchild,
                   'tei': pages_students.tei, 'reviews': pages_students.reviews, 'thanks': pages_contact.thanks,
-                  'privacy': pages_contact.privacy, 'terms': pages_contact.terms, 'partners': pages_students.partners}
+                  'privacy': pages_contact.privacy, 'terms': pages_contact.terms, 'forms': pages_contact.forms, 'partners': pages_students.partners}
         for pid, fn in simple.items():
             page = fn(lang)
             render(PAGES[pid][lang], lang, page, alt(pid, lang), _section_for(pid), extra_head=org_jsonld() if pid == 'about' else '')

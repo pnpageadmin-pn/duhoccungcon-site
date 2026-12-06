@@ -24,6 +24,7 @@ PAGES = {
     'news_schools':  {'vi': '/tin-tuc/truong-hoc-o-my/',          'en': '/en/news/us-institutions/'},
     'news_family':   {'vi': '/tin-tuc/bao-lanh-than-nhan/',       'en': '/en/news/family-sponsorship/'},
     'contact':       {'vi': '/lien-he/',                          'en': '/en/contact/'},
+    'forms':         {'vi': '/forms/',                            'en': '/en/forms/'},
     'thanks':        {'vi': '/cam-on/',                           'en': '/en/thank-you/'},
     'privacy':       {'vi': '/chinh-sach-bao-mat/',               'en': '/en/privacy-policy/'},
     'terms':         {'vi': '/dieu-khoan-su-dung/',               'en': '/en/terms/'},

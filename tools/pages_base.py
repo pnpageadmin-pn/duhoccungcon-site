@@ -1,13 +1,14 @@
 """Shared page helpers + service catalogue. Copy comes from the existing duhoccungcon.com pages."""
 from lib import *
 
-def hero(lang, title, lead='', crumbs=None):
+def hero(lang, title, lead='', crumbs=None, cls=''):
     cr = ''
     if crumbs:
         home = 'TRANG CHỦ' if lang == 'vi' else 'HOME'
         parts = [f'<a href="{url("home", lang)}">{home}</a>'] + [f'<a href="{u}">{e(t)}</a>' if u else e(t) for t, u in crumbs]
         cr = '<nav class="crumbs" aria-label="breadcrumb">' + ' > '.join(parts) + '</nav>'
-    return f'<section class="page-hero"><div class="wrap">{cr}<h1>{e(title)}</h1>' + (f'<p class="lead">{lead}</p>' if lead else '') + '</div></section>'
+    klass = 'page-hero' + (f' {cls}' if cls else '')
+    return f'<section class="{klass}"><div class="wrap">{cr}<h1>{e(title)}</h1>' + (f'<p class="lead">{lead}</p>' if lead else '') + '</div></section>'
 
 def sec(inner, cls='', narrow=False, id=None):
     return f'<section class="section {cls}"' + (f' id="{id}"' if id else '') + f'><div class="wrap{" narrow" if narrow else ""}">{inner}</div></section>'
