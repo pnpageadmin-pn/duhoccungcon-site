@@ -20,6 +20,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from lib import *
 from routes import PAGES, NEWS_BASE, OLD_PAGES, PORTED, NEWS_CATS, NEWS_CAT_ORDER, ARTICLE_CATS, ARTICLE_SERVICE, FEATURED_CASES, FEATURED_SUMMARIES, HTACCESS_ONLY_REDIRECTS
 import pages_main, pages_services, pages_students, pages_contact, pages_family, pages_redesign
+import pages_programs_content
+from pages_programs import PROGRAMS, PROGRAM_PIDS
 from pages_base import hero, sec
 
 CNAME = 'duhoccungcon.us'
@@ -165,7 +167,7 @@ def logo_jsonld():
 # ------------------------------------------------------------------ layout
 FAMILY_IDS = {'family', 'n400', 'i94', 'translation', 'i130'}
 STUDENT_IDS = {'student', 'transfer', 'reinstatement', 'hardship'}
-PROGRAM_IDS = {'programs', 'partners', 'tei', 'withchild'}
+PROGRAM_IDS = {'programs', 'partners', 'tei', 'withchild'} | set(PROGRAM_PIDS)
 CONTACT_IDS = {'contact', 'forms'}
 
 NAV = {
@@ -174,13 +176,13 @@ NAV = {
 }
 SUB = {
  'vi': {
-    'programs': [('programs', 'Tất cả chương trình học'), ('tei', 'The English Island (ESL)'), ('partners', 'Trường đối tác'), ('withchild', 'Du học cùng con')],
+    'programs': [(pid, vi) for pid, vi, en in PROGRAMS],  # WB-15: 8-item dropdown, owner's order
     'student': [('student', 'Tổng quan hỗ trợ du học sinh'), ('transfer', 'Chuyển trường F-1'), ('reinstatement', 'Khôi phục tình trạng F-1'), ('hardship', 'Giấy phép làm việc khó khăn tài chính')],
     'family': [('family', 'Tổng quan bảo lãnh thân nhân'), ('i130', 'Đơn I-130 (Bảo lãnh người thân)'), ('n400', 'Thi quốc tịch (N-400)'), ('i94', 'Gia hạn I-94'), ('translation', 'Dịch thuật giấy tờ')],
     'contact': [('contact', 'Liên hệ & đặt lịch hẹn'), ('forms', 'Biểu mẫu hồ sơ')],
  },
  'en': {
-    'programs': [('programs', 'All programs'), ('tei', 'The English Island (ESL)'), ('partners', 'Partner schools'), ('withchild', 'Study with your child')],
+    'programs': [(pid, en) for pid, vi, en in PROGRAMS],
     'student': [('student', 'Student services overview'), ('transfer', 'F-1 school transfer'), ('reinstatement', 'F-1 reinstatement'), ('hardship', 'Economic hardship work permit')],
     'family': [('family', 'Family sponsorship overview'), ('i130', 'Petition for Alien Relative (I-130)'), ('n400', 'Naturalization (N-400)'), ('i94', 'I-94 extension'), ('translation', 'Document translation')],
     'contact': [('contact', 'Contact & book an appointment'), ('forms', 'Forms')],
@@ -189,6 +191,7 @@ SUB = {
 
 def header(lang, path, alt_path, section):
     vi = lang == 'vi'
+    section_pid = next((p for p, v in PAGES.items() if v.get(lang) == path), None)
     items = []
     for pid, label in NAV[lang]:
         href = NEWS_BASE[lang] if pid == 'news' else url(pid, lang)
@@ -204,8 +207,9 @@ def header(lang, path, alt_path, section):
             current = section == pid
         cur = ' aria-current="page"' if current else ''
         if pid in SUB[lang]:
-            sub = ''.join(f'<li><a href="{url(s, lang)}">{e(l)}</a></li>' for s, l in SUB[lang][pid] if lang in PAGES.get(s, {}))
-            items.append(f'<li class="has-sub"><a href="{href}"{cur}>{label}<span class="caret" aria-hidden="true"></span></a><ul class="sub">{sub}</ul></li>')
+            sub = ''.join(f'<li{" class=\"sub-flag\"" if s == "p_companion" else ""}><a href="{url(s, lang)}"{" aria-current=\"page\"" if s == section_pid else ""}>{e(l)}</a></li>' for s, l in SUB[lang][pid] if lang in PAGES.get(s, {}))
+            tog = f'<button type="button" class="sub-toggle" aria-expanded="{"true" if current else "false"}" aria-label="{e(T(lang, "Mở menu con: ", "Open submenu: ") + label)}"><span aria-hidden="true"></span></button>'
+            items.append(f'<li class="has-sub{" sub-open" if current else ""}"><a href="{href}"{cur}>{label}<span class="caret" aria-hidden="true"></span></a>{tog}<ul class="sub">{sub}</ul></li>')
         else:
             items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
     other = 'en' if vi else 'vi'
@@ -252,7 +256,7 @@ def footer(lang):
     for pid, label in SUB[lang]['student']:
         if lang in PAGES.get(pid, {}):
             stu.append((url(pid, lang), label))
-    progs = [(url(pid, lang), label) for pid, label in SUB[lang]['programs'] if lang in PAGES.get(pid, {})]
+    progs = [(url('programs', lang), T(lang, 'Tất cả chương trình học', 'All programs'))] + [(url(pid, lang), label) for pid, label in SUB[lang]['programs'] if lang in PAGES.get(pid, {})]
     thanks = T(lang, 'Cảm ơn bạn đã đăng ký bản tin Du Học Cùng Con.', 'Thank you for subscribing to the Du Hoc Cung Con newsletter.')
     nl_title = T(lang, 'Nhận bản tin Du Học Cùng Con', 'Get the Du Hoc Cung Con newsletter')
     nl_btn = T(lang, 'Đăng ký', 'Subscribe')
@@ -915,6 +919,14 @@ def main():
         for pid, fn in simple.items():
             page = fn(lang)
             render(PAGES[pid][lang], lang, page, alt(pid, lang), _section_for(pid), extra_head=org_jsonld() if pid == 'about' else '')
+        for pid in PROGRAM_PIDS:  # WB-15 program pages
+            page = pages_programs_content.PAGE_FNS[pid](lang)
+            svc = {'@context': 'https://schema.org', '@type': 'Service', 'name': page['h1'], 'serviceType': page['title'].split(' | ')[0],
+                   'url': BASE_URL + PAGES[pid][lang], 'inLanguage': lang, 'areaServed': {'@type': 'Country', 'name': 'United States'},
+                   'audience': {'@type': 'EducationalAudience', 'educationalRole': 'student'},
+                   'provider': {'@id': BASE_URL + '/#organization'}, 'description': page['desc']}
+            render(PAGES[pid][lang], lang, page, alt(pid, lang), 'programs',
+                   extra_head=org_jsonld() + '<script type="application/ld+json">' + json.dumps(svc, ensure_ascii=False) + '</script>')
         render(PAGES['contact'][lang], lang, pages_contact.contact(lang, BASE_URL), alt('contact', lang), 'contact', extra_head=org_jsonld())
         render(NEWS_BASE[lang], lang, news_index(lang, arts), NEWS_BASE['en' if lang == 'vi' else 'vi'], 'news')
         for c in NEWS_CAT_ORDER:

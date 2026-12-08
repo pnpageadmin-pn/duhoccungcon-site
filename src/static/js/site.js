@@ -11,6 +11,12 @@
       d.body.style.overflow=o?'hidden':'';
     });
   }
+  // mobile submenu accordion (WB-15)
+  d.addEventListener('click',function(e){
+    var t=e.target.closest('.sub-toggle'); if(!t) return;
+    var li=t.parentNode, o=li.classList.toggle('sub-open');
+    t.setAttribute('aria-expanded',o);
+  });
   // toast
   function toast(msg){
     var t=d.querySelector('.toast');

@@ -362,6 +362,10 @@ def programs(lang):
            'Explore U.S. high schools and the path from high school to college or university.'),
          [], ['hanh-trinh-muc-so-thi-cac-truong-tu-thuc-my', 'chuyen-tu-high-school-len-college-university']),
     ]
+    # WB-15: the 8 program pages, in menu order
+    from pages_programs import PROGRAMS, prog_label
+    hub = ''.join(f'<a class="pg-hub-card{" is-flag" if pid == "p_companion" else ""}" href="{url(pid, lang)}"><b>{e(prog_label(pid, lang))}</b><span>{T("Xem chương trình", "View program")} →</span></a>' for pid, _, _ in PROGRAMS)
+    body += sec(f'<div class="pg-head center">{eyebrow(T("8 chương trình", "8 programs"))}<h2>{T("Chọn chương trình phù hợp với bạn", "Choose the program that fits you")}</h2></div><div class="pg-hub">{hub}</div>', 'alt')
     blocks = []
     for gid, im, title, text, pages, arts_ in groups:
         plinks = ''.join(f'<a class="btn btn-outline" href="{url(p, lang)}">{e(l)} →</a>' for p, l in pages)
