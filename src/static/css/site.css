@@ -1034,7 +1034,7 @@ a.tel:hover{color:var(--red);text-decoration:underline}
 
 /* ---------------------------------------------------------------- WB-15 program pages + menu */
 .nav .sub-toggle{display:none}
-.nav .sub .sub-flag>a{font-weight:700;color:var(--navy)}
+.nav .sub .sub-flag>a{font-weight:700;color:var(--ink)}
 .nav .sub .sub-flag{border-bottom:1px solid var(--line);margin-bottom:4px;padding-bottom:4px}
 @media(max-width:899px){
   .nav .has-sub{display:grid;grid-template-columns:1fr 52px;align-items:stretch}
@@ -1148,3 +1148,8 @@ a.tel:hover{color:var(--red);text-decoration:underline}
 .case-media-contain{display:block;position:absolute;inset:0;background:#002868}
 .article-cover.is-square{max-width:560px;background:#002868;border-radius:16px}
 .article-cover.is-square img{max-height:none;object-fit:contain;border-radius:16px}
+
+/* WB-18 I-94 callout */
+.i94-callout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;background:#F4F7FC;border:1px solid #D9E2F1;border-left:5px solid #002868;border-radius:14px;padding:18px 22px;margin:24px 0 32px}
+.i94-callout p{margin:0;font-size:1.08rem;color:#002868}
+.i94-callout .btn{white-space:nowrap}

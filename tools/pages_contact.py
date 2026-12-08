@@ -20,7 +20,7 @@ def contact(lang, base_url):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
     svc_opts = [T('Yêu cầu chung', 'General inquiry'), T('Bảo lãnh thân nhân / kết hôn', 'Family / marriage petition'), T('Thi quốc tịch (N-400)', 'Naturalization (N-400)'),
                 T('Xin I-20 / chuyển đổi sang F-1', 'Form I-20 / change of status to F-1'), T('Chuyển trường SEVIS', 'School transfer (SEVIS)'), T('Khôi phục tình trạng F-1', 'F-1 reinstatement'),
-                T('Giấy phép làm việc & SSN', 'Work permit & SSN'), T('Gia hạn I-94', 'I-94 extension'), T('Dịch thuật giấy tờ', 'Document translation'), T('Khác', 'Other')]
+                T('Giấy phép làm việc & SSN', 'Work permit & SSN'), T('Gia hạn I-94', 'I-94 extension'), T('Hỗ trợ lấy I-94 mới nhất', 'Help getting my most recent I-94'), T('Dịch thuật giấy tờ', 'Document translation'), T('Khác', 'Other')]
     thanks_url = base_url + url('thanks', lang)
     radios = ''.join(f'<label><input type="radio" name="contact_method" value="{v}"{" checked" if i == 0 else ""}> {v}</label>' for i, v in enumerate([T("Điện thoại", "Phone"), "Zalo", "WhatsApp", "Email"]))
     opts = ''.join(f'<option>{e(o)}</option>' for o in svc_opts)
@@ -63,7 +63,7 @@ def contact(lang, base_url):
 <input id="f-country" name="Quoc_gia" type="text" autocomplete="country-name">
 <p class="field-hint noscript-hint">{T("Chỉ điền nếu bạn đang ở nước khác (không phải Mỹ hoặc Việt Nam).", "Fill in only if you live in a country other than the U.S. or Vietnam.")}</p>
 </div>
-<div class="field"><label for="f-service">{T("Dịch vụ quan tâm", "Service of interest")} <span class="req">*</span></label><select id="f-service" name="service" required><option value="">{T("— Chọn dịch vụ —", "— Select a service —")}</option>{opts}</select></div>
+<div class="field"><label for="f-service">{T("Dịch vụ quan tâm", "Service of interest")} <span class="req">*</span></label><select id="f-service" name="service" required data-service-select><option value="">{T("— Chọn dịch vụ —", "— Select a service —")}</option>{opts}</select></div>
 <fieldset class="field"><legend data-for="contact_method">{T("Cách liên hệ mong muốn", "Preferred contact method")}</legend><div class="radios">{radios}</div></fieldset>
 <div class="field"><label for="f-message">{T("Nội dung cần hỗ trợ", "How can we help?")}</label><textarea id="f-message" name="message" placeholder="{T("Tình trạng hiện tại, mục tiêu, thời hạn cần lưu ý…", "Your current status, goals, any deadlines…")}"></textarea></div>
 <label class="consent"><input type="checkbox" name="sms_consent" value="yes"> <span>{T("Tôi đồng ý nhận tin nhắn SMS từ PN Immigration & Education Services LLC liên quan đến yêu cầu đặt lịch hẹn, lịch hẹn và cập nhật dịch vụ. Có thể áp dụng phí tin nhắn; trả lời STOP để hủy.", "I agree to receive SMS messages from PN Immigration & Education Services LLC about my inquiry, appointments, and service updates. Message rates may apply; reply STOP to opt out.")}</span></label>

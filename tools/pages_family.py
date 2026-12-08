@@ -299,6 +299,7 @@ def i94(lang):
 <p>{T('Cơ quan Hải quan và Bảo vệ Biên giới Hoa Kỳ (CBP) cung cấp bản I-94 điện tử trên trang chính thức. Hãy đối chiếu họ tên, ngày nhập cảnh và ngày hết hạn “Admit Until” trước khi chuẩn bị đơn gia hạn.',
       'U.S. Customs and Border Protection (CBP) provides electronic I-94 records on its official site. Check the name, admission date, and “Admit Until” date before you prepare an extension filing.')}
  <a href="{I94_CBP}" target="_blank" rel="noopener">i94.cbp.dhs.gov</a></p>
+<div class="i94-callout" role="note"><p><strong>{T('Bạn cần hỗ trợ lấy I-94 gần nhất?', 'Need help getting your most recent I-94?')}</strong></p><a class="btn btn-primary" href="{url('contact', lang)}?service=i94-latest">{T('Liên hệ hỗ trợ lấy I-94', 'Contact us for I-94 help')}</a></div>
 <h2>{T('Form I-539 và gia hạn lưu trú', 'Form I-539 and extension of stay')}</h2>
 <p>{T('USCIS dùng Form I-539 cho nhiều yêu cầu gia hạn hoặc thay đổi tình trạng không định cư. Không phải mọi diện đều được gia hạn; điều kiện, thời điểm nộp và chứng từ được nêu trong hướng dẫn của đơn. Nộp muộn hoặc nộp khi đã hết hạn có thể ảnh hưởng đến tình trạng lưu trú.',
       'USCIS uses Form I-539 for many requests to extend or change nonimmigrant status. Not every category can extend; eligibility, filing timing, and evidence are set out in the form instructions. Filing late or after the I-94 has expired can affect your status.')}

@@ -88,12 +88,12 @@ def home(lang, latest_posts_html, featured_html=''):
 
 
     parents = [T("Hiểu rõ tình trạng F-1 của con: I-20, SEVIS, điều gì giúp con giữ tình trạng hợp lệ.", "Understand your child’s F-1 status: the I-20, SEVIS, and what keeps status valid."),
-               T("Chọn chương trình phù hợp ngân sách và lộ trình — học phí luôn được ghi rõ là tham khảo.", "Pick programs that fit your budget and goals — tuition is always marked as reference only."),
+               T("Chọn chương trình phù hợp ngân sách và lộ trình, học phí và chính sách phí rõ ràng, minh bạch.", "Choose a program that fits your budget and study path, with clear, transparent tuition and fee policies."),
                T("Có người nói tiếng Việt ở Mỹ khi con cần hỗ trợ giấy tờ gấp.", "A Vietnamese-speaking contact in the U.S. when paperwork becomes urgent."),
                T("Con đã ở Mỹ? Chúng tôi hỗ trợ ngay tại Hoa Kỳ — không tiếp nhận hồ sơ xin visa du học ban đầu từ Việt Nam.", "Child already in the U.S.? We help right here — we do not handle initial student visa applications from Vietnam.")]
     students = [T("Đang ở Mỹ: tìm chương trình mới, chuyển bậc học, chuyển trường SEVIS đúng hạn.", "Already in the U.S.: find a new program, move up a level, transfer your SEVIS record on time."),
                 T("Bị chấm dứt SEVIS? Tìm hiểu hồ sơ khôi phục tình trạng F-1 (I-539).", "SEVIS terminated? Learn about the F-1 reinstatement filing (I-539)."),
-                T("Gặp biến cố tài chính? Tìm hiểu giấy phép làm việc do khó khăn kinh tế nghiêm trọng.", "Facing a financial shock? Learn about the severe economic hardship work permit."),
+                T("Gặp biến cố tài chính? Hỗ trợ sinh viên nộp đơn xin giấy phép làm việc tạm thời.", "Facing a financial setback? We help students apply for a temporary work permit."),
                 T("Sau này cần bảo lãnh người thân hoặc thẻ xanh — vẫn cùng một đầu mối.", "Later need a family petition or green card — the same point of contact.")]
     split = f'''<section class="section rd-split-sec"><div class="wrap">
 <div class="center">{eyebrow(T("Đồng hành cả hai đầu", "Supporting both sides"))}<h2>{T("Phụ huynh ở Việt Nam, con du học tại Mỹ — chúng tôi là cầu nối thấu hiểu và đồng hành cùng cả hai", "Parents in Vietnam, children studying in the U.S. — we’re the bridge that understands and supports both")}</h2></div>
@@ -102,7 +102,7 @@ def home(lang, latest_posts_html, featured_html=''):
 <h3>{T("An tâm khi con ở xa", "Peace of mind from afar")}</h3>{checks(parents)}
 <div class="btn-row"><a class="btn btn-outline" href="{url("programs", lang)}">{T("Xem chương trình học", "Browse programs")}</a><a class="btn btn-link" href="{url("withchild", lang)}">{T("Du học cùng con →", "Study with your child →")}</a></div></article>
 <article class="rd-aud rd-aud-student" id="du-hoc-sinh"><span class="rd-aud-tag">{T("Dành cho du học sinh", "For students")}</span>
-<h3>{T("Có người hiểu hồ sơ của bạn", "Someone who understands your file")}</h3>{checks(students)}
+<h3>{T("Chúng tôi hiểu rõ hồ sơ ở Mỹ của bạn", "We understand your U.S. case")}</h3>{checks(students)}
 <div class="btn-row"><a class="btn btn-outline" href="{url("student", lang)}">{T("Hỗ trợ du học sinh", "Student services")}</a><a class="btn btn-link" href="{url("qa", lang)}">{T("Hỏi đáp nhanh →", "Quick Q&A →")}</a></div></article>
 </div></div></section>'''
 
@@ -119,14 +119,17 @@ def home(lang, latest_posts_html, featured_html=''):
          T("Đừng hoảng — nhưng hãy hành động sớm. Thời gian kể từ khi mất tình trạng ảnh hưởng trực tiếp đến lựa chọn của bạn.",
            "Don’t panic — but act early. How long you have been out of status directly affects your options."),
          [T("Xác định lý do và ngày SEVIS bị chấm dứt.", "Pin down why and when SEVIS was terminated."),
-          T("Khôi phục tình trạng (reinstatement) bằng Form I-539 kèm I-20 có đề xuất của DSO — thường trong vòng 5 tháng.", "Reinstatement on Form I-539 with a DSO-recommended I-20 — generally within 5 months."),
-          T("Hoặc rời Mỹ và quay lại với I-20 mới; mỗi hướng có cân nhắc riêng. Không đi làm khi chưa được phép.", "Or depart and return on a new I-20; each route has trade-offs. Do not work without authorization.")],
+          T("Hỗ trợ làm việc với trường để xin cấp mới I-20.", "We help you work with your school to request a new I-20."),
+          T("Hoặc tìm trường mới phù hợp được cấp I-20 cho Reinstatement.", "Or find a suitable new school that can issue an I-20 for reinstatement."),
+          T("Làm đơn giải trình và nộp hồ sơ xin khôi phục tình trạng F-1 lên Sở Di trú (USCIS).", "Prepare an explanation letter and file the F-1 reinstatement application with U.S. Citizenship and Immigration Services (USCIS)."),
+          T("Hoặc rời Mỹ với I-20 mới và nộp đơn phỏng vấn tại Lãnh sự quán Mỹ ở Việt Nam.", "Or leave the U.S. with a new I-20 and apply for a visa interview at the U.S. Consulate in Vietnam."),
+          T("Tuyệt đối không đi làm khi chưa được phép.", "Never work without authorization.")],
          url('reinstatement', lang), T("Khôi phục F-1", "F-1 reinstatement")),
         ('academic', T("Học tập khó khăn, bị rớt môn", "Academic trouble, failed classes"),
          T("Rớt một môn không tự động làm mất tình trạng. Rủi ro thật sự là bị cảnh cáo học vụ (academic probation), bị đình chỉ, hoặc tự ý học dưới mức toàn thời gian khi chưa được DSO cho phép — những điều có thể dẫn đến SEVIS bị chấm dứt.",
            "Failing one class does not by itself end your status. The real risks are academic probation, suspension, or dropping below full-time without DSO approval — which can lead to SEVIS termination."),
          [T("Gặp academic advisor và DSO ngay khi điểm số có dấu hiệu xấu, trước hạn rút môn.", "See your academic advisor and DSO as soon as grades slip, before the withdrawal deadline."),
-          T("Hỏi về giảm tải môn học (Reduced Course Load) vì khó khăn học tập ban đầu — tiếng Anh, phương pháp học tại Mỹ, xếp lớp chưa phù hợp; tối thiểu 6 tín chỉ, chỉ một lần mỗi bậc học.", "Ask about a Reduced Course Load for initial academic difficulty — English, U.S. teaching methods, improper placement; at least 6 credits, once per program level."),
+          T("Hỏi về giảm tải môn học (Reduced Course Load) vì khó khăn học tập ban đầu — tiếng Anh, phương pháp học tại Mỹ, xếp lớp chưa phù hợp; bảo đảm số tín chỉ tối thiểu.", "Ask about a Reduced Course Load for initial academic difficulty — English, U.S. teaching methods, improper placement; while keeping the required minimum number of credits."),
           T("Lập kế hoạch học lại, chuyển trường phù hợp hơn hoặc reinstatement nếu đã bị chấm dứt.", "Plan a retake, a better-fit school, or reinstatement if already terminated.")],
          url('qa', lang) + '#kho-khan-giai-phap', T("Giải pháp học tập", "Academic options")),
         ('transfer', T("Cần chuyển trường kịp thời", "Need to transfer on time"),
@@ -148,7 +151,7 @@ def home(lang, latest_posts_html, featured_html=''):
 <h4>{T("Hướng giải quyết", "The way forward")}</h4><ul>{"".join(f"<li>{e(s)}</li>" for s in st)}</ul><a class="more" href="{u}">{e(lb)} →</a></article>''' for i, (k, ti, fa, st, u, lb) in enumerate(sols))
     solutions = f'''<section class="section rd-sol-sec" id="kho-khan-giai-phap"><div class="wrap">
 <div class="intro-split"><div>{eyebrow(T("Khó khăn thường gặp & giải pháp", "Common challenges & solutions"))}<h2>{T("Gặp khó khăn? Luôn có hướng đi tiếp", "Hit a setback? There is a way forward")}</h2></div>
-<p class="lead">{T("Chúng tôi làm việc mỗi ngày với những tình huống du học sinh hay gặp nhất. Mục tiêu luôn là giúp bạn tiếp tục học tại Mỹ, hoàn thành bằng cấp và xây dựng sự nghiệp — bằng giải pháp đúng quy định, không hứa hẹn kết quả.", "We work with these situations every day. The goal is always to help you keep studying in the U.S., finish your degree and build your career — with compliant solutions and no promised outcomes.")}</p></div>
+<p class="lead">{T("Chúng tôi làm việc mỗi ngày với những tình huống du học sinh hay gặp nhất. Mục tiêu luôn là giúp bạn tiếp tục học tại Mỹ, hoàn thành giấc mơ du học và các dự định trong tương lai.", "We work with these situations every day. The goal is always to help you keep studying in the U.S., achieve your study-abroad dream and your future plans.")}</p></div>
 <div class="rd-sol-grid">{_sc}</div>
 <div class="rd-promise"><div><strong>{T("Thông điệp của chúng tôi", "Our message")}</strong><p>{T("Một khó khăn không định nghĩa hành trình của bạn. Hiểu đúng quy định, hành động sớm và có người đồng hành — bạn có thể tiếp tục học, lấy bằng và phát triển nghề nghiệp tương lai. Mọi giải pháp đều nằm trong khuôn khổ pháp luật: duy trì tình trạng hợp lệ, học toàn thời gian và chỉ làm việc khi được phép.", "One setback doesn’t define your journey. Understand the rules, act early and have someone in your corner — you can keep studying, earn your degree and grow your career. Every solution stays within the law: maintain valid status, study full-time and work only when authorized.")}</p></div>{book_btn(lang)}</div>
 </div></section>'''
@@ -161,13 +164,13 @@ def home(lang, latest_posts_html, featured_html=''):
          T("Phối hợp với trường cũ và trường mới để chuyển hồ sơ SEVIS đúng hạn, theo quy định hiện hành.", "Coordinate with both schools so your SEVIS record transfers on time, under the current rules."),
          url('transfer', lang), T("Chuyển trường", "Transfers")),
         ('3', T("Khôi phục tình trạng F-1", "F-1 reinstatement"),
-         T("Khi SEVIS bị chấm dứt, chuẩn bị hồ sơ I-539 xin khôi phục kèm I-20 có đề xuất của DSO. Không bảo đảm kết quả.", "If SEVIS is terminated, prepare the I-539 reinstatement filing with a DSO-recommended I-20. No guaranteed outcome."),
+         T("Khi SEVIS bị chấm dứt, chuẩn bị hồ sơ I-539 xin khôi phục kèm I-20 có đề xuất của DSO. Sinh viên đi học đầy đủ theo yêu cầu của trường trong thời gian chờ kết quả.", "If SEVIS is terminated, prepare the I-539 reinstatement filing with a DSO-recommended I-20. Students attend classes as required by the school while waiting for the result."),
          url('reinstatement', lang), T("Khôi phục F-1", "Reinstatement")),
         ('4', T("Giấy phép làm việc khi khó khăn tài chính", "Work permit after severe economic hardship"),
          T("Đơn I-765 diện (c)(3)(iii) cho sinh viên F-1 gặp biến cố tài chính ngoài tầm kiểm soát, sau khi DSO đề xuất. USCIS quyết định.", "Form I-765 category (c)(3)(iii) for F-1 students hit by unforeseen financial hardship, after a DSO recommendation. USCIS decides."),
          url('hardship', lang), T("Giấy phép làm việc", "Work permit")),
         ('5', T("Bảo lãnh & thẻ xanh khi có nhu cầu", "Family sponsorship & green card, when needed"),
-         T("Khi gia đình có nhu cầu trong tương lai: I-130, điều chỉnh tình trạng I-485, nhập quốc tịch N-400 — hỗ trợ chuẩn bị hồ sơ.", "When your family needs it later: I-130, adjustment of status (I-485), naturalization (N-400) — document preparation."),
+         T("Khi gia đình có nhu cầu trong tương lai: hỗ trợ hồ sơ thân nhân bảo lãnh, vợ/chồng bảo lãnh, chuyển thẻ xanh 2 năm lên 10 năm, thi quốc tịch và các hồ sơ gia đình khác.", "When your family needs it in the future: help with family-based petitions, spouse petitions, removing conditions on a 2-year green card, naturalization and other family filings."),
          url('family', lang), T("Bảo lãnh thân nhân", "Family sponsorship")),
     ]
     journey = f'''<section class="section rd-journey-sec" id="hanh-trinh"><div class="wrap">
@@ -371,7 +374,7 @@ def programs(lang):
         plinks = ''.join(f'<a class="btn btn-outline" href="{url(p, lang)}">{e(l)} →</a>' for p, l in pages)
         blocks.append(f'''<article class="rd-prog-row reveal" id="{gid}"><div class="rd-prog-row-img">{img(im, sizes="(min-width: 900px) 440px, 100vw") if im in IMAGES else ""}</div>
 <div><h2>{e(title)}</h2><p>{e(text)}</p>{art_links(lang, arts_)}<div class="btn-row">{plinks}{book_btn(lang)}</div></div></article>''')
-    body += sec(f'''<div class="prose"><p>{T("Du Học Cùng Con hỗ trợ du học sinh đang ở Mỹ chọn chương trình được SEVP chứng nhận phù hợp với lộ trình, tình trạng visa và ngân sách — từ lớp tiếng Anh đến sau đại học. Học phí trên trang và trong bài viết chỉ mang tính tham khảo; hãy đặt lịch hẹn để được tư vấn chọn trường theo hồ sơ của bạn.",
+    body += sec(f'''<div class="prose"><p>{T("Du Học Cùng Con hỗ trợ du học sinh đang ở Mỹ chọn chương trình được SEVP chứng nhận phù hợp với lộ trình, tình trạng visa và ngân sách — từ lớp tiếng Anh đến sau đại học. Học phí trên trang và trong bài viết chỉ mang tính tham khảo; hãy đặt lịch hẹn để được hỗ trợ chọn trường theo hồ sơ của bạn.",
   "Du Hoc Cung Con helps students already in the U.S. choose SEVP-certified programs that fit their path, visa status, and budget — from English classes to graduate school. Tuition shown here or in articles is for reference only; book an appointment for school-selection guidance based on your file.")}</p></div>
 <div class="rd-prog-rows">{"".join(blocks)}</div>''')
     body += cta_band(lang)

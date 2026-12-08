@@ -71,6 +71,17 @@
       if(!other) country.value='';
     }
     if(loc){ loc.addEventListener('change', syncLiveWhere); syncLiveWhere(); }
+    // preselect "Service of interest" from ?service= (e.g. I-94 callout on /gia-han-i-94/)
+    var svc=f.querySelector('[data-service-select]');
+    if(svc){
+      try{
+        var q=(new URLSearchParams(location.search).get('service')||'').toLowerCase();
+        var map={'i94-latest':['Hỗ trợ lấy I-94 mới nhất','Help getting my most recent I-94']};
+        if(map[q]){
+          for(var i=0;i<svc.options.length;i++){ if(map[q].indexOf(svc.options[i].text.trim())!==-1){ svc.selectedIndex=i; break; } }
+        }
+      }catch(e){}
+    }
     f.addEventListener('submit',function(e){
       var honey=f.querySelector('[name=_honey]');
       if(honey&&honey.value){e.preventDefault();return;}
