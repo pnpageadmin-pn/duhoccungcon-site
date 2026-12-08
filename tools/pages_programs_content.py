@@ -10,6 +10,14 @@ def _T(lang):
 LAWFUL = {'vi': 'Dành cho sinh viên Việt Nam đang sinh sống hợp pháp tại Mỹ.',
           'en': 'For Vietnamese students living lawfully in the U.S.'}
 
+def _cp_cos_label(lang):
+    return 'xem mục Chuyển đổi diện sang F-1' if lang == 'vi' else 'see Change of Status to F-1'
+
+def _cp_faq_html(lang, a):
+    """Escape a Companion FAQ answer, turning {COS} into a link to the student-services change-of-status section."""
+    link = f'<a href="{url("student", lang)}#cos">{e(_cp_cos_label(lang))}</a>'
+    return e(a).replace('{COS}', link)
+
 # ------------------------------------------------------------------ 1. Companion program (owner copy, 2026-12-07)
 def companion(lang):
     T = _T(lang)
@@ -30,6 +38,26 @@ def companion(lang):
         (T('Du Học Cùng Con có bảo đảm trường nhận hoặc giữ được tình trạng F-1 không?', 'Does Du Hoc Cung Con guarantee admission or F-1 status?'),
          T('Không. Quyết định nhập học thuộc về nhà trường, còn tình trạng F-1 do DSO và cơ quan di trú quyết định. Chúng tôi hỗ trợ giấy tờ hành chính và nhắc các mốc để sinh viên chủ động tuân thủ quy định.',
            'No. Admission is decided by the school, and F-1 status by the DSO and immigration authorities. We help with administrative paperwork and deadlines so students can stay compliant.')),
+        # Owner-added F-2 / FERPA Q&As (2026-12-07). '{COS}' -> link to the change-of-status section.
+        (T('Con đi theo diện phụ thuộc F-2, học xong trung học (high school) có được học tiếp cao đẳng, đại học không?',
+           'My child is an F-2 dependent. After finishing high school, can they continue to a college or university?'),
+         T('Có, nhưng con chỉ được học bán thời gian (số tín chỉ ít hơn chương trình toàn thời gian) tại trường được SEVP chứng nhận. Muốn học toàn thời gian, con cần chuyển từ diện F-2 sang F-1, chẳng hạn nộp hồ sơ chuyển đổi tình trạng hoặc xin visa F-1, trước khi ghi danh toàn thời gian. Du Học Cùng Con có thể hỗ trợ chuẩn bị hồ sơ chuyển đổi sang F-1: {COS}.',
+           'Yes, but only part-time (fewer credits than a full course of study) at an SEVP-certified school. To study full-time, the student must change from F-2 to F-1 status, for example by filing a change-of-status application or obtaining an F-1 visa, before enrolling full-time. Du Hoc Cung Con can help prepare the F-1 change-of-status file: {COS}.')),
+        (T('FERPA Form là gì?', 'What is a FERPA form?'),
+         T('FERPA (Family Educational Rights and Privacy Act) là luật liên bang của Mỹ bảo vệ hồ sơ học tập của sinh viên. Khi sinh viên đủ 18 tuổi hoặc theo học cao đẳng, đại học, nhà trường không được chia sẻ điểm số, điểm danh hay hồ sơ với phụ huynh hoặc bất kỳ ai khác nếu chưa có sự đồng ý bằng văn bản của sinh viên. FERPA release form chính là văn bản đồng ý đó, cho phép nhà trường chia sẻ thông tin với phụ huynh hoặc người đại diện được ủy quyền. Khi sinh viên ký mẫu này, gia đình (và Du Học Cùng Con, khi được ủy quyền) có thể theo dõi tiến độ học tập của con.',
+           'FERPA (the Family Educational Rights and Privacy Act) is a U.S. federal law that protects student education records. Once a student turns 18 or attends a college or university, the school may not share grades, attendance or records with parents or anyone else without the student’s written consent. The FERPA release form is that consent: it lets the school share information with parents or an authorized representative. When the student signs it, the family (and Du Hoc Cung Con, when authorized) can follow the student’s progress.')),
+        (T('Ai được cấp visa F-2 theo diện người phụ thuộc của du học sinh F-1?',
+           'Who can receive an F-2 visa as a dependent of an F-1 student?'),
+         T('Vợ hoặc chồng hợp pháp và con chưa kết hôn dưới 21 tuổi của du học sinh F-1. Mỗi người phụ thuộc cần có I-20 riêng do trường của du học sinh F-1 cấp. Con đi theo diện F-2 được học toàn thời gian tại trường tiểu học và trung học (K-12), kể cả trường công lập.',
+           'The legal spouse and unmarried children under 21 of an F-1 student. Each dependent needs their own I-20 issued by the F-1 student’s school. F-2 children may attend elementary and secondary (K-12) school full-time, including public school.')),
+        (T('Vợ/chồng đi theo diện F-2 có được đi học hoặc đi làm tại Mỹ không?',
+           'Can an F-2 spouse study or work in the U.S.?'),
+         T('Vợ/chồng diện F-2 không được đi làm tại Mỹ dưới bất kỳ hình thức nào. Về học tập, vợ/chồng F-2 được học bán thời gian (ít hơn chương trình toàn thời gian) tại trường được SEVP chứng nhận, hoặc theo học các lớp giải trí, năng khiếu. Muốn học toàn thời gian để lấy bằng, vợ/chồng cần chuyển sang diện F-1.',
+           'An F-2 spouse may not work in the U.S. in any form. For study, an F-2 spouse may study part-time (less than a full course of study) at an SEVP-certified school, or take recreational or avocational classes. Full-time degree study requires changing to F-1 status.')),
+        (T('Có yêu cầu chứng minh tài chính cho người phụ thuộc không? Bao nhiêu?',
+           'Is proof of funds required for dependents, and how much?'),
+         T('Có. Ngoài chi phí của chính du học sinh F-1, gia đình cần chứng minh thêm khoản tài chính cho mỗi người phụ thuộc. Mỗi trường tự quy định mức này và ghi trên I-20. Số tiền khác nhau tùy trường và địa điểm, thường là vài nghìn đô la Mỹ mỗi năm cho mỗi người phụ thuộc (mức cho vợ/chồng thường cao hơn mức cho con). Đây chỉ là thông tin tham khảo; gia đình nên kiểm tra con số chính xác của trường khi nộp hồ sơ.',
+           'Yes. In addition to the F-1 student’s own costs, the family must show additional funds for each dependent. Each school sets this amount and lists it on the I-20. It varies by school and location and is often several thousand U.S. dollars per year for each dependent (usually more for a spouse than for a child). This is reference information only; families should confirm the school’s exact figure when applying.')),
         sevp_faq(lang),
     ]
     crumbs = (f'<nav class="crumbs" aria-label="breadcrumb"><a href="{url("home", lang)}">{T("TRANG CHỦ", "HOME")}</a> > '
@@ -53,7 +81,7 @@ def companion(lang):
          T('Xóa bỏ rào cản chênh lệch múi giờ và ngôn ngữ, giúp phụ huynh yên tâm rằng luôn có người am hiểu môi trường bản địa sẵn sàng lắng nghe và hướng dẫn con từng bước.',
            'We remove the time-zone and language barriers, so parents can rest assured that someone who knows the local environment is always ready to listen and guide their child step by step.')),
     ]
-    body += sec(f'<div class="pg-head">{eyebrow(T("Vai trò cầu nối", "Our bridging role"))}<h2>{T("Chúng Tôi Đại Diện Phụ Huynh Quan Tâm & Theo Sát Con Tại Mỹ", "We Care for and Follow Your Child in the U.S. on Your Behalf")}</h2>'
+    body += sec(f'<div class="pg-head">{eyebrow(T("Vai trò cầu nối", "Our bridging role"))}<h2>{T("Cầu Nối Tin Cậy — Thay Gia Đình Theo Dõi Hồ Sơ Visa & Đồng Hành Cùng Con Trên Đất Mỹ", "A Trusted Bridge — Following Your Child’s Visa Records & Supporting Them in the U.S. on Your Behalf")}</h2>'
                 f'<p>{T("Thay vì để gia đình loay hoay tự xoay xở khi con gặp vướng mắc ở môi trường mới, đội ngũ của PN Immigration & Education Services LLC hoạt động ngay tại Mỹ sẽ là điểm tựa kết nối trực tiếp giữa <b>Phụ huynh tại Việt Nam — Du học sinh tại Mỹ — Nhà trường</b>:", "Rather than leaving the family to cope alone when a child hits a problem in a new environment, the PN Immigration &amp; Education Services LLC team, based in the U.S., becomes the direct link between <b>parents in Vietnam — the student in the U.S. — the school</b>:")}</p></div>'
                 '<div class="pg-cols pg-cols-2">' + ''.join(f'<article class="pg-col cp-col"><span class="pg-ic" aria-hidden="true">{ic}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>' for ic, h, t in cols) + '</div>')
     # 3. four service cards
@@ -96,7 +124,7 @@ def companion(lang):
     rel = ''.join(f'<a href="{url(p, lang)}">{e(prog_label(p, lang))}</a>' for p in PROGRAM_PIDS if p != pid)
     rel += f'<a href="{url("withchild", lang)}">{T("Phụ huynh du học cùng con (cha mẹ đi học, con đi cùng)", "Parents studying with their child")}</a>'
     body += sec(f'<div class="pg-related"><h2 class="pg-h2-sm">{T("Chương trình & dịch vụ liên quan", "Related programs & services")}</h2><div class="toc">{rel}</div></div>'
-                + faq_block(lang, [(q, e(a)) for q, a in faq]), 'alt')
+                + faq_block(lang, [(q, _cp_faq_html(lang, a)) for q, a in faq]), 'alt')
     # 5. navy bottom CTA
     body += sec(f'<div class="cp-cta"><h2>{T("Để Chúng Tôi Đồng Hành Cùng Con Bạn Trên Chặng Đường Du Học Mỹ", "Let Us Walk Beside Your Child on Their U.S. Study Journey")}</h2>'
                 f'<p>{T("Tại Du Học Cùng Con, mỗi du học sinh đều được quan tâm như chính người thân trong gia đình. Chúng tôi đặt sự minh bạch, tuân thủ đúng quy định của Mỹ và lợi ích lâu dài của sinh viên làm kim chỉ nam trong mọi hoạt động hỗ trợ.", "At Du Hoc Cung Con, every student is cared for like a member of our own family. Transparency, full compliance with U.S. rules and each student’s long-term interests guide everything we do.")}</p>'
@@ -106,7 +134,7 @@ def companion(lang):
     return {'title': T('Chương Trình Du Học Cùng Con — Đồng Hành Xuyên Suốt Tại Mỹ', 'Du Hoc Cung Con Companion Program — Support in the U.S.'),
             'desc': T('Du Học Cùng Con đồng hành cùng du học sinh tại Mỹ, đại diện phụ huynh hỗ trợ thủ tục trường học, duy trì visa F-1, chuyển trường SEVIS và Reinstatement.',
                       'Du Hoc Cung Con supports Vietnamese students in the U.S. and helps parents with school paperwork, keeping F-1 status, SEVIS transfer and reinstatement.'),
-            'body': body, 'ld': faq_ld(faq), 'h1': h1}
+            'body': body, 'ld': faq_ld([(q, a.replace('{COS}', _cp_cos_label(lang))) for q, a in faq]), 'h1': h1}
 
 # ------------------------------------------------------------------ 2. ESL
 def esl(lang):
