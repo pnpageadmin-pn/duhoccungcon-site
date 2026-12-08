@@ -18,8 +18,8 @@ SERVICES = [
   'Family Sponsorship', 'Form preparation for parent, spouse, child and sibling petitions (I-130, K-1, I-485, N-400).'),
  ('student', '🎓', 'edu', 'Hỗ trợ du học sinh tại Mỹ', 'Ghi danh & xin Form I-20, chuyển đổi sang F-1, giấy phép làm việc CPT/OPT cho sinh viên đang ở Mỹ.',
   'International Student Support', 'Admissions & Form I-20, onshore change of status to F-1, CPT/OPT work authorization for students in the U.S.'),
- ('transfer', '🔄', 'edu', 'Chuyển trường & SEVIS', 'Hỗ trợ chuyển trường tại Mỹ (SEVIS Transfer) trực tuyến, đúng thời hạn cho sinh viên F-1.',
-  'School Transfer & SEVIS', 'Online SEVIS transfer support so F-1 students can change schools on time and stay in status.'),
+ ('transfer', '🔄', 'edu', 'Chuyển trường & SEVIS', 'Hỗ trợ chuyển trường tại Mỹ (SEVIS Transfer) trên toàn nước Mỹ, đúng thời hạn cho sinh viên F-1.',
+  'School Transfer & SEVIS', 'SEVIS transfer support across the United States so F-1 students can change schools on time and stay in status.'),
  ('reinstatement', '🛡️', 'edu', 'Khôi phục tình trạng F-1', 'Chuẩn bị hồ sơ I-539 xin khôi phục tình trạng F-1 khi SEVIS bị chấm dứt.',
   'F-1 Reinstatement', 'Form I-539 packet preparation for students whose SEVIS record was terminated.'),
  ('hardship', '💼', 'edu', 'Giấy phép làm việc khi khó khăn tài chính', 'Form I-765 diện (c)(3)(iii) cho sinh viên F-1 gặp biến cố tài chính ngoài tầm kiểm soát.',
@@ -54,7 +54,7 @@ def trust_strip(lang):
 <div><b><span class="stars">★★★★★</span></b>{"Được gia đình Việt tin chọn và giới thiệu" if vi else "Trusted and recommended by Vietnamese families"}</div>
 <div><b>60+</b>{"cơ sở đào tạo ủy quyền tuyển sinh" if vi else "U.S. institutions authorize us to recruit"}</div>
 <div><b>Georgia, USA</b>{"Đăng ký hoạt động hợp pháp tại Mỹ" if vi else "Legally registered U.S. company"}</div>
-<div><b>{"50 tiểu bang" if vi else "50 states"}</b>{"Hỗ trợ trực tuyến trên toàn nước Mỹ" if vi else "Remote support nationwide"}</div></div>'''
+<div><b>{"50 tiểu bang" if vi else "50 states"}</b>{"Hỗ trợ trên toàn nước Mỹ" if vi else "Support across the United States"}</div></div>'''
 
 
 def finish_service(lang, pid, body, title, desc, **kw):

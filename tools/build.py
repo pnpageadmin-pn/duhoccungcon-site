@@ -874,7 +874,7 @@ def write_llms(arts):
     lines = [
         f'# {C["brand"]}',
         '',
-        f'> Du Học Cùng Con ({C["company"]}) is a U.S. company registered in Georgia that provides support services for Vietnamese international students living lawfully in the U.S. (F-1 school transfers, F-1 reinstatement document preparation, economic-hardship work permits, school placement) and family-based immigration document preparation (I-130, I-485, DS-260, N-400). It works online with clients in all 50 U.S. states, in Vietnamese and English. It is not a law firm and does not give legal advice; final decisions belong to USCIS, the U.S. Department of State and other U.S. agencies.',
+        f'> Du Học Cùng Con ({C["company"]}) is a U.S. company registered in Georgia that provides support services for Vietnamese international students living lawfully in the U.S. (F-1 school transfers, F-1 reinstatement document preparation, economic-hardship work permits, school placement) and family-based immigration document preparation (I-130, I-485, DS-260, N-400). It supports clients across the United States (all 50 states), in Vietnamese and English. It is not a law firm and does not give legal advice; final decisions belong to USCIS, the U.S. Department of State and other U.S. agencies.',
         '',
         'Key facts:',
         f'- Brand: {C["brand"]}',
@@ -884,8 +884,8 @@ def write_llms(arts):
         f'- Messaging (SMS / Zalo / Viber / WhatsApp): {C["msg1"]}, {C["msg2"]}',
         f'- Email: {C["email"]}',
         f'- Facebook: {C["fb"]}',
-        '- Service area: online, all 50 U.S. states. Student services only for Vietnamese students already living lawfully in the U.S. (no initial visa applications from abroad).',
-        '- Appointments: book online on the contact page.',
+        '- Service area: across the United States, all 50 U.S. states. Student services only for Vietnamese students already living lawfully in the U.S. (no initial visa applications from abroad).',
+        '- Appointments: book an appointment on the contact page.',
         '',
         '## Main pages (Vietnamese)',
     ]

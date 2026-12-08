@@ -1,6 +1,6 @@
 """WB-15 copy for the 8 program pages. VI is primary; EN mirrors it naturally.
 Rules: no "tư vấn", no "dịch vụ du học", no guarantees/100%, no school names, tuition = tham khảo,
-online support for all 50 states, services for Vietnamese students living lawfully in the U.S."""
+support across the United States, services for Vietnamese students living lawfully in the U.S."""
 from pages_programs import *
 from pages_programs import _ul
 
@@ -15,9 +15,9 @@ def companion(lang):
     T = _T(lang)
     pid = 'p_companion'
     faq = [
-        (T('Du Học Cùng Con hỗ trợ trực tiếp hay trực tuyến?', 'Is support in person or online?'),
-         T('Đội ngũ Du Học Cùng Con làm việc tại Mỹ và hỗ trợ trực tuyến qua điện thoại, tin nhắn, email và gọi video cho du học sinh ở cả 50 bang. Gia đình không cần đến văn phòng.',
-           'The Du Hoc Cung Con team works in the U.S. and supports students online by phone, messaging, email and video call in all 50 states. Families never need to come to an office.')),
+        (T('Du Học Cùng Con hỗ trợ du học sinh ở những đâu?', 'Where does Du Hoc Cung Con support students?'),
+         T('Đội ngũ Du Học Cùng Con làm việc tại Mỹ và hỗ trợ qua điện thoại, tin nhắn, email cho du học sinh trên toàn nước Mỹ. Gia đình không cần đến văn phòng.',
+           'The Du Hoc Cung Con team works in the U.S. and supports students by phone, messaging and email across the United States. Families never need to come to an office.')),
         (T('Ai có thể tham gia Chương trình Du Học Cùng Con?', 'Who can join the Companion Program?'),
          T('Chương trình dành cho du học sinh Việt Nam đang sinh sống hợp pháp tại Mỹ. Phụ huynh ở Việt Nam có thể đặt lịch hẹn cùng con để trao đổi lộ trình.',
            'The program is for Vietnamese students living lawfully in the U.S. Parents in Vietnam can book an appointment together with their child to discuss the path ahead.')),
@@ -114,8 +114,8 @@ def esl(lang):
     tei = f'<a href="{url("tei", lang)}">The English Island</a>'
     return program_page(lang, 'p_esl', {
         'title': T('Anh ngữ ESL cho du học sinh F-1 tại Mỹ | Du Học Cùng Con', 'ESL English Programs for F-1 Students | Du Hoc Cung Con'),
-        'desc': T('Anh ngữ ESL diện F-1 tại Mỹ: điều kiện đầu vào, thời lượng học, quy định làm việc và lộ trình lên cao đẳng, đại học. Hỗ trợ hồ sơ I-20 trực tuyến.',
-                  'F-1 ESL English programs in the U.S.: entry requirements, study hours, work rules and the path on to college or university. Online I-20 paperwork support.'),
+        'desc': T('Anh ngữ ESL diện F-1 tại Mỹ: điều kiện đầu vào, thời lượng học, quy định làm việc và lộ trình lên cao đẳng, đại học. Hỗ trợ hồ sơ I-20 trên toàn nước Mỹ.',
+                  'F-1 ESL English programs in the U.S.: entry requirements, study hours, work rules and the path on to college or university. I-20 paperwork support across the United States.'),
         'h1': T('Chương Trình Anh Ngữ ESL Cho Du Học Sinh F-1 Tại Mỹ', 'ESL English Programs for F-1 Students in the U.S.'),
         'lead': T('Xây nền tảng tiếng Anh học thuật trước khi vào cao đẳng, đại học hoặc sau đại học. Du Học Cùng Con là đơn vị ủy quyền hỗ trợ sinh viên Việt Nam của The English Island (Atlanta & Norcross, Georgia).',
                   'Build academic English before college, university or graduate school. Du Hoc Cung Con is the authorized Vietnamese student support partner of The English Island (Atlanta & Norcross, Georgia).'),
@@ -166,7 +166,7 @@ def esl(lang):
             (T('Sau khi hoàn thành ESL có thể học tiếp ở đâu?', 'Where can I study after ESL?'),
              T('Nhiều sinh viên chuyển tiếp lên cao đẳng cộng đồng, đại học hoặc sau đại học. Việc chuyển sang trường mới thực hiện qua SEVIS transfer hoặc I-20 mới.', 'Many students continue to a community college, university or graduate school. Moving to a new school is done through a SEVIS transfer or a new I-20.')),
             (T('The English Island ở đâu và Du Học Cùng Con có vai trò gì?', 'Where is The English Island and what is Du Hoc Cung Con’s role?'),
-             T('The English Island có cơ sở tại Atlanta và Norcross, Georgia. Du Học Cùng Con là đơn vị ủy quyền hỗ trợ sinh viên Việt Nam của trường, hỗ trợ hồ sơ trực tuyến.', 'The English Island has campuses in Atlanta and Norcross, Georgia. Du Hoc Cung Con is its authorized Vietnamese student support partner and helps with paperwork online.'))],
+             T('The English Island có cơ sở tại Atlanta và Norcross, Georgia. Du Học Cùng Con là đơn vị ủy quyền hỗ trợ sinh viên Việt Nam của trường.', 'The English Island has campuses in Atlanta and Norcross, Georgia. Du Hoc Cung Con is its authorized Vietnamese student support partner.'))],
         'cta': {'h2': T('Sẵn sàng bắt đầu chương trình Anh ngữ?', 'Ready to start your English program?'),
                 'p': T('Gửi hồ sơ theo đúng nhu cầu để nhận lịch khai giảng và học phí tham khảo phù hợp.', 'Send your details to receive suitable start dates and reference tuition.')},
     })
@@ -259,7 +259,7 @@ def affordable(lang):
                    ('⭐', T('Điểm nổi bật', 'Highlights'), [
                        T('Trường được phân nhóm rõ ràng, minh bạch về chi phí tham khảo.', 'Schools clearly grouped by type, with transparent reference costs.'),
                        T('Không công bố tên trường đối tác; thông tin trao đổi riêng theo từng hồ sơ.', 'Partner schools are not published; details are discussed privately for each file.'),
-                       T('Hỗ trợ trực tuyến trên toàn nước Mỹ.', 'Online support nationwide.')])]},
+                       T('Hỗ trợ trên toàn nước Mỹ.', 'Support across the United States.')])]},
         's3': {'eyebrow': T('Nhóm trường & quy định', 'School types & rules'),
                'h2': T('Các nhóm trường tối ưu ngân sách', 'Budget-friendly school types'),
                'cards': [
@@ -422,11 +422,11 @@ def transfer(lang):
     T = _T(lang)
     return program_page(lang, 'p_transfer', {
         'title': T('Chuyển trường & giữ F-1: quy trình SEVIS | Du Học Cùng Con', 'F-1 School Transfer: SEVIS Process | Du Hoc Cung Con'),
-        'desc': T('Chuyển trường F-1 đúng hạn qua SEVIS transfer: chọn trường học phí hợp lý, đúng ngành, đúng bang, không gián đoạn việc học. Hỗ trợ hồ sơ trực tuyến.',
-                  'An on-time F-1 SEVIS transfer: a more affordable school, the right major and state, no break in studies. Transfer paperwork support, online nationwide.'),
+        'desc': T('Chuyển trường F-1 đúng hạn qua SEVIS transfer: chọn trường học phí hợp lý, đúng ngành, đúng bang, không gián đoạn việc học. Hỗ trợ hồ sơ trên toàn nước Mỹ.',
+                  'An on-time F-1 SEVIS transfer: a more affordable school, the right major and state, no break in studies. Transfer paperwork support across the United States.'),
         'h1': T('Chuyển Trường & Giữ Tình Trạng F-1: Quy Trình SEVIS Transfer Đúng Hạn', 'F-1 School Transfer: An On-Time SEVIS Transfer That Protects Your Status'),
-        'lead': T('Chuyển sang trường có học phí phù hợp hơn, đúng ngành, đúng bang, mà vẫn liền mạch việc học và giữ vững tình trạng F-1. Du Học Cùng Con hỗ trợ trọn bộ hồ sơ chuyển trường trực tuyến.',
-                  'Move to a more affordable school, the right major or the right state, without a break in your studies or your F-1 status. Du Hoc Cung Con handles the full transfer file with you online.'),
+        'lead': T('Chuyển sang trường có học phí phù hợp hơn, đúng ngành, đúng bang, mà vẫn liền mạch việc học và giữ vững tình trạng F-1. Du Học Cùng Con hỗ trợ trọn bộ hồ sơ chuyển trường trên toàn nước Mỹ.',
+                  'Move to a more affordable school, the right major or the right state, without a break in your studies or your F-1 status. Du Hoc Cung Con handles the full transfer file with you across the United States.'),
         's2': {'eyebrow': T('Thế mạnh cốt lõi', 'Our core strength'),
                'h2': T('Khi nào nên cân nhắc chuyển trường?', 'When should you consider a transfer?'),
                'cols': [
@@ -499,7 +499,7 @@ def reinstate(lang):
                    ('📋', T('Điểm nổi bật', 'Highlights'), [
                        T('Danh mục giấy tờ rõ ràng, sắp xếp chứng cứ mạch lạc.', 'A clear checklist and well-organized evidence.'),
                        T('Nhắc mốc thời gian quan trọng, thường trong vòng 5 tháng.', 'Reminders for key timing, generally within 5 months.'),
-                       T('Hỗ trợ trực tuyến trên toàn nước Mỹ.', 'Online support nationwide.')])]},
+                       T('Hỗ trợ trên toàn nước Mỹ.', 'Support across the United States.')])]},
         's3': {'eyebrow': T('Quy định cần biết', 'Key rules'),
                'h2': T('Điều kiện & hồ sơ khôi phục tình trạng F-1', 'Reinstatement criteria & file'),
                'cards': [

@@ -99,7 +99,7 @@ def contact(lang, base_url):
     steps = f'''<div class="card contact-steps"><h3>{T("Sau khi gửi biểu mẫu", "What happens next")}</h3><ol class="process-ol">
 <li><strong>{T("Tiếp nhận:", "Intake:")}</strong> {T("thông tin của bạn được chuyển tới đội ngũ PN.", "your details reach the PN team.")}</li>
 <li><strong>{T("Rà soát chuyên môn:", "Review:")}</strong> {T("đánh giá thông tin theo tiêu chuẩn USCIS hoặc quy định tuyển sinh của trường.", "your information is reviewed against USCIS standards or the admissions requirements of your target school.")}</li>
-<li><strong>{T("Liên hệ trực tiếp:", "Direct contact:")}</strong> {T("PN sẽ xếp lịch gọi điện hoặc gặp trực tuyến để trao đổi lộ trình chi tiết.", "PN schedules a call or online meeting to discuss your detailed roadmap.")}</li></ol></div>'''
+<li><strong>{T("Liên hệ trực tiếp:", "Direct contact:")}</strong> {T("PN sẽ xếp lịch gọi điện để trao đổi lộ trình chi tiết.", "PN schedules a call to discuss your detailed roadmap.")}</li></ol></div>'''
     body = hero(lang, T('Liên hệ & đặt lịch hẹn', 'Contact us & book an appointment'),
                 T('Quý phụ huynh và các bạn sinh viên có thể liên hệ Du Học Cùng Con (PN Immigration &amp; Education Services LLC) bằng cách điền thông tin qua biểu mẫu bên dưới. Đội ngũ của chúng tôi luôn sẵn sàng lắng nghe, giải đáp thắc mắc và hỗ trợ kịp thời về thủ tục sinh viên quốc tế F-1, chuyển trường SEVIS cũng như chuẩn bị hồ sơ hành chính di trú tại Mỹ.',
                   'Parents and students can reach Du Hoc Cung Con (PN Immigration &amp; Education Services LLC) by filling out the form below. Our team is always ready to listen, answer your questions, and provide timely support with F-1 international student procedures, SEVIS school transfers, and U.S. immigration paperwork preparation.'),
@@ -158,7 +158,7 @@ def forms(lang):
     body += sec(
         f'<div class="forms-help">\n'
         f'<h2>{T("Cần hỗ trợ điền form?", "Need help with a form?")}</h2>\n'
-        f'<p>{T("Nếu bạn cần hỗ trợ khi điền biểu mẫu, hãy nhắn tin hoặc gọi cho chúng tôi. Chúng tôi làm việc trực tuyến và hỗ trợ khách hàng trên toàn nước Mỹ.", "If you need help completing a form, message or call us. We work online and support clients across the United States.")}</p>\n'
+        f'<p>{T("Nếu bạn cần hỗ trợ khi điền biểu mẫu, hãy nhắn tin hoặc gọi cho chúng tôi. Chúng tôi hỗ trợ khách hàng trên toàn nước Mỹ.", "If you need help completing a form, message or call us. We support clients across the United States.")}</p>\n'
         f'<p>Office: <a class="tel" href="tel:{C["office_tel"]}">{C["office"]}</a><br>\n'
         f'{mid}: <a class="tel" href="tel:{C["msg1_tel"]}">{C["msg1"]}</a> &middot; <a class="tel" href="tel:{C["msg2_tel"]}">{C["msg2"]}</a><br>\n'
         f'Email: <a href="mailto:{C["email"]}">{C["email"]}</a></p>\n'
@@ -179,7 +179,7 @@ def forms(lang):
         ),
         (
             T('Tôi có cần đến văn phòng không?', 'Do I need to come to the office?'),
-            T('Chúng tôi làm việc trực tuyến và hỗ trợ khách hàng trên toàn nước Mỹ (50 tiểu bang).', 'We work online and support clients nationwide across all 50 U.S. states.'),
+            T('Du Học Cùng Con hỗ trợ khách hàng trên toàn nước Mỹ (50 tiểu bang). Bạn có thể liên hệ qua điện thoại, tin nhắn hoặc email.', 'Du Hoc Cung Con supports clients across the United States (all 50 states). You can reach us by phone, messaging or email.'),
         ),
         (
             T('Làm sao để chọn đúng biểu mẫu?', 'How do I choose the right form?'),
@@ -188,7 +188,7 @@ def forms(lang):
     ]
     body += sec(faq_block(lang, faqs), narrow=True)
     return {
-        'title': T('Biểu mẫu hồ sơ trực tuyến | Du Học Cùng Con', 'Online intake forms | Du Hoc Cung Con'),
+        'title': T('Biểu mẫu hồ sơ Google Form | Du Học Cùng Con', 'Google Form intake | Du Hoc Cung Con'),
         'desc': T(
             'Chọn đúng Google Form cho I-20, bảo lãnh gia đình, chuyển trường, khôi phục F-1, giấy phép làm việc & SSN hoặc tuyển dụng. Bạn nhận email tóm tắt sau khi gửi.',
             'Pick the Google Form for I-20, family petitions, school transfers, F-1 reinstatement, work permits & SSN, or careers. You get an email summary after you submit.',

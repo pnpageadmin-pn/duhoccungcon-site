@@ -75,7 +75,7 @@ def home(lang, latest_posts_html, featured_html=''):
 <figure class="rd-founder">{pick("founder", sizes="(min-width: 900px) 520px, 92vw", eager=True)}
 <figcaption><strong>Phuong Nguyen (Sandy) – Founder</strong></figcaption></figure>
 <div class="rd-float rd-float-a">{icon("phone")}<span><small>Office</small><a href="tel:{C["office_tel"]}">{C["office"]}</a></span></div>
-<div class="rd-float rd-float-b">{icon("globe")}<span>{T("Hỗ trợ trực tuyến trên toàn nước Mỹ", "Remote support nationwide")}</span></div>
+<div class="rd-float rd-float-b">{icon("globe")}<span>{T("Hỗ trợ trên toàn nước Mỹ", "Support across the United States")}</span></div>
 </div>
 </div>
 <div class="wrap">{trust_strip(lang)}</div></section>'''
@@ -242,8 +242,8 @@ def home(lang, latest_posts_html, featured_html=''):
     return {
         'title': T('Hỗ trợ Du Học Sinh & bảo lãnh thân nhân tại Mỹ | Du Học Cùng Con',
                    'U.S. Student Support & Family Sponsorship | Du Hoc Cung Con'),
-        'desc': T('Điểm đến tin cậy của phụ huynh và Du Học Sinh Việt tại Mỹ: hỗ trợ du học sinh F-1 và chuẩn bị hồ sơ bảo lãnh đoàn tụ thân nhân, trực tuyến khắp 50 tiểu bang.',
-                  'A trusted partner for Vietnamese parents and students in the U.S.: F-1 student support and family reunification petition preparation, online in all 50 states.'),
+        'desc': T('Điểm đến tin cậy của phụ huynh và Du Học Sinh Việt tại Mỹ: hỗ trợ du học sinh F-1 và chuẩn bị hồ sơ bảo lãnh đoàn tụ thân nhân, trên toàn nước Mỹ.',
+                  'A trusted partner for Vietnamese parents and students in the U.S.: F-1 student support and family reunification petition preparation, across the United States.'),
         'body': body}  # WB-15b: homepage uses the sitewide default brand share image
 
 

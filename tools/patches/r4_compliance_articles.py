@@ -59,7 +59,7 @@ edit('vi--chuong-trinh-cu-nhan-tai-georgia-chi-phi-toi-uu.json', [
  ('để đảm bảo mục tiêu lấy bằng Cử nhân đúng hạn', 'để hướng tới mục tiêu lấy bằng Cử nhân đúng hạn'),
 ])
 # 100% wording
-edit('en--can-international-students-transfer-schools-2026-sevis-g' + [f for f in glob.glob(str(A/'en--can-international-students-transfer-schools-2026-sevis-g*'))][0].split('sevis-g',1)[1], [('operating 100% remotely nationwide', 'supporting students remotely nationwide')])
+edit('en--can-international-students-transfer-schools-2026-sevis-g' + [f for f in glob.glob(str(A/'en--can-international-students-transfer-schools-2026-sevis-g*'))][0].split('sevis-g',1)[1], [('operating 100% remotely nationwide', 'supporting students across the United States')])
 edit('en--summer-explore-k-12-private-schools-in-the-us.json', [('100% immersion', 'full immersion')])
 edit('vi--hanh-trinh-muc-so-thi-cac-truong-tu-thuc-my.json', [('môi trường giáo dục bản ngữ 100%', 'môi trường giáo dục hoàn toàn bằng tiếng Anh')])
 for l in log: print(l)
