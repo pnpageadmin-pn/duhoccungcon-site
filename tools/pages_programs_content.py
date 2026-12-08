@@ -10,68 +10,103 @@ def _T(lang):
 LAWFUL = {'vi': 'Dành cho sinh viên Việt Nam đang sinh sống hợp pháp tại Mỹ.',
           'en': 'For Vietnamese students living lawfully in the U.S.'}
 
-# ------------------------------------------------------------------ 1. Companion program
+# ------------------------------------------------------------------ 1. Companion program (owner copy, 2026-12-07)
 def companion(lang):
     T = _T(lang)
-    L = lambda pid: f'<a href="{url(pid, lang)}">{e(prog_label(pid, lang))}</a>'
-    return program_page(lang, 'p_companion', {
-        'title': T('Chương trình Du Học Cùng Con: đồng hành tại Mỹ', 'Du Hoc Cung Con Companion Program (U.S.)'),
-        'desc': T('Lộ trình đồng hành toàn diện cho du học sinh Việt tại Mỹ: chọn trường, xin I-20, hòa nhập, giữ tình trạng F-1 và cập nhật minh bạch cho phụ huynh.',
-                  'A full companion path for Vietnamese students in the U.S.: choosing a school, the I-20, settling in, keeping F-1 status and clear updates for parents.'),
-        'h1': T('Chương Trình Du Học Cùng Con — Lộ Trình Đồng Hành Toàn Diện Tại Mỹ', 'Du Hoc Cung Con Companion Program — Full Support While You Study in the U.S.'),
-        'lead': T('Tự đi du học một mình và có một đội ngũ đồng hành tại Mỹ khác nhau rất nhiều. Du Học Cùng Con hỗ trợ trực tuyến từ lúc chọn trường đến khi con ổn định việc học, để phụ huynh ở Việt Nam yên tâm hơn.',
-                  'Studying abroad alone is very different from having a dedicated team beside you in the U.S. Du Hoc Cung Con supports students online from choosing a school to settling into their studies, so parents in Vietnam can worry less.'),
-        's2': {'eyebrow': T('Vì sao cần đồng hành', 'Why a companion team'),
-               'h2': T('Tự đi một mình hay có đội ngũ đồng hành?', 'Going alone or with a team beside you?'),
-               'cols': [
-                   ('👨‍👩‍👧', T('Dành cho ai', 'Who it is for'), [
-                       T('Sinh viên Việt Nam đang sinh sống hợp pháp tại Mỹ, mới bắt đầu hoặc đang theo học.', 'Vietnamese students living lawfully in the U.S., starting out or already enrolled.'),
-                       T('Phụ huynh ở Việt Nam muốn nắm rõ việc học và tình trạng F-1 của con.', 'Parents in Vietnam who want a clear picture of their child’s studies and F-1 status.'),
-                       T('Gia đình muốn một đầu mối hỗ trợ duy nhất, nói tiếng Việt.', 'Families who want a single, Vietnamese-speaking point of contact.')]),
-                   ('🧭', T('Khi tự đi một mình', 'When you go it alone'), [
-                       T('Tự tìm trường, tự đọc quy định F-1 bằng tiếng Anh.', 'Finding schools and reading F-1 rules in English on your own.'),
-                       T('Dễ bỏ lỡ hạn gia hạn I-20, ngày release SEVIS hoặc hạn nộp hồ sơ.', 'Easy to miss an I-20 extension, a SEVIS release date or a filing deadline.'),
-                       T('Phụ huynh ở xa thường thiếu thông tin để hỗ trợ con kịp thời.', 'Parents far away often lack the information to help in time.')]),
-                   ('🤝', T('Khi có Du Học Cùng Con', 'With Du Hoc Cung Con'), [
-                       T('Một đầu mối từ chọn trường, I-20 đến giữ tình trạng F-1.', 'One contact from choosing a school and the I-20 to keeping F-1 status.'),
-                       T('Nhắc các mốc thời hạn quan trọng và chuẩn bị giấy tờ hành chính.', 'Reminders for key deadlines and help preparing administrative paperwork.'),
-                       T('Hỗ trợ trực tuyến cho sinh viên ở cả 50 bang, cập nhật định kỳ cho gia đình.', 'Online support for students in all 50 states, with regular family updates.')])]},
-        's3': {'eyebrow': T('Lộ trình 4 giai đoạn', 'A 4-phase path'),
-               'h2': T('Bốn giai đoạn đồng hành cùng gia đình', 'Four phases of support for your family'),
-               'cards': [
-                   (T('Giai đoạn 1 — Khởi đầu & nhập học', 'Phase 1 — Getting started & admission'), _ul([
-                       T(f'Chọn trường phù hợp ngân sách: từ {L("p_esl")}, {L("p_cc22")} đến đại học và thạc sĩ.', f'Choose a budget-fit school: from {L("p_esl")} and {L("p_cc22")} to university and master’s programs.'),
-                       T('Chuẩn bị hồ sơ nhập học và hồ sơ xin Form I-20.', 'Prepare the admission file and the Form I-20 request.')])),
-                   (T('Giai đoạn 2 — Hòa nhập cuộc sống tại Mỹ', 'Phase 2 — Settling into life in the U.S.'), _ul([
-                       T('Hướng dẫn làm quen môi trường sống và học tập tại Mỹ.', 'Guidance on adapting to life and study in the U.S.'),
-                       T('Kết nối với cộng đồng sinh viên Việt Nam.', 'Connections with the Vietnamese student community.'),
-                       T('Hỗ trợ trực tuyến các thủ tục hành chính cơ bản ban đầu, dù bạn ở bang nào.', 'Online help with basic early paperwork, whichever state you live in.')])),
-                   (T('Giai đoạn 3 — Giữ F-1 & phát triển nghề nghiệp', 'Phase 3 — Keeping F-1 & building a career'), _ul([
-                       T('Theo dõi tiến độ học tập để giữ vững tình trạng F-1.', 'Follow study progress to protect F-1 status.'),
-                       T(f'{L("p_transfer")} khi cần thiết.', f'{L("p_transfer")} when needed.'),
-                       T(f'Định hướng các lộ trình thực tập hợp pháp: On-campus, CPT từ năm 2, {L("p_day1cpt")}, OPT.', f'Guidance on lawful internship paths: on-campus work, CPT from year 2, {L("p_day1cpt")}, OPT.')])),
-                   (T('Giai đoạn 4 — Kết nối gia đình', 'Phase 4 — Keeping the family connected'), _ul([
-                       T('Cầu nối cập nhật thông tin học tập minh bạch giữa sinh viên tại Mỹ và phụ huynh ở Việt Nam.', 'A transparent bridge for study updates between the student in the U.S. and parents in Vietnam.'),
-                       T('Thông tin chỉ chia sẻ khi sinh viên đồng ý.', 'Information is shared only with the student’s consent.')]))]},
-        's4': {'h2': T('Du Học Cùng Con hỗ trợ bạn như thế nào?', 'How does Du Hoc Cung Con help?'),
-               'steps': [
-                   (T('Đánh giá nhu cầu & chọn trường', 'Assess needs & choose a school'), T('Tìm hiểu mục tiêu, ngân sách và tình trạng hiện tại để lập danh sách trường được SEVP chứng nhận phù hợp.', 'We learn your goals, budget and current status to build a list of suitable SEVP-certified schools.')),
-                   (T('Hồ sơ nhập học & I-20', 'Admission file & I-20'), T('Rà soát giấy tờ học thuật, tài chính và chuẩn bị hồ sơ xin I-20 hoặc chuyển SEVIS đúng hạn.', 'We review academic and financial documents and prepare the I-20 request or an on-time SEVIS transfer.')),
-                   (T('Ổn định & duy trì F-1', 'Settle in & keep F-1 status'), T('Đồng hành trong suốt quá trình học, nhắc các mốc quan trọng và cập nhật cho gia đình.', 'We stay with you throughout your studies, flag key dates and keep your family informed.'))]},
-        'more_links': [(url('withchild', lang), T('Phụ huynh du học cùng con (cha mẹ đi học, con đi cùng)', 'Parents studying with their child')), (url('student', lang), T('Hỗ trợ Du Học Sinh', 'Student services'))],
-        'articles': ['thong-tin-huu-ich-khi-moi-den-my', 'du-hoc-my-cung-con-cua-ban'],
-        'faq': [
-            (T('Chương trình có hỗ trợ trực tiếp tại chỗ không?', 'Is support provided in person?'),
-             T('Du Học Cùng Con hỗ trợ hoàn toàn trực tuyến qua điện thoại, tin nhắn, email và gọi video, cho sinh viên ở cả 50 bang. Bạn không cần đến văn phòng.', 'Du Hoc Cung Con supports you fully online by phone, messaging, email and video call, for students in all 50 states. You never need to come to an office.')),
-            (T('Ai có thể tham gia chương trình?', 'Who can join the program?'),
-             T('Chương trình dành cho sinh viên Việt Nam đang sinh sống hợp pháp tại Mỹ. Phụ huynh ở Việt Nam có thể đặt lịch hẹn cùng con.', 'The program is for Vietnamese students living lawfully in the U.S. Parents in Vietnam can book an appointment together with their child.')),
-            (T('Phụ huynh nhận cập nhật như thế nào?', 'How do parents receive updates?'),
-             T('Chúng tôi cập nhật định kỳ về tiến độ hồ sơ và các mốc quan trọng, với sự đồng ý của sinh viên.', 'We share regular updates on paperwork progress and key dates, with the student’s consent.')),
-            (T('Du Học Cùng Con có bảo đảm trường nhận hoặc giữ được tình trạng F-1 không?', 'Does Du Hoc Cung Con guarantee admission or F-1 status?'),
-             T('Không. Quyết định nhập học thuộc về nhà trường, còn tình trạng F-1 do DSO và cơ quan di trú quyết định. Chúng tôi hỗ trợ giấy tờ hành chính và nhắc các mốc để bạn chủ động tuân thủ quy định.', 'No. Admission is decided by the school, and F-1 status by the DSO and immigration authorities. We help with administrative paperwork and deadlines so you can stay compliant.'))],
-        'cta': {'h2': T('Bắt đầu lộ trình đồng hành cùng Du Học Cùng Con', 'Start your companion path with Du Hoc Cung Con'),
-                'p': T('Chọn đúng nhu cầu bên dưới để gửi hồ sơ. Đội ngũ Du Học Cùng Con sẽ liên hệ lại để sắp xếp lịch hẹn trực tuyến.', 'Pick the option that fits you to send your details. Our team will get back to you to set up an online appointment.')},
-    })
+    pid = 'p_companion'
+    faq = [
+        (T('Du Học Cùng Con hỗ trợ trực tiếp hay trực tuyến?', 'Is support in person or online?'),
+         T('Đội ngũ Du Học Cùng Con làm việc tại Mỹ và hỗ trợ trực tuyến qua điện thoại, tin nhắn, email và gọi video cho du học sinh ở cả 50 bang. Gia đình không cần đến văn phòng.',
+           'The Du Hoc Cung Con team works in the U.S. and supports students online by phone, messaging, email and video call in all 50 states. Families never need to come to an office.')),
+        (T('Ai có thể tham gia Chương trình Du Học Cùng Con?', 'Who can join the Companion Program?'),
+         T('Chương trình dành cho du học sinh Việt Nam đang sinh sống hợp pháp tại Mỹ. Phụ huynh ở Việt Nam có thể đặt lịch hẹn cùng con để trao đổi lộ trình.',
+           'The program is for Vietnamese students living lawfully in the U.S. Parents in Vietnam can book an appointment together with their child to discuss the path ahead.')),
+        (T('Con đi kèm theo diện F-2 có được đi học không?', 'Can an F-2 child attend school?'),
+         T('Khi cha hoặc mẹ học tại Mỹ diện F-1, con chưa kết hôn dưới 21 tuổi có thể đi kèm theo diện phụ thuộc F-2 và được học toàn thời gian tại trường tiểu học, trung học (K-12), kể cả trường công lập đến hết lớp 12. Người phụ thuộc F-2 không được phép đi làm. Muốn học cao đẳng hoặc đại học toàn thời gian, con cần chuyển sang tình trạng phù hợp như F-1.',
+           'When a parent studies in the U.S. on an F-1, an unmarried child under 21 may come as an F-2 dependent and attend elementary or secondary school (K-12) full-time, including public school through grade 12. F-2 dependents may not work. To study full-time at a college or university, the child needs to change to a suitable status such as F-1.')),
+        (T('Phụ huynh nhận cập nhật như thế nào?', 'How do parents receive updates?'),
+         T('Chúng tôi cập nhật định kỳ về tình hình học tập, tiến độ hồ sơ và các mốc quan trọng, với sự đồng ý của du học sinh.',
+           'We share regular updates on studies, paperwork progress and key dates, with the student’s consent.')),
+        (T('Du Học Cùng Con có bảo đảm trường nhận hoặc giữ được tình trạng F-1 không?', 'Does Du Hoc Cung Con guarantee admission or F-1 status?'),
+         T('Không. Quyết định nhập học thuộc về nhà trường, còn tình trạng F-1 do DSO và cơ quan di trú quyết định. Chúng tôi hỗ trợ giấy tờ hành chính và nhắc các mốc để sinh viên chủ động tuân thủ quy định.',
+           'No. Admission is decided by the school, and F-1 status by the DSO and immigration authorities. We help with administrative paperwork and deadlines so students can stay compliant.')),
+        sevp_faq(lang),
+    ]
+    crumbs = (f'<nav class="crumbs" aria-label="breadcrumb"><a href="{url("home", lang)}">{T("TRANG CHỦ", "HOME")}</a> > '
+              f'<a href="{url("programs", lang)}">{T("Chương trình học", "Programs")}</a> > {e(prog_label(pid, lang))}</nav>')
+    h1 = T('Chương Trình Du Học Cùng Con — Đồng Hành Xuyên Suốt Hành Trình Học Tập & Phát Triển Tại Mỹ',
+           'Du Hoc Cung Con Companion Program — Support Throughout Your Child’s Studies and Growth in the U.S.')
+    sub = T('Gửi con đi du học tại Mỹ là một hành trình nhiều kỳ vọng, nhưng cũng không ít trăn trở với các bậc phụ huynh khi cách trở nửa vòng trái đất, lệch múi giờ và khác biệt ngôn ngữ.',
+            'Sending a child to study in the U.S. brings great hopes, and real worries too, when parents are half a world away, many time zones apart and facing a different language.')
+    quote = T('Khi cha hoặc mẹ du học Mỹ diện F-1, con cái dưới 21 tuổi có thể đi kèm theo diện phụ thuộc F-2 và được học trường công lập tại Mỹ đến hết lớp 12. Tuy nhiên, không phải gia đình nào cũng đủ điều kiện để cha mẹ gác lại công việc sang Mỹ bên cạnh con. Đó chính là lý do PN Immigration & Education Services LLC đồng hành cùng gia đình bạn — là điểm tựa tin cậy ngay tại Mỹ, thay mặt phụ huynh theo sát và hỗ trợ con vững vàng trong suốt hành trình du học.',
+              'When a parent studies in the U.S. on an F-1, children under 21 may come along as F-2 dependents and attend U.S. public school through grade 12. But not every family can set work aside so a parent can be in the U.S. with their child. That is why PN Immigration & Education Services LLC walks beside your family — a trusted point of support right here in the U.S., following and supporting your child on the parents’ behalf throughout their studies.')
+    body = (f'<section class="page-hero cp-hero"><div class="wrap">{crumbs}<h1>{e(h1)}</h1><p class="lead">{e(sub)}</p>'
+            f'<blockquote class="cp-quote"><p>{e(quote)}</p></blockquote>'
+            f'<div class="btn-row"><a class="btn btn-primary pg-hero-cta" href="{cta_href(lang)}">{T("Liên Hệ Trao Đổi Lộ Trình Cho Con", "Contact Us to Plan Your Child’s Path")}</a></div></div></section>')
+    body += sevp_strip(lang)
+    # 2. bridge role
+    cols = [
+        ('🌐', T('Cầu nối trao đổi song ngữ trực tiếp', 'A direct bilingual bridge'),
+         T('Chúng tôi làm việc trực tiếp với nhà trường và văn phòng sinh viên quốc tế (DSO), đồng thời cập nhật tình hình học tập, tiến độ hồ sơ rõ ràng, minh bạch về cho gia đình tại Việt Nam.',
+           'We work directly with the school and the international student office (DSO), and keep the family in Vietnam clearly and transparently updated on studies and paperwork progress.')),
+        ('🕑', T('Hỗ trợ kịp thời ngay tại Mỹ', 'Timely support right here in the U.S.'),
+         T('Xóa bỏ rào cản chênh lệch múi giờ và ngôn ngữ, giúp phụ huynh yên tâm rằng luôn có người am hiểu môi trường bản địa sẵn sàng lắng nghe và hướng dẫn con từng bước.',
+           'We remove the time-zone and language barriers, so parents can rest assured that someone who knows the local environment is always ready to listen and guide their child step by step.')),
+    ]
+    body += sec(f'<div class="pg-head">{eyebrow(T("Vai trò cầu nối", "Our bridging role"))}<h2>{T("Chúng Tôi Đại Diện Phụ Huynh Quan Tâm & Theo Sát Con Tại Mỹ", "We Care for and Follow Your Child in the U.S. on Your Behalf")}</h2>'
+                f'<p>{T("Thay vì để gia đình loay hoay tự xoay xở khi con gặp vướng mắc ở môi trường mới, đội ngũ của PN Immigration & Education Services LLC hoạt động ngay tại Mỹ sẽ là điểm tựa kết nối trực tiếp giữa <b>Phụ huynh tại Việt Nam — Du học sinh tại Mỹ — Nhà trường</b>:", "Rather than leaving the family to cope alone when a child hits a problem in a new environment, the PN Immigration &amp; Education Services LLC team, based in the U.S., becomes the direct link between <b>parents in Vietnam — the student in the U.S. — the school</b>:")}</p></div>'
+                '<div class="pg-cols pg-cols-2">' + ''.join(f'<article class="pg-col cp-col"><span class="pg-ic" aria-hidden="true">{ic}</span><h3>{e(h)}</h3><p>{e(t)}</p></article>' for ic, h, t in cols) + '</div>')
+    # 3. four service cards
+    cards = [
+        (T('Giải đáp & hướng dẫn duy trì tình trạng visa F-1', 'Guidance on maintaining F-1 status'),
+         T('Theo dõi các mốc thời gian quan trọng của Form I-20, số tín chỉ tối thiểu mỗi kỳ, quy định đi làm trong trường (On-campus) và lộ trình thực tập chuyên ngành hợp pháp (CPT, Day 1 CPT, OPT) để sinh viên luôn giữ tình trạng cư trú hợp lệ.',
+           'We track key Form I-20 dates, minimum credits each term, on-campus work rules and lawful major-related internship paths (CPT, Day 1 CPT, OPT) so students always keep valid status.'),
+         url('p_day1cpt', lang), T('Tìm hiểu F-1 Day 1 CPT', 'About F-1 Day 1 CPT')),
+        (T('Hỗ trợ chuyển trường (SEVIS Transfer)', 'School transfer support (SEVIS Transfer)'),
+         T('Đại diện trao đổi với trường hiện tại và trường mới, rà soát hồ sơ nhập học và thực hiện thủ tục chuyển SEVIS đúng thời hạn khi sinh viên muốn đổi môi trường học, chuyển bang hoặc tối ưu học phí.',
+           'We liaise with the current and the new school, review the admission file and complete the SEVIS transfer on time when a student wants a new school, a new state or lower tuition.'),
+         url('p_transfer', lang), T('Quy trình chuyển trường SEVIS', 'The SEVIS transfer process')),
+        (T('Hỗ trợ khôi phục tình trạng F-1 (F-1 Reinstatement)', 'F-1 reinstatement support'),
+         T('Hướng dẫn quy trình xin cấp I-20 Reinstatement từ trường và chuẩn bị hồ sơ hành chính cần thiết cho những trường hợp sinh viên không may bị gián đoạn tình trạng SEVIS.',
+           'We guide students through requesting a reinstatement I-20 from the school and prepare the administrative file needed when a SEVIS record has unfortunately been interrupted.'),
+         url('p_reinstate', lang), T('Hướng dẫn hồ sơ khôi phục F-1', 'F-1 reinstatement guide')),
+        (T('Hỗ trợ hành chính các vấn đề di trú Mỹ', 'Administrative help with U.S. immigration matters'),
+         T('Hỗ trợ chuẩn bị giấy tờ, điền biểu mẫu hành chính di trú chính xác, đúng quy cách — từ gia hạn, chuyển diện hồ sơ học tập đến các thủ tục bảo lãnh đoàn tụ gia đình.',
+           'We help prepare documents and complete immigration forms accurately and correctly — from extensions and student status changes to family reunification petitions.'),
+         url('family', lang), T('Bảo lãnh thân nhân', 'Family sponsorship')),
+    ]
+    body += sec(f'<div class="pg-head">{eyebrow(T("Đồng hành toàn diện", "Full support"))}<h2>{T("Đồng Hành Toàn Diện Cùng Du Học Sinh Trong Suốt Quá Trình Học", "Full Support for Students Throughout Their Studies")}</h2>'
+                f'<p>{T("Hành trình du học không chỉ dừng lại ở tấm vé máy bay ngày nhập học, mà là cả một chặng đường dài cần sự ổn định và tuân thủ đúng quy định tại Mỹ. PN Immigration &amp; Education Services LLC hỗ trợ sinh viên xử lý trọn vẹn các vấn đề phát sinh:", "Studying abroad doesn’t end with the plane ticket on enrollment day; it is a long journey that needs stability and full compliance with U.S. rules. PN Immigration &amp; Education Services LLC helps students handle every issue that comes up:")}</p></div>'
+                '<div class="cp-cards">' + ''.join(f'<article class="cp-card"><h3>{e(h)}</h3><p>{e(t)}</p><a class="cp-more" href="{u}">{e(l)} →</a></article>' for h, t, u, l in cards) + '</div>', 'cp-gray')
+    # 4. timeline
+    steps = [
+        (T('Lắng nghe & định hướng', 'Listen & set direction'),
+         T('Trao đổi cùng phụ huynh và du học sinh, dù gia đình đang ở Việt Nam hay tại Mỹ, để nắm bắt mục tiêu học tập, ngân sách và tình trạng hồ sơ hiện tại.',
+           'We talk with parents and the student, whether the family is in Vietnam or the U.S., to understand study goals, budget and current status.')),
+        (T('Kết nối trường & hoàn tất thủ tục', 'Connect with schools & complete paperwork'),
+         T('Đại diện làm việc với các trường đối tác uy tín tại Mỹ (ESL, Cao đẳng Cộng đồng, Đại học, Thạc sĩ Day 1 CPT), hỗ trợ hồ sơ xin I-20 mới, chuyển trường SEVIS hoặc Reinstatement.',
+           'We work with reputable partner schools in the U.S. (ESL, community college, university, Day 1 CPT master’s) and support a new I-20, a SEVIS transfer or reinstatement.')),
+        (T('Sát cánh xuyên suốt tại Mỹ', 'By your side throughout'),
+         T('Duy trì kênh liên lạc thường xuyên với cả gia đình và du học sinh để nhắc nhở các mốc gia hạn giấy tờ, hỗ trợ thủ tục thực tập và xử lý các phát sinh hành chính trong suốt thời gian học.',
+           'We keep in regular contact with both the family and the student to flag renewal dates, help with internship paperwork and handle administrative issues throughout the program.')),
+    ]
+    body += sec(f'<div class="pg-head center">{eyebrow(T("Quy trình", "Our process"))}<h2>{T("Quy Trình Đồng Hành 3 Bước Tại Du Học Cùng Con", "Our 3-Step Companion Process")}</h2></div>'
+                '<ol class="cp-timeline">' + ''.join(f'<li><span class="cp-num" aria-hidden="true">0{i}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (a, b) in enumerate(steps, 1)) + '</ol>')
+    # related + FAQ
+    rel = ''.join(f'<a href="{url(p, lang)}">{e(prog_label(p, lang))}</a>' for p in PROGRAM_PIDS if p != pid)
+    rel += f'<a href="{url("withchild", lang)}">{T("Phụ huynh du học cùng con (cha mẹ đi học, con đi cùng)", "Parents studying with their child")}</a>'
+    body += sec(f'<div class="pg-related"><h2 class="pg-h2-sm">{T("Chương trình & dịch vụ liên quan", "Related programs & services")}</h2><div class="toc">{rel}</div></div>'
+                + faq_block(lang, [(q, e(a)) for q, a in faq]), 'alt')
+    # 5. navy bottom CTA
+    body += sec(f'<div class="cp-cta"><h2>{T("Để Chúng Tôi Đồng Hành Cùng Con Bạn Trên Chặng Đường Du Học Mỹ", "Let Us Walk Beside Your Child on Their U.S. Study Journey")}</h2>'
+                f'<p>{T("Tại Du Học Cùng Con, mỗi du học sinh đều được quan tâm như chính người thân trong gia đình. Chúng tôi đặt sự minh bạch, tuân thủ đúng quy định của Mỹ và lợi ích lâu dài của sinh viên làm kim chỉ nam trong mọi hoạt động hỗ trợ.", "At Du Hoc Cung Con, every student is cared for like a member of our own family. Transparency, full compliance with U.S. rules and each student’s long-term interests guide everything we do.")}</p>'
+                f'<div class="cp-cta-btns"><a class="btn btn-primary" href="{url("contact", lang)}">{T("Đến Trang Liên Hệ", "Go to the Contact Page")}</a>'
+                f'<a class="btn cp-btn-outline" href="tel:{C["office_tel"]}">{T("Gọi / Nhắn Tin", "Call / Text")}: {e(C["office"])}</a></div>'
+                f'<div class="cp-cta-forms">{form_buttons(lang)}</div></div>')
+    return {'title': T('Chương Trình Du Học Cùng Con — Đồng Hành Xuyên Suốt Tại Mỹ', 'Du Hoc Cung Con Companion Program — Support in the U.S.'),
+            'desc': T('Du Học Cùng Con đồng hành cùng du học sinh tại Mỹ, đại diện phụ huynh hỗ trợ thủ tục trường học, duy trì visa F-1, chuyển trường SEVIS và Reinstatement.',
+                      'Du Hoc Cung Con supports Vietnamese students in the U.S. and helps parents with school paperwork, keeping F-1 status, SEVIS transfer and reinstatement.'),
+            'body': body, 'ld': faq_ld(faq), 'h1': h1}
 
 # ------------------------------------------------------------------ 2. ESL
 def esl(lang):
@@ -197,7 +232,7 @@ def cc22(lang):
             (T('Sinh viên cao đẳng cộng đồng có được làm thêm không?', 'Can community college students work?'),
              T('Có thể làm việc trong trường tối đa 20 giờ/tuần trong kỳ học. Làm việc ngoài trường cần được cấp phép như CPT hoặc OPT.', 'On-campus work of up to 20 hours a week in session is allowed. Off-campus work requires authorization such as CPT or OPT.'))],
         'cta': {'h2': T('Bắt đầu lộ trình 2+2 tiết kiệm', 'Start your money-saving 2+2 path'),
-                'p': T('Gửi hồ sơ để nhận danh sách trường cao đẳng cộng đồng phù hợp cùng ước tính học phí tham khảo.', 'Send your details for a list of suitable community colleges with reference tuition estimates.')},
+                'p': T('Đăng ký thông tin ngành học và ngân sách dự kiến, đội ngũ Du Học Cùng Con sẽ liên hệ trao đổi lộ trình 2+2 phù hợp.', 'Register your intended major and budget, and the Du Hoc Cung Con team will contact you to discuss a suitable 2+2 path.')},
     })
 
 # ------------------------------------------------------------------ 4. Affordable
@@ -222,8 +257,8 @@ def affordable(lang):
                        T('Ưu tiên trường được kiểm định và SEVP chứng nhận.', 'Accredited, SEVP-certified schools first.'),
                        T('Đúng ngành, đúng bang và lịch khai giảng phù hợp.', 'The right major, state and start date.')]),
                    ('⭐', T('Điểm nổi bật', 'Highlights'), [
-                       T('Danh sách trường theo nhóm, minh bạch về chi phí tham khảo.', 'School lists by type with transparent reference costs.'),
-                       T('Không công bố tên trường đối tác; danh sách gửi riêng theo hồ sơ.', 'Partner schools are not published; lists are shared privately per file.'),
+                       T('Trường được phân nhóm rõ ràng, minh bạch về chi phí tham khảo.', 'Schools clearly grouped by type, with transparent reference costs.'),
+                       T('Không công bố tên trường đối tác; thông tin trao đổi riêng theo từng hồ sơ.', 'Partner schools are not published; details are discussed privately for each file.'),
                        T('Hỗ trợ trực tuyến trên toàn nước Mỹ.', 'Online support nationwide.')])]},
         's3': {'eyebrow': T('Nhóm trường & quy định', 'School types & rules'),
                'h2': T('Các nhóm trường tối ưu ngân sách', 'Budget-friendly school types'),
@@ -242,21 +277,21 @@ def affordable(lang):
         's4': {'h2': T('Du Học Cùng Con hỗ trợ bạn như thế nào?', 'How does Du Hoc Cung Con help?'),
                'steps': [
                    (T('Xác định ngân sách & mục tiêu', 'Set budget & goals'), T('Tính tổng ngân sách gia đình và mục tiêu bằng cấp.', 'We work out the family budget and degree goal.')),
-                   (T('Lập danh sách trường', 'Build a school list'), T('So sánh các trường theo nhóm, ngành, bang và chi phí tham khảo.', 'We compare schools by type, major, state and reference cost.')),
+                   (T('So sánh lựa chọn trường', 'Compare school options'), T('So sánh các trường theo nhóm, ngành, bang và chi phí tham khảo.', 'We compare schools by type, major, state and reference cost.')),
                    (T('Hồ sơ nhập học & I-20', 'Admission file & I-20'), T('Chuẩn bị hồ sơ, xin I-20 mới hoặc chuyển SEVIS đúng hạn.', 'We prepare the file, a new I-20 or an on-time SEVIS transfer.')),
                    (T('Ổn định & giữ F-1', 'Settle in & keep F-1'), T('Nhắc các mốc học phí, gia hạn I-20 và kế hoạch tài chính các năm sau.', 'We flag tuition dates, I-20 extensions and the budget for later years.'))]},
         'articles': ['chuyen-truong-khi-du-hoc-my-co-duoc-khong'],
         'faq': [
             (T('Học phí tiết kiệm khoảng bao nhiêu?', 'How much is affordable tuition?'),
-             T('Mức học phí khác nhau theo nhóm trường, bang và ngành. Chúng tôi gửi ước tính tham khảo theo từng danh sách trường; con số cuối cùng do trường công bố.', 'Tuition varies by school type, state and major. We share reference estimates with each school list; the final figure is set by the school.')),
+             T('Mức học phí khác nhau theo nhóm trường, bang và ngành. Chúng tôi trao đổi ước tính tham khảo theo từng lựa chọn trường trong buổi hẹn; con số cuối cùng do trường công bố.', 'Tuition varies by school type, state and major. We discuss reference estimates for each school option in your appointment; the final figure is set by the school.')),
             (T('Trường chi phí thấp có ảnh hưởng chất lượng không?', 'Does a lower cost mean lower quality?'),
              T('Không nhất thiết. Hãy chọn trường được kiểm định (accredited) và được SEVP chứng nhận, có ngành phù hợp mục tiêu của bạn.', 'Not necessarily. Choose an accredited, SEVP-certified school with a major that fits your goals.')),
             (T('Sinh viên quốc tế có học bổng không?', 'Are scholarships available to international students?'),
              T('Một số trường có học bổng hoặc mức giảm học phí cho sinh viên quốc tế; điều kiện và mức hỗ trợ do từng trường quyết định.', 'Some schools offer scholarships or tuition reductions for international students; terms are set by each school.')),
             (T('Có thể đi làm để trang trải học phí không?', 'Can I work to cover tuition?'),
              T('Sinh viên F-1 có thể làm việc trong trường tối đa 20 giờ/tuần trong kỳ học. Làm việc ngoài trường cần được cấp phép. Không nên dựa vào thu nhập này để chứng minh tài chính.', 'F-1 students can work on campus up to 20 hours a week in session. Off-campus work needs authorization. Don’t count on this income to show financial support.'))],
-        'cta': {'h2': T('Nhận danh sách trường theo ngân sách', 'Get a school list that fits your budget'),
-                'p': T('Gửi bậc học, ngành và ngân sách dự kiến để nhận danh sách trường phù hợp cùng ước tính học phí tham khảo.', 'Send your level, major and budget for a suitable school list with reference tuition estimates.')},
+        'cta': {'h2': T('Đăng ký thông tin để trao đổi lộ trình phù hợp ngân sách', 'Register to discuss a path that fits your budget'),
+                'p': T('Đăng ký thông tin bậc học, ngành và ngân sách dự kiến, đội ngũ Du Học Cùng Con sẽ liên hệ trao đổi lộ trình phù hợp.', 'Register your degree level, major and budget, and the Du Hoc Cung Con team will contact you to discuss a suitable path.')},
     })
 
 # ------------------------------------------------------------------ 5. Hybrid
@@ -308,7 +343,7 @@ def hybrid(lang):
             (T('Vắng buổi học trực tiếp thì sao?', 'What if I miss in-person classes?'),
              T('Vắng nhiều có thể khiến trường báo cáo trên SEVIS và ảnh hưởng tình trạng. Hãy báo DSO sớm khi có lý do chính đáng.', 'Repeated absences can lead the school to report you in SEVIS and affect your status. Tell your DSO early if you have a valid reason.'))],
         'cta': {'h2': T('Tìm chương trình hybrid hợp lệ cho bạn', 'Find a compliant hybrid program'),
-                'p': T('Gửi bậc học, ngành và lịch mong muốn để nhận danh sách chương trình phù hợp cùng học phí tham khảo.', 'Send your level, major and preferred schedule for a list of suitable programs with reference tuition.')},
+                'p': T('Đăng ký thông tin bậc học, ngành và lịch mong muốn, đội ngũ Du Học Cùng Con sẽ liên hệ trao đổi lộ trình phù hợp.', 'Register your level, major and preferred schedule, and the Du Hoc Cung Con team will contact you to discuss a suitable path.')},
     })
 
 # ------------------------------------------------------------------ 6. Day 1 CPT (owner-provided copy)
@@ -326,7 +361,7 @@ def day1cpt(lang):
     trs = ''.join(f'<tr><th scope="row">{e(r[0])}</th>' + ''.join(f'<td>{c}</td>' for c in r[1:]) + '</tr>' for r in rows)
     table = (f'<div class="pg-head">{eyebrow(e(T("Bảng so sánh", "Comparison")))}<h2>{T("So Sánh Nhanh: On-Campus vs. CPT vs. OPT", "Quick Comparison: On-Campus vs. CPT vs. OPT")}</h2></div>'
              f'<div class="table-wrap pg-compare"><table class="data"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
-             f'<p class="table-note">{T("Bảng tóm tắt tổng quát theo hướng dẫn của USCIS và Study in the States; chi tiết từng trường hợp do DSO và USCIS quyết định.", "A general summary based on USCIS and Study in the States guidance; individual cases are decided by the DSO and USCIS.")}</p>')
+             f'<p class="table-note">{T("Bảng tóm tắt tổng quát theo hướng dẫn của USCIS và quy định liên bang; chi tiết từng trường hợp do DSO và USCIS quyết định.", "A general summary based on USCIS guidance and federal regulations; individual cases are decided by the DSO and USCIS.")}</p>')
     return program_page(lang, 'p_day1cpt', {
         'title': T('F-1 Day 1 CPT & thực tập từ năm 2 | Du Học Cùng Con', 'F-1 Day 1 CPT & Year-2 CPT Programs | Du Hoc Cung Con'),
         'desc': T('Lộ trình F-1 vừa học vừa làm hợp pháp: Thạc sĩ Day 1 CPT, Đại học mở CPT từ năm 2, điều kiện xin CPT, OPT và làm việc trong trường (On-campus).',
@@ -379,7 +414,7 @@ def day1cpt(lang):
             (T('STEM OPT kéo dài bao lâu?', 'How long is STEM OPT?'),
              T('Sinh viên tốt nghiệp ngành STEM đủ điều kiện có thể xin gia hạn thêm 24 tháng sau 12 tháng OPT, tổng cộng 36 tháng; nhà tuyển dụng cần tham gia E-Verify.', 'Eligible STEM graduates can request a 24-month extension after 12 months of OPT, 36 months in total; the employer must use E-Verify.'))],
         'cta': {'h2': T('Bạn Đang Tìm Trường Có Lộ Trình Thực Tập Sớm Tại Mỹ?', 'Looking for a School with an Early Internship Path?'),
-                'p': T('Gửi thông tin bậc học và chuyên ngành quan tâm để nhận danh sách các trường phù hợp cùng ước tính học phí tham khảo.', 'Send your degree level and major of interest to receive a list of suitable schools with reference tuition estimates.')},
+                'p': T('Đăng ký thông tin bậc học và chuyên ngành quan tâm, đội ngũ Du Học Cùng Con sẽ liên hệ trao đổi lộ trình phù hợp.', 'Register your degree level and major of interest, and the Du Hoc Cung Con team will contact you to discuss a suitable path.')},
     })
 
 # ------------------------------------------------------------------ 7. School transfer

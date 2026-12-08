@@ -156,10 +156,18 @@ def og_spec(iid=None):
     if iid and iid in IMAGES:
         rel, w, h, mime = ensure_og_jpeg(iid)
         alt = IMAGES[iid].get('alt') or brand_alt()
+    elif iid and (SRC / 'static/img' / f'{iid}.jpg').is_file():  # pre-made 1200x630 share images
+        from PIL import Image
+        with Image.open(SRC / 'static/img' / f'{iid}.jpg') as im:
+            w, h = im.size
+        rel, mime = f'assets/img/{iid}.jpg', 'image/jpeg'
+        alt = OG_ALT.get(iid, brand_alt())
     else:
         rel, w, h, mime = 'assets/og-default.jpg', 1200, 630, 'image/jpeg'
         alt = brand_alt()
     return asset_url(rel), w, h, mime, alt
+
+OG_ALT = {'year-review-2026-og': 'Students and staff during a study session', 'news-sjres213-og': 'Thượng viện Mỹ không tiến hành S.J.Res.213, du học sinh vẫn lưu trú theo D/S'}
 
 def logo_jsonld():
     return {'@type': 'ImageObject', 'url': asset_url('assets/icon-512.png'), 'width': 512, 'height': 512}
@@ -490,6 +498,9 @@ def _rewrite_copy(body):
 
 def fig(iid, caption=None):
     if iid not in IMAGES: return ''
+    portrait = IMAGES[iid]['h'] > IMAGES[iid]['w'] * 1.2  # tall screenshots: keep readable width on desktop
+    if portrait:
+        return f'<figure class="pg-fig-portrait">{img(iid, sizes="(min-width: 600px) 560px, 100vw")}</figure>'
     return f'<figure>{img(iid, sizes="(min-width: 820px) 780px, 100vw")}</figure>'
 def gallery(ids):
     return '<div class="gallery">' + ''.join(img(i, sizes="(min-width: 700px) 260px, 50vw") for i in ids if i in IMAGES) + '</div>'
@@ -605,7 +616,8 @@ def post_card(a, lang, pinned=False):
     cat = _cat_label(a['cat'], lang)
     badge = f'<span class="pin-badge">{icon("ghim")}<span>{T(lang, "Nổi bật", "Featured")}</span></span>' if pinned else ''
     if a.get('cover') and a['cover'] in IMAGES:
-        th = f'<div class="thumb">{badge}{img(a["cover"], sizes="(min-width: 1000px) 360px, (min-width: 700px) 50vw, 100vw")}</div>'
+        sq = ' is-contain' if IMAGES[a['cover']].get('contain') else ''
+        th = f'<div class="thumb{sq}">{badge}{img(a["cover"], sizes="(min-width: 1000px) 360px, (min-width: 700px) 50vw, 100vw")}</div>'
     else:
         th = f'<div class="thumb type">{badge}<span>{e(cat)}</span></div>'
     return f'''<a class="post" href="{a["url"]}" data-cat="{a["cat"]}">{th}<div class="body"><span class="cat">{e(cat)}</span><h3>{e(a["title"])}</h3><p>{e(_excerpt(a.get("description") or ""))}</p><div class="meta"><span>{fmt_date(a["date"], lang)}</span></div></div></a>'''
@@ -689,6 +701,8 @@ def case_card(a, lang, summary=None):
     summary = summary or _excerpt(a.get('description') or '', 110)
     if a.get('cover') and a['cover'] in IMAGES:
         media = img(a['cover'], sizes='(min-width: 1100px) 280px, (min-width: 640px) 45vw, 100vw')
+        if IMAGES[a['cover']].get('contain'):
+            media = f'<span class="case-media-contain">{media}</span>'
     else:
         media = f'<span class="thumb type" style="display:flex;align-items:center;justify-content:center;height:100%">{e(cat)}</span>'
     hover = T(lang, 'Đọc câu chuyện →', 'Read the story →')
@@ -730,7 +744,8 @@ def article_page(a, lang, arts):
     body = hero(lang, a['title'], '', [('Tin tức' if vi else 'News', NEWS_BASE[lang]), (cat, cat_u)]).replace('</h1>', '</h1>' + meta, 1)
     cc = a.get('cover_credit') or {}
     credit = (f'<figcaption class="credit"><a href="{e(cc["url"])}" target="_blank" rel="noopener nofollow">{e(cc["text"])}</a></figcaption>' if cc.get('url') else f'<figcaption class="credit">{e(cc["text"])}</figcaption>') if cc.get('text') else ''
-    cover = f'<div class="wrap"><figure class="article-cover">{img(a["cover"], sizes="(min-width: 900px) 900px, 100vw", eager=True)}{credit}</figure></div>' if a.get('cover') and a['cover'] in IMAGES else ''
+    sq = ' is-square' if a.get('cover') in IMAGES and IMAGES[a['cover']].get('contain') else ''
+    cover = f'<div class="wrap"><figure class="article-cover{sq}">{img(a["cover"], sizes="(min-width: 900px) 900px, 100vw", eager=True)}{credit}</figure></div>' if a.get('cover') and a['cover'] in IMAGES else ''
     related = [x for x in arts[lang] if x['cat'] == a['cat'] and x['url'] != a['url']][:3]
     rel = f'<section class="section alt"><div class="wrap"><h2>{"Bài viết liên quan" if vi else "Related articles"}</h2><div class="posts">{"".join(post_card(x, lang) for x in related)}</div></div></section>' if related else ''
     spid = _article_service_pid(a)
@@ -752,7 +767,7 @@ def article_page(a, lang, arts):
           'author': {'@type': 'Organization', 'name': 'Du Học Cùng Con', 'legalName': C['company'], 'url': BASE_URL + '/'},
           'publisher': {'@type': 'Organization', 'name': 'Du Học Cùng Con', 'legalName': C['company'], 'url': BASE_URL + '/', 'logo': logo_jsonld()}}
     if a['date']: ld['datePublished'] = a['date']; ld['dateModified'] = a.get('modified') or a['date']
-    cover_id = a['cover'] if a.get('cover') in IMAGES else None
+    cover_id = a.get('og') or (a['cover'] if a.get('cover') in IMAGES else None)
     img_url, img_w, img_h, img_mime, _alt = og_spec(cover_id)
     ld['image'] = {'@type': 'ImageObject', 'url': img_url, 'width': img_w, 'height': img_h}
     return {'title': f'{a["title"]} | {"Du Học Cùng Con" if vi else "Du Hoc Cung Con"}', 'desc': a['description'], 'body': body, 'og': cover_id,

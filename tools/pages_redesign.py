@@ -244,7 +244,7 @@ def home(lang, latest_posts_html, featured_html=''):
                    'U.S. Student Support & Family Sponsorship | Du Hoc Cung Con'),
         'desc': T('Điểm đến tin cậy của phụ huynh và Du Học Sinh Việt tại Mỹ: hỗ trợ du học sinh F-1 và chuẩn bị hồ sơ bảo lãnh đoàn tụ thân nhân, trực tuyến khắp 50 tiểu bang.',
                   'A trusted partner for Vietnamese parents and students in the U.S.: F-1 student support and family reunification petition preparation, online in all 50 states.'),
-        'body': body, 'og': PICKS['founder']}
+        'body': body}  # WB-15b: homepage uses the sitewide default brand share image
 
 
 # ------------------------------------------------------------------ hardship work permit

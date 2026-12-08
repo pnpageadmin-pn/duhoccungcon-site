@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC_LOGO = ROOT / 'src/brand/pn-round-logo.jpg'
@@ -36,19 +36,31 @@ def _rgb(im: Image.Image) -> Image.Image:
     return im.convert('RGB')
 
 
-def make_og_default(logo: Image.Image, dest: Path, logo_h: int = LOGO_H) -> Path:
-    logo = _rgb(logo)
-    w = max(1, int(round(logo.width * (logo_h / logo.height))))
-    fitted = logo.resize((w, logo_h), Image.Resampling.LANCZOS)
-    canvas = Image.new('RGB', (OG_W, OG_H), 'white')
-    canvas.paste(fitted, ((OG_W - w) // 2, (OG_H - logo_h) // 2))
+
+def _font(name):
+    import glob
+    hits = sorted(glob.glob(f'/usr/share/fonts/**/{name}', recursive=True))
+    return hits[0] if hits else None
+
+def make_og_default(logo: Image.Image, dest: Path, logo_h: int = 420) -> Path:
+    """1200x630 default share image: round logo on navy #002868 + brand name (WB-15b)."""
+    logo = _rgb(logo).resize((logo_h, logo_h), Image.Resampling.LANCZOS)
+    mask = Image.new('L', (logo_h, logo_h), 0)
+    ImageDraw.Draw(mask).ellipse((2, 2, logo_h - 2, logo_h - 2), fill=255)
+    canvas = Image.new('RGB', (OG_W, OG_H), '#002868')
+    canvas.paste(logo, (70, (OG_H - logo_h) // 2), mask)
+    d = ImageDraw.Draw(canvas)
+    bold = _font('BeVietnamPro-Bold.ttf')
+    reg = _font('BeVietnamPro-Regular.ttf') or bold
+    x = 545
+    d.text((x, 205), 'Du Học Cùng Con', font=ImageFont.truetype(bold, 62) if bold else ImageFont.load_default(), fill='white')
+    d.rectangle((x, 298, x + 90, 306), fill='#D0102B')
+    f2 = ImageFont.truetype(bold, 31) if bold else ImageFont.load_default()
+    f3 = ImageFont.truetype(reg, 26) if reg else ImageFont.load_default()
+    d.text((x, 330), 'PN Immigration & Education Services', font=f2, fill=(235, 240, 250))
+    d.text((x, 386), 'www.duhoccungcon.com', font=f3, fill=(190, 206, 230))
     dest.parent.mkdir(parents=True, exist_ok=True)
-    for q in (85, 80, 75, 70, 65):
-        canvas.save(dest, 'JPEG', quality=q, optimize=True, progressive=True)
-        if dest.stat().st_size <= OG_MAX_BYTES:
-            break
-    else:
-        raise SystemExit(f'{dest} is {dest.stat().st_size} bytes; could not stay under {OG_MAX_BYTES}')
+    canvas.save(dest, 'JPEG', quality=88, optimize=True, progressive=True)
     return dest
 
 

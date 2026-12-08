@@ -45,12 +45,10 @@ def form_buttons(lang):
         for c, u, t, s in items) + '</div>'
 
 def hero_cta_label(lang):
-    return 'Nhận Danh Sách Trường & Đặt Lịch Hẹn' if lang == 'vi' else 'Get a School List & Book an Appointment'
+    return 'Đăng Ký Thông Tin & Đặt Lịch Hẹn' if lang == 'vi' else 'Register & Book an Appointment'
 
 def _ul(items):
     return '<ul>' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
-
-SITS_SCHOOLS = 'https://studyinthestates.dhs.gov/school-search'
 
 def sevp_line(lang):
     return ('Tất cả chương trình đều tuân thủ quy định F-1 của cơ quan di trú Hoa Kỳ; mọi trường liên kết đều thuộc danh sách trường được SEVP chứng nhận (SEVP-Certified School) của Bộ An ninh Nội địa Hoa Kỳ (DHS).'
@@ -60,15 +58,14 @@ def sevp_line(lang):
 def sevp_strip(lang):
     T = lambda a, b: a if lang == 'vi' else b
     return (f'<div class="pg-trust"><div class="wrap"><span class="pg-trust-badge" aria-hidden="true">✓ SEVP</span>'
-            f'<p><strong>{T("Tuân thủ quy định F-1 · Trường được SEVP chứng nhận", "F-1 compliant · SEVP-certified schools")}</strong> {e(sevp_line(lang))} '
-            f'<a href="{SITS_SCHOOLS}" target="_blank" rel="noopener">{T("Tra cứu trên Study in the States (DHS)", "Check on Study in the States (DHS)")} ↗</a></p></div></div>')
+            f'<p><strong>{T("Tuân thủ quy định F-1 · Trường được SEVP chứng nhận", "F-1 compliant · SEVP-certified schools")}</strong> {e(sevp_line(lang))}</p></div></div>')
 
 def sevp_faq(lang):
     if lang == 'vi':
         return ('Trường mà Du Học Cùng Con giới thiệu có được SEVP chứng nhận không?',
-                'Có. Tất cả chương trình đều tuân thủ quy định F-1 của cơ quan di trú Hoa Kỳ (DHS/USCIS), và mọi trường liên kết đều thuộc danh sách trường được SEVP chứng nhận (SEVP-Certified School) của Bộ An ninh Nội địa Hoa Kỳ (DHS). Chỉ trường được SEVP chứng nhận mới được cấp Form I-20 cho sinh viên F-1. Bạn có thể tự kiểm tra tên trường trên công cụ School Search của Study in the States (studyinthestates.dhs.gov). Quyết định nhập học vẫn thuộc về nhà trường.')
+                'Có. Tất cả chương trình đều tuân thủ quy định F-1 của cơ quan di trú Hoa Kỳ (DHS/USCIS), và mọi trường liên kết đều thuộc danh sách trường được SEVP chứng nhận (SEVP-Certified School) của Bộ An ninh Nội địa Hoa Kỳ (DHS). Chỉ trường được SEVP chứng nhận mới được cấp Form I-20 cho sinh viên F-1. Tên trường luôn được ghi trên Form I-20 của sinh viên. Quyết định nhập học vẫn thuộc về nhà trường.')
     return ('Are the schools Du Hoc Cung Con works with SEVP-certified?',
-            'Yes. Every program follows U.S. immigration (DHS/USCIS) rules for F-1 students, and every school we work with is on the SEVP-Certified School list of the U.S. Department of Homeland Security (DHS). Only SEVP-certified schools may issue Form I-20 to F-1 students. You can verify any school yourself with the Study in the States School Search tool (studyinthestates.dhs.gov). Admission decisions remain with the school.')
+            'Yes. Every program follows U.S. immigration (DHS/USCIS) rules for F-1 students, and every school we work with is on the SEVP-Certified School list of the U.S. Department of Homeland Security (DHS). Only SEVP-certified schools may issue Form I-20 to F-1 students. The school’s name is always shown on the student’s Form I-20. Admission decisions remain with the school.')
 
 def program_page(lang, pid, d):
     d = dict(d, faq=list(d['faq']) + [sevp_faq(lang)])
