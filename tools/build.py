@@ -999,6 +999,12 @@ def main():
     else:
         (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n')
     write_llms(arts)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import og_images
+    og_report = og_images.apply(OUT, PAGES_OUT, BASE_URL, file_ver, brand_alt())
+    from collections import Counter
+    kinds = Counter(r['decision'].split(' (')[0] for r in og_report)
+    print('og images: ' + ', '.join(f'{k}: {v}' for k, v in sorted(kinds.items())))
     print(f'pages: {len(PAGES_OUT)}  redirects: {len(rows)}  sitemap urls: {len(urls)}')
     print(f'config: BASE_PATH={BASE_PATH!r} BASE_URL={BASE_URL} CANONICAL_HOST={CANONICAL_HOST} WRITE_CNAME={WRITE_CNAME} WRITE_HTACCESS={WRITE_HTACCESS} NOINDEX_ALL={NOINDEX_ALL} OUT={OUT}')
 

@@ -35,7 +35,7 @@ def contact(lang, base_url):
     )
     state_html = ''.join(f'<option value="{e(s)}">{e(s)}</option>' for s in US_STATES)
     form = f'''<form id="intake" class="form" action="{FORMSUBMIT}" method="POST" accept-charset="UTF-8">
-<h2 class="form-title">{cta_label(lang)}</h2>
+<h2 class="form-title">{T("Gửi Yêu Cầu Dịch Vụ", "Submit a Service Request")}</h2>
 <p class="muted small">{T("Để lại thông tin, đội ngũ Du Học Cùng Con sẽ liên hệ để trao đổi và hướng dẫn lộ trình chi tiết cho bạn.", "Leave your details and our team will contact you to discuss your situation and next steps.")}</p>
 <input type="hidden" name="_subject" value="{T("Yêu cầu đặt lịch hẹn mới – duhoccungcon", "New appointment request – duhoccungcon")}">
 <input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="true">
