@@ -83,6 +83,21 @@
       }catch(e){}
     }
     f.addEventListener('submit',function(e){
+      // Personalise the FormSubmit auto-reply greeting with the customer's name (best effort).
+      try{
+        var ar=f.querySelector('[name=_autoresponse]');
+        var nm=f.querySelector('#f-name');
+        if(ar&&nm){
+          if(!ar.hasAttribute('data-base')) ar.setAttribute('data-base', ar.value);
+          var base=ar.getAttribute('data-base');
+          var n=(nm.value||'').replace(/\s+/g,' ').trim().slice(0,80);
+          if(n){
+            base=base.replace(/^Chào bạn \/ Hello,/, 'Chào bạn / Hello '+n+',')
+                     .replace(/^Hello \/ Chào bạn,/, 'Hello / Chào bạn '+n+',');
+          }
+          ar.value=base;
+        }
+      }catch(_){}
       var honey=f.querySelector('[name=_honey]');
       if(honey&&honey.value){e.preventDefault();return;}
       var sb=f.querySelector('[type=submit]');
