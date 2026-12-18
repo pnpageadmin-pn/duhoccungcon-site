@@ -103,6 +103,7 @@ ARTICLE_CATS = {
     'bao-hiem-cho-khach-du-lich-du-hoc-sinh-dinh-cu': 'student',
     'thuong-vien-bac-bo-quy-dinh-4-nam-luu-tru': 'student',
     'nhin-lai-nam-2026-du-hoc-cung-con': 'student',
+    'huong-dan-doi-dia-chi-voi-uscis-khi-chuyen-nha': 'student',
 }
 
 # Article -> matching service page (for in-article CTA)

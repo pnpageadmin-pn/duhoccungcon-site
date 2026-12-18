@@ -1643,5 +1643,21 @@
     ],
     "alt": "Thượng viện Mỹ không tiến hành S.J.Res.213, du học sinh vẫn lưu trú theo D/S",
     "contain": true
+  },
+  "news-uscis-address-change": {
+    "src": "news-uscis-address-change-1200.webp",
+    "w": 1200,
+    "h": 675,
+    "variants": [
+      [
+        640,
+        "news-uscis-address-change-640.webp"
+      ],
+      [
+        1200,
+        "news-uscis-address-change-1200.webp"
+      ]
+    ],
+    "alt": "Minh họa chuyển nhà tại Mỹ: ngôi nhà cũ, ngôi nhà mới, thùng chuyển đồ, phong bì có ghim định vị và laptop hiển thị biểu mẫu đổi địa chỉ"
   }
 }
