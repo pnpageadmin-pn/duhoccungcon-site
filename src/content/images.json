@@ -1659,5 +1659,22 @@
       ]
     ],
     "alt": "Minh họa chuyển nhà tại Mỹ: ngôi nhà cũ, ngôi nhà mới, thùng chuyển đồ, phong bì có ghim định vị và laptop hiển thị biểu mẫu đổi địa chỉ"
+  },
+  "news-eoir26-appeal": {
+    "src": "news-eoir26-appeal-1080.webp",
+    "w": 1080,
+    "h": 1440,
+    "variants": [
+      [
+        640,
+        "news-eoir26-appeal-640.webp"
+      ],
+      [
+        1080,
+        "news-eoir26-appeal-1080.webp"
+      ]
+    ],
+    "alt": "Thông báo quan trọng từ EOIR: Kháng cáo Tòa Di trú, từ 17/12/2026 chỉ còn 10 ngày nộp EOIR-26; một gia đình cùng xem giấy tờ tại bàn",
+    "contain": true
   }
 }
