@@ -24,7 +24,7 @@ def contact(lang, base_url):
     vi = lang == 'vi'; T = (lambda a, b: a if vi else b)
     svc_opts = [T('Yêu cầu chung', 'General inquiry'), T('Bảo lãnh thân nhân / kết hôn', 'Family / marriage petition'), T('Thi quốc tịch (N-400)', 'Naturalization (N-400)'),
                 T('Xin I-20 / chuyển đổi sang F-1', 'Form I-20 / change of status to F-1'), T('Chuyển trường SEVIS', 'School transfer (SEVIS)'), T('Khôi phục tình trạng F-1', 'F-1 reinstatement'),
-                T('Giấy phép làm việc & SSN', 'Work permit & SSN'), T('Gia hạn I-94', 'I-94 extension'), T('Hỗ trợ lấy I-94 mới nhất', 'Help getting my most recent I-94'), T('Dịch thuật giấy tờ', 'Document translation'), T('Khác', 'Other')]
+                T('Giấy phép làm việc & SSN', 'Work permit & SSN'), T('Gia hạn I-94', 'I-94 extension'), T('Hỗ trợ lấy I-94 mới nhất', 'Help getting my most recent I-94'), T('Dịch thuật giấy tờ', 'Document translation'), T('Đổi địa chỉ với USCIS', 'USCIS Address Change'), T('Trao đổi với trường học', 'School Communication'), T('Khác', 'Other')]
     thanks_url = base_url + url('thanks', lang)
     radios = ''.join(f'<label><input type="radio" name="Cách liên hệ mong muốn / Preferred contact method" value="{v}"{" checked" if i == 0 else ""}> {v}</label>' for i, v in enumerate([T("Điện thoại", "Phone"), "Zalo", "WhatsApp", "Email"]))
     opts = ''.join(f'<option>{e(o)}</option>' for o in svc_opts)
@@ -98,7 +98,6 @@ def contact(lang, base_url):
 <li id="zalo" hidden></li>
 <li>{icon("mail")}<div><b>Email</b><a href="mailto:{C["email"]}">{C["email"]}</a></div></li>
 <li>{icon("pin")}<div><b>{T("Địa chỉ đăng ký kinh doanh (Hoa Kỳ)", "Principal office (USA)")}</b>{C["addr1"]}, {C["addr2"]}</div></li>
-<li>{icon("pin")}<div><b>{T("Văn phòng liên hệ tại Việt Nam", "VN partner office")}</b>{C["vn_office"]}</div></li>
 <li>{icon("fb")}<div><b>Facebook</b><a href="{C["fb"]}" target="_blank" rel="noopener">facebook.com/duhoccungcon.us</a></div></li>
 </ul></div>'''
     steps = f'''<div class="card contact-steps"><h3>{T("Sau khi gửi biểu mẫu", "What happens next")}</h3><ol class="process-ol">

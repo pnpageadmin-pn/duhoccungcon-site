@@ -68,7 +68,6 @@ C = {
     'zalo_link': 'https://zalo.me/14707606398', 'zalo_link2': 'https://zalo.me/16572636754',
     'email': 'info@duhoccungcon.com',
     'addr1': '8735 Dunwoody Place #12061', 'addr2': 'Atlanta, GA 30350, USA',
-    'vn_office': 'Sophia Lawfirm Office, Indochina Park Tower, 04 Nguyen Dinh Chieu, Tan Dinh Ward, HCMC, Vietnam',
     'fb': 'https://www.facebook.com/duhoccungcon.us',
     'messenger': 'https://m.me/duhoccungcon.us',
     'company': 'PN Immigration & Education Services LLC',
@@ -77,7 +76,7 @@ C = {
 
 FORMS = [  # existing Google Forms from the old Contact page
     ('🎓', 'F-1 Visa & Admissions', {'vi': 'Nộp đơn I-20 (sinh viên đang ở Mỹ)', 'en': 'I-20 application (students in the U.S.)'}, 'https://forms.gle/FktL9mHoodqykVJz7'),
-    ('🏛️', 'Family Based Petitions', {'vi': 'Bảo lãnh gia đình, kết hôn', 'en': 'Relative & marriage green cards'}, 'https://forms.gle/GEGJgMyrAuY3cin16'),
+    ('🏛️', 'Family Based Petitions', {'vi': 'Bảo lãnh gia đình, kết hôn', 'en': 'Relative & marriage green cards'}, 'https://forms.gle/Z2kSewsq1enebncv5'),
     ('🔄', 'School Transfer Form', {'vi': 'Chuyển trường & SEVIS', 'en': 'Institution & SEVIS transfers'}, 'https://forms.gle/Nw2ReNLsqHiLtrz37'),
     ('🛡️', 'F-1 Reinstatement', {'vi': 'Khôi phục visa & gia hạn I-20', 'en': 'Restoring status & I-20 extension'}, 'https://forms.gle/FktL9mHoodqykVJz7'),
     ('💼', 'Work Permit & SSN', {'vi': 'Giấy phép đi làm & SSN', 'en': 'Economic hardship EAD & SSN'}, 'https://forms.gle/hHZ7J7wY2R3maUYS9'),

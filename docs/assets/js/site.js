@@ -11,6 +11,12 @@
       d.body.style.overflow=o?'hidden':'';
     });
   }
+  // mobile submenu accordion (WB-15)
+  d.addEventListener('click',function(e){
+    var t=e.target.closest('.sub-toggle'); if(!t) return;
+    var li=t.parentNode, o=li.classList.toggle('sub-open');
+    t.setAttribute('aria-expanded',o);
+  });
   // toast
   function toast(msg){
     var t=d.querySelector('.toast');
@@ -39,20 +45,64 @@
   // contact form
   var f=d.getElementById('intake');
   if(f){
+    var loc=f.querySelector('[data-live-where]');
+    var stateField=d.getElementById('field-state');
+    var state=d.getElementById('f-state');
+    var countryField=d.getElementById('field-country');
+    var country=d.getElementById('f-country');
+    function liveShown(){
+      var opt=loc && loc.selectedOptions && loc.selectedOptions[0];
+      return (opt && opt.getAttribute('data-show')) || '';
+    }
+    function syncLiveWhere(){
+      if(!loc||!state||!country) return;
+      var show=liveShown();
+      var inUS=show==='state', other=show==='country';
+      if(stateField) stateField.classList.toggle('is-open', inUS);
+      state.disabled=!inUS;
+      state.required=inUS;
+      var na=state.querySelector('option[value="N/A"]');
+      if(na){ na.hidden=inUS; na.disabled=inUS; }
+      if(!inUS){ state.selectedIndex=0; }
+      else if(state.value==='N/A'){ state.selectedIndex=0; }
+      if(countryField) countryField.classList.toggle('is-open', other);
+      country.disabled=!other;
+      country.required=other;
+      if(!other) country.value='';
+    }
+    if(loc){ loc.addEventListener('change', syncLiveWhere); syncLiveWhere(); }
+    // preselect "Service of interest" from ?service= (e.g. I-94 callout on /gia-han-i-94/)
+    var svc=f.querySelector('[data-service-select]');
+    if(svc){
+      try{
+        var q=(new URLSearchParams(location.search).get('service')||'').toLowerCase();
+        var map={'i94-latest':['Hỗ trợ lấy I-94 mới nhất','Help getting my most recent I-94']};
+        if(map[q]){
+          for(var i=0;i<svc.options.length;i++){ if(map[q].indexOf(svc.options[i].text.trim())!==-1){ svc.selectedIndex=i; break; } }
+        }
+      }catch(e){}
+    }
     f.addEventListener('submit',function(e){
+      // Personalise the FormSubmit auto-reply greeting with the customer's name (best effort).
+      try{
+        var ar=f.querySelector('[name=_autoresponse]');
+        var nm=f.querySelector('#f-name');
+        if(ar&&nm){
+          if(!ar.hasAttribute('data-base')) ar.setAttribute('data-base', ar.value);
+          var base=ar.getAttribute('data-base');
+          var n=(nm.value||'').replace(/\s+/g,' ').trim().slice(0,80);
+          if(n){
+            base=base.replace(/^Chào bạn \/ Hello,/, 'Chào bạn / Hello '+n+',')
+                     .replace(/^Hello \/ Chào bạn,/, 'Hello / Chào bạn '+n+',');
+          }
+          ar.value=base;
+        }
+      }catch(_){}
       var honey=f.querySelector('[name=_honey]');
       if(honey&&honey.value){e.preventDefault();return;}
       var sb=f.querySelector('[type=submit]');
       if(sb){sb.disabled=true;sb.textContent=sb.getAttribute('data-sending');setTimeout(function(){sb.disabled=false;sb.textContent=sb.getAttribute('data-label')},8000);}
     });
-    var mf=d.getElementById('mailto-fallback');
-    if(mf){mf.addEventListener('click',function(e){
-      e.preventDefault();
-      var get=function(n){var el=f.querySelector('[name="'+n+'"]');if(!el)return'';if(el.type==='radio'){var c=f.querySelector('[name="'+n+'"]:checked');return c?c.value:''}return el.value};
-      var fields=['name','phone','email','location','service','contact_method','message'];
-      var body=fields.map(function(n){var l=f.querySelector('[for="f-'+n+'"],[data-for="'+n+'"]');return (l?l.textContent.replace('*','').trim():n)+': '+get(n)}).join('\n');
-      location.href='mailto:info@duhoccungcon.com?subject='+encodeURIComponent(mf.getAttribute('data-subject')+' – '+get('name'))+'&body='+encodeURIComponent(body);
-    });}
   }
   // newsletter — FormSubmit ajax, inline thank-you
   d.querySelectorAll('form.newsletter-form').forEach(function(nf){
@@ -183,4 +233,45 @@
     function upd(){ ticking=false; var vh=w.innerHeight; px.forEach(function(img){ var r=img.parentNode.getBoundingClientRect(); if(r.bottom<0||r.top>vh) return; var c=(r.top+r.height/2-vh/2)/vh; img.style.transform='scale(1.08) translateY('+(c*-18).toFixed(1)+'px)'; }); }
     w.addEventListener('scroll',function(){ if(!ticking){ticking=true; requestAnimationFrame(upd);} },{passive:true}); upd();
   }
+})();
+/* Reviews carousel (WB-4): infinite loop, autoplay ~5s, pause on hover/focus, prev/next, dots, swipe. */
+(function(){
+  var d=document, w=window;
+  var reduce=w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [].forEach.call(d.querySelectorAll('[data-carousel]'),function(root){
+    var track=root.querySelector('.rv-track'); if(!track) return;
+    var slides=[].slice.call(track.children), n=slides.length; if(n<2) return;
+    var vi=(d.documentElement.lang||'vi')==='vi';
+    // clones for a seamless loop
+    slides.forEach(function(s){ var c=s.cloneNode(true); c.setAttribute('aria-hidden','true'); c.classList.add('rv-clone'); c.removeAttribute('id'); track.appendChild(c); });
+    root.classList.add('rv-ready');
+    var all=track.children, i=0, timer=null, paused=false, busy=false;
+    var dotsWrap=root.querySelector('.rv-dots'), dots=[];
+    if(dotsWrap){ for(var k=0;k<n;k++){ (function(k){ var b=d.createElement('button'); b.type='button'; b.className='rv-dot';
+      b.setAttribute('aria-label',(vi?'Xem đánh giá ':'Show review ')+(k+1)+' / '+n);
+      b.addEventListener('click',function(){ go(k); restart(); }); dotsWrap.appendChild(b); dots.push(b); })(k); } }
+    function pos(idx){ return all[idx]?all[idx].offsetLeft-all[0].offsetLeft:0; }
+    function paint(anim){ track.style.transition=anim&&!reduce?'transform .55s cubic-bezier(.2,.7,.2,1)':'none'; track.style.transform='translateX('+(-pos(i))+'px)';
+      var a=((i%n)+n)%n; dots.forEach(function(b,j){ b.setAttribute('aria-current',j===a?'true':'false'); }); }
+    function go(idx){ i=idx; paint(true); }
+    function next(){ if(busy) return; i++; paint(true); if(i>=n){ busy=true; setTimeout(function(){ i=0; paint(false); busy=false; }, reduce?0:580); } }
+    function prev(){ if(busy) return; if(i<=0){ i=n; paint(false); void track.offsetWidth; } i--; paint(true); }
+    var pb=root.querySelector('.rv-prev'), nb=root.querySelector('.rv-next');
+    if(pb) pb.addEventListener('click',function(){ prev(); restart(); });
+    if(nb) nb.addEventListener('click',function(){ next(); restart(); });
+    function start(){ if(reduce||timer) return; timer=setInterval(function(){ if(!paused&&!d.hidden) next(); },5000); }
+    function stop(){ clearInterval(timer); timer=null; }
+    function restart(){ stop(); start(); }
+    root.addEventListener('mouseenter',function(){ paused=true; });
+    root.addEventListener('mouseleave',function(){ paused=false; });
+    root.addEventListener('focusin',function(){ paused=true; });
+    root.addEventListener('focusout',function(){ paused=false; });
+    root.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){ next(); restart(); } else if(e.key==='ArrowLeft'){ prev(); restart(); } });
+    var x0=null, y0=null;
+    track.addEventListener('touchstart',function(e){ var t=e.touches[0]; x0=t.clientX; y0=t.clientY; paused=true; },{passive:true});
+    track.addEventListener('touchend',function(e){ if(x0===null) return; var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null; paused=false;
+      if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ if(dx<0) next(); else prev(); restart(); } },{passive:true});
+    var rt; w.addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ paint(false); },120); });
+    paint(false); start();
+  });
 })();

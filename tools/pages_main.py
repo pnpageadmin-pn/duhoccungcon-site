@@ -114,11 +114,6 @@ def about(lang):
 <p class="lead">{T("Chúng tôi được ghi nhận và là đối tác tuyển sinh ủy quyền của hơn 60 cơ sở đào tạo, trường ngoại ngữ, cao đẳng, đại học trên khắp nước Mỹ.", "PN is proudly authorized by more than 60 U.S. educational institutions to recruit and support international students.")}</p></div>
 <div class="certs" class="is-spaced">{"".join(f'<figure>{pick(k, sizes="(min-width: 900px) 260px, 45vw", alt=c)}<figcaption>{e(c)}</figcaption></figure>' for k, c in certs)}</div>
 <p class="center" class="is-spaced"><a href="{url("partners", lang)}">{T("Xem trường đối tác →", "See partner schools →")}</a></p>''', 'alt')
-    body += sec(f'''<div class="split"><div><span class="eyebrow">{T("Đối tác tại Việt Nam", "Our partner in Vietnam")}</span><h2>Sophia Law Firm (SLF)</h2>
-<p>{T("Sophia Law Firm (SLF) Việt Nam là công ty luật có trụ sở tại TP. Hồ Chí Minh, chuyên cung cấp các dịch vụ tư vấn pháp luật trong các lĩnh vực Kinh doanh – Đầu tư, Dân sự, Lao động, Hôn nhân Gia đình và Tố tụng.", "Sophia Law Firm (SLF) is a law firm in Ho Chi Minh City, specializing in legal consulting in Business – Investment, Civil, Labor, Marriage and Family, and Litigation.")}</p>
-<p class="notice blue">{T("Sophia Lawfirm là công ty luật tại Việt Nam, không phải là công ty luật tại Hoa Kỳ và không cung cấp bất kỳ ý kiến, tư vấn hoặc hướng dẫn pháp lý nào liên quan đến pháp luật Hoa Kỳ.", "Sophia Lawfirm is not a law firm in the United States and does not provide any legal opinions, advice, or guidance regarding United States law.")}</p>
-<p class="small muted">{T("Văn phòng liên hệ tại Việt Nam", "VN partner office")}: {C["vn_office"]}</p></div>
-<div class="partner-logo">{pick("logo-sophia", sizes="320px")}</div></div>''')
     body += sec(f'<h2>{T("Thông báo pháp lý", "Legal disclaimer")}</h2><p class="disclaimer">{DISCLAIMER[lang]}</p><h3>{T("Cam kết tuân thủ", "Compliance commitment")}</h3><p class="disclaimer compliance">{COMPLIANCE[lang]}</p>', 'alt', narrow=True)
     body += cta_band(lang)
     return {'title': T('Giới thiệu Du Học Cùng Con | PN Immigration & Education Services tại Mỹ', 'About Du Hoc Cung Con | PN Immigration & Education Services in the US'),

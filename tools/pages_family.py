@@ -146,12 +146,8 @@ def family(lang):
     lead = T(
         'Đoàn tụ gia đình tại Hoa Kỳ là hành trình quan trọng đòi hỏi sự chính xác tuyệt đối về giấy tờ, biểu mẫu và tiến độ nộp hồ sơ. PN Immigration &amp; Education Services LLC (Du Học Cùng Con) cung cấp dịch vụ hỗ trợ chuẩn bị hồ sơ bảo lãnh thân nhân đi Mỹ từ Georgia, hỗ trợ khách hàng trên toàn nước Mỹ, giúp công dân Mỹ và thường trú nhân sắp xếp, hoàn thiện bộ hồ sơ hành chính rõ ràng, tiết kiệm thời gian và hạn chế sai sót giấy tờ.',
         'Reuniting a family in the United States is an important journey that demands complete accuracy in documents, forms, and filing timelines. PN Immigration &amp; Education Services LLC (Du Hoc Cung Con) provides family sponsorship document preparation support from Georgia, helping clients across the United States, helping U.S. citizens and permanent residents organize and complete a clear administrative file — saving time and reducing paperwork errors.')
-    intro = T(
-        'Trang này giải thích các bước hành chính phổ biến khi bảo lãnh vợ/chồng, cha mẹ, con cái hoặc anh chị em: chuẩn bị Form I-130, các đơn đi kèm khi đủ điều kiện (như I-485 hoặc DS-260), và cách đặt lịch hẹn với chúng tôi để mở hồ sơ.',
-        'This page explains the usual administrative steps when petitioning for a spouse, parent, child, or sibling: preparing Form I-130, related filings when eligible (such as I-485 or DS-260), and how to book an appointment with us to open a file.')
     body = hero(lang, h1, lead, [(T('Bảo lãnh thân nhân', 'Family sponsorship'), None)])
     body += sec(f'''<div class="prose">
-<p>{intro}</p>
 {book_row(lang)}
 <h2>{T('Chúng tôi hỗ trợ chuẩn bị những gì', 'What we help prepare')}</h2>
 <p>{T('Dựa trên thông tin và giấy tờ bạn cung cấp, Du Học Cùng Con hỗ trợ hoàn thiện hồ sơ bảo lãnh diện gia đình phổ biến và các mẫu thường đi kèm. Phạm vi cụ thể được xác nhận khi mở hồ sơ. Quyết định chấp thuận thuộc USCIS, Bộ Ngoại giao Hoa Kỳ hoặc cơ quan có thẩm quyền khác — không phải chúng tôi.',

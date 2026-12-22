@@ -266,7 +266,6 @@ PICKS = {
     'logo-pagu': ('1-2iZGYAWntNgy4Jp6.png', 'Pacific American Global University logo'),
     'logo-whu': ('logo-YPtL6dTRK7U4JOeW.png', 'Washington Heritage University logo'),
     'logo-tei': ('tei-Yan04aNoQGTo3bVZ.jpg', 'The English Island logo'),
-    'logo-sophia': ('sophialaw_vn-Yan0ppyxNDUgZrZo.png', 'Sophia Law Firm Vietnam logo'),
     'tei-banner': ('banner-english-island-en-f6JeP0VLC6ztslCl.jpg', 'Du Học Cùng Con supporting students at The English Island'),
 }
 picks = {}
