@@ -123,6 +123,24 @@ def bulletin_table(lang):
                    for c in ('F1', 'F2A', 'F2B', 'F3', 'F4'))
     uy, um, ud = vb['updated'].split('-')
     upd = f'{ud}/{um}/{uy}' if lang == 'vi' else f'{_MONTHS_FULL[int(um) - 1]} {int(ud)}, {uy}'
+    uc = vb.get('uscis_chart')
+    uscis_note = ''
+    if uc:
+        cy, cm, cd = uc['checked'].split('-')
+        chk = f'{cd}/{cm}/{cy}' if lang == 'vi' else f'{_MONTHS_FULL[int(cm) - 1]} {int(cd)}, {cy}'
+        uy2, um2 = uc['uscis_current_month'].split('-')
+        umonth = f'{int(um2)}/{uy2}' if lang == 'vi' else f'{_MONTHS_FULL[int(um2) - 1]} {uy2}'
+        uurl = e(uc['url'])
+        if uc.get('status') == 'pending':
+            uscis_note = '<p class="vb-note vb-uscis">' + T(
+                f'Biểu đồ nộp hồ sơ điều chỉnh tình trạng (I-485) của USCIS cho tháng {month_l}: tính đến {chk}, USCIS chưa công bố; trang USCIS vẫn đang hiển thị tháng {umonth} (diện gia đình dùng bảng Dates for Filing) và ghi tháng kế tiếp là “Coming soon”. Xem <a href="{uurl}" target="_blank" rel="noopener">Adjustment of Status Filing Charts – USCIS</a>.',
+                f'USCIS adjustment-of-status (I-485) filing chart for {month_l}: as of {chk}, USCIS has not yet announced it; the USCIS page still shows {umonth} (family-sponsored categories use the Dates for Filing chart) and lists next month as “Coming soon”. See <a href="{uurl}" target="_blank" rel="noopener">Adjustment of Status Filing Charts – USCIS</a>.') + '</p>'
+        else:
+            chart_vi = 'Dates for Filing (bảng B)' if uc.get('family_chart') == 'filing' else 'Final Action Dates (bảng A)'
+            chart_en = 'Dates for Filing chart (Chart B)' if uc.get('family_chart') == 'filing' else 'Final Action Dates chart (Chart A)'
+            uscis_note = '<p class="vb-note vb-uscis">' + T(
+                f'Điều chỉnh tình trạng (I-485) tháng {month_l}: với các diện bảo lãnh gia đình, USCIS yêu cầu dùng bảng {chart_vi}. Xem <a href="{uurl}" target="_blank" rel="noopener">Adjustment of Status Filing Charts – USCIS</a>.',
+                f'Adjustment of status (I-485) for {month_l}: for family-sponsored categories, USCIS requires the {chart_en}. See <a href="{uurl}" target="_blank" rel="noopener">Adjustment of Status Filing Charts – USCIS</a>.') + '</p>'
     return f'''<h2 id="ngay-uu-tien">{T(f'Ngày ưu tiên theo Visa Bulletin tháng {month_l}', f'Priority dates from the {month_l} Visa Bulletin')}</h2>
 <p>{T('Bảng dưới đây lấy từ cột “All Chargeability Areas Except Those Listed” — cột áp dụng cho người sinh tại Việt Nam. Hồ sơ có ngày ưu tiên (priority date) sớm hơn ngày trong bảng là đã đến lượt; “Hiện hành” nghĩa là không phải chờ.',
       'The table uses the “All Chargeability Areas Except Those Listed” column, which applies to people born in Vietnam. A case whose priority date is earlier than the date shown is current; “Current” means there is no wait.')}</p>
@@ -131,7 +149,7 @@ def bulletin_table(lang):
 <thead><tr><th scope="col">{T('Diện', 'Category')}</th><th scope="col">{T('Ngày được duyệt (Final Action Dates)', 'Final Action Dates')}</th><th scope="col">{T('Ngày được nộp hồ sơ (Dates for Filing)', 'Dates for Filing')}</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
 <p class="vb-note">{T(f'Nguồn: <a href="{e(vb["source_url"])}" target="_blank" rel="noopener">Visa Bulletin tháng {month_l} – Bộ Ngoại giao Hoa Kỳ</a>. Cập nhật ngày {upd}. Ngày ưu tiên thay đổi hằng tháng và chỉ mang tính tham khảo; vui lòng đối chiếu với Visa Bulletin chính thức và trang “When to File” của USCIS để biết bảng nào áp dụng cho hồ sơ điều chỉnh tình trạng.',
-      f'Source: <a href="{e(vb["source_url"])}" target="_blank" rel="noopener">{month_l} Visa Bulletin – U.S. Department of State</a>. Updated {upd}. Priority dates change monthly and are for reference only; please check the official Visa Bulletin and the USCIS “When to File” page to see which chart applies to adjustment of status.')}</p>'''
+      f'Source: <a href="{e(vb["source_url"])}" target="_blank" rel="noopener">{month_l} Visa Bulletin – U.S. Department of State</a>. Updated {upd}. Priority dates change monthly and are for reference only; please check the official Visa Bulletin and the USCIS “When to File” page to see which chart applies to adjustment of status.')}</p>{uscis_note}'''
 
 
 def book_row(lang):
