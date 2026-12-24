@@ -167,7 +167,7 @@ def og_spec(iid=None):
         alt = brand_alt()
     return asset_url(rel), w, h, mime, alt
 
-OG_ALT = {'year-review-2026-og': 'Students and staff during a study session', 'news-sjres213-og': 'Thượng viện Mỹ không tiến hành S.J.Res.213, du học sinh vẫn lưu trú theo D/S', 'news-eoir26-appeal-og': 'Kháng cáo Tòa Di trú: từ 17/12/2026 chỉ còn 10 ngày nộp EOIR-26', 'news-holiday-2027-og': 'Merry Christmas & Happy New Year 2027 – Du Học Cùng Con'}
+OG_ALT = {'year-review-2026-og': 'Students and staff during a study session', 'news-sjres213-og': 'Thượng viện Mỹ không tiến hành S.J.Res.213, du học sinh vẫn lưu trú theo D/S', 'news-eoir26-appeal-og': 'Kháng cáo Tòa Di trú: từ 17/12/2026 chỉ còn 10 ngày nộp EOIR-26', 'news-holiday-2027-og': 'Merry Christmas & Happy New Year 2027 – Du Học Cùng Con', 'news-partner-holiday-2027-og': 'Merry Christmas & Happy New Year 2027 – Season’s Greetings to Our Partner Schools from PN Immigration & Education Services LLC (Du Học Cùng Con)'}
 
 def logo_jsonld():
     return {'@type': 'ImageObject', 'url': asset_url('assets/icon-512.png'), 'width': 512, 'height': 512}

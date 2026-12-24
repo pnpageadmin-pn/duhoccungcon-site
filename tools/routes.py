@@ -106,6 +106,7 @@ ARTICLE_CATS = {
     'huong-dan-doi-dia-chi-voi-uscis-khi-chuyen-nha': 'student',
     'khang-cao-toa-di-tru-10-ngay-nop-eoir-26': 'student',
     'loi-chuc-merry-christmas-happy-new-year-2027': 'student',
+    'loi-chuc-giang-sinh-nam-moi-2027-gui-quy-truong-doi-tac': 'schools',
 }
 
 # Article -> matching service page (for in-article CTA)

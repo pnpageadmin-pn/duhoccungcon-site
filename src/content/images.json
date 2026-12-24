@@ -1680,5 +1680,21 @@
       ]
     ],
     "alt": "Thiệp Merry Christmas & Happy New Year 2027 của Du Học Cùng Con – PN Immigration & Education Services LLC"
+  },
+  "news-partner-holiday-2027": {
+    "src": "news-partner-holiday-2027-1200.webp",
+    "w": 1200,
+    "h": 675,
+    "variants": [
+      [
+        640,
+        "news-partner-holiday-2027-640.webp"
+      ],
+      [
+        1200,
+        "news-partner-holiday-2027-1200.webp"
+      ]
+    ],
+    "alt": "Season's Greetings: Merry Christmas & Happy New Year 2027 card for partner schools from PN Immigration & Education Services LLC (Du Học Cùng Con)"
   }
 }
