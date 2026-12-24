@@ -1664,5 +1664,21 @@
     ],
     "alt": "Thông báo quan trọng từ EOIR: Kháng cáo Tòa Di trú, từ 17/12/2026 chỉ còn 10 ngày nộp EOIR-26; một gia đình cùng xem giấy tờ tại bàn",
     "contain": true
+  },
+  "news-holiday-2027": {
+    "src": "news-holiday-2027-1200.webp",
+    "w": 1200,
+    "h": 675,
+    "variants": [
+      [
+        640,
+        "news-holiday-2027-640.webp"
+      ],
+      [
+        1200,
+        "news-holiday-2027-1200.webp"
+      ]
+    ],
+    "alt": "Thiệp Merry Christmas & Happy New Year 2027 của Du Học Cùng Con – PN Immigration & Education Services LLC"
   }
 }
